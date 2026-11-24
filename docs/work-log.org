@@ -1,6 +1,10 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-11-24: Capitalize sentences after words ending in an abbreviation
+
+In [[file+emacs:/Users/jay/emacs/emacs-settings/spacecraft-mode.org][Spacecraft mode]], the abbreviation check now requires a word boundary before letter abbreviations. It previously matched the end of ~seems.~ as ~Ms.~ and suppressed capitalization of the next sentence. Replaying the diary example with the Org typing bindings produced ~seems. Maybe~. The checks for a standalone ~Ms.~ and an ellipsis still suppress capitalization. Loaded the corrected predicate into the running Emacs session.
+
 * 2026-11-23: Let small text and manual toggles disable Olivetti
 
 Updated [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.org][shared-functions.org]] so ~ensmallen-text~ disables Olivetti at text scale zero or below. The split-window hook now restores Olivetti only when it previously suspended it, rather than enabling it after every wide-window configuration change. It measures total window width so Olivetti's own margins do not affect the split threshold.
