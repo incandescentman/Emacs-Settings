@@ -1064,6 +1064,27 @@ Also converts full stops to commas."
 
 ** smart-period
 #+BEGIN_SRC emacs-lisp
+(defun jay/finish-period-shortcut ()
+  "Expand a deferred one-letter shortcut when the next key ends the sentence."
+  (remove-hook 'pre-command-hook #'jay/finish-period-shortcut t)
+  (when (and (eq last-command 'smart-period)
+             (or (eq this-command 'smart-return)
+                 (and (eq last-command-event ?\))
+                      (memq this-command '(org-self-insert-command self-insert-command))))
+             (not (use-region-p))
+             (not buffer-read-only))
+    (save-match-data
+      (let ((case-fold-search nil))
+        (when (and (looking-back (rx word-start (any "eip") ".")
+                                 (max (point-min) (- (point) 3)))
+                   (not (eq (char-before (- (point) 2)) ?.))
+                   (not (org-in-src-block-p))
+                   (not (org-in-regexp org-link-any-re)))
+          ;; A personal abbrev hook may change the case of the next word.
+          (save-restriction
+            (narrow-to-region (point-min) (point))
+            (smart-expand)))))))
+
 (defun smart-period ()
   (interactive)
   (when mark-active (delete-region (mark) (point)))
@@ -1074,7 +1095,10 @@ Also converts full stops to commas."
       (looking-back (concat "\\(?:" jay/prose-abbreviation-stem-regexp
                             "\\|\\b[eipUENM]\\|\\bPh\\)")
                     (line-beginning-position)))
-    (let ((auto-capitalize-state nil)) (insert ".")))
+    (let ((auto-capitalize-state nil)) (insert "."))
+    (when (and (derived-mode-p 'org-mode)
+               (memq (char-before (1- (point))) '(?e ?i ?p)))
+      (add-hook 'pre-command-hook #'jay/finish-period-shortcut nil t)))
    ((looking-back (concat jay/prose-abbreviation-stem-regexp "\\.[ \t]*")
                   (line-beginning-position)))
    (t

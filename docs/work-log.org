@@ -1,6 +1,10 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-11-24: Expand one-letter prose shortcuts before Return and a closing parenthesis
+
+The [[file+emacs:/Users/jay/emacs/emacs-settings/spacecraft-mode.org][period command]] waits one keystroke to distinguish ~p.~ at a sentence ending from the beginning of ~p.m.~. Return and ~)~ now finish the ~e~ → ~be~, ~i~ → ~I~, and ~p~ → ~on~ shortcuts. Typing another letter continues the abbreviation. The [[file+emacs:/Users/jay/emacs/emacs-settings/tests/captain-typing-tests.el][typing tests]] cover both endings, Space, numbered lists, source blocks, and completed dotted abbreviations. With the personal abbreviation table loaded, all 58 strict audit cases and 13 additional typing cases passed.
+
 * 2026-11-24: Preserve Dr., etc., and p.m. in Org prose
 
 [[file+emacs:/Users/jay/emacs/emacs-settings/spacecraft-mode.org][Captain’s Org sentence-start and punctuation rules]] recognize ~Dr.~, ~etc.~ and ~p.m.~ as abbreviations. Typing the first period in ~p.m.~ preserves the literal ~p~ even with the personal ~p~ → ~on~ shortcut enabled. Space still expands that shortcut. The [[file+emacs:/Users/jay/emacs/emacs-settings/tests/captain-typing-tests.el][regression tests]] cover all three abbreviations with Captain alone.
