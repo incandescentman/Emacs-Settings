@@ -314,7 +314,12 @@ Org's cache only has to resynchronise once."
      (at-item
       (org-insert-item))
      (in-org-mode
-      (org-return))
+      (prog1 (org-return)
+        (save-excursion
+          (skip-chars-backward " \t")
+          (when (and (eq (char-before) ?\n)
+                     (fboundp 'jay/captain-after-prose-insertion))
+            (jay/captain-after-prose-insertion)))))
      (t
       (newline)))))
 

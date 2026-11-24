@@ -1,6 +1,12 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-11-24: Captain handles automatic capitalization in Org prose
+
+Sunjay selected Captain as the single capitalization mode for Org prose. [[file+emacs:/Users/jay/emacs/emacs-settings/spacecraft-mode.org][Spacecraft mode]] now passes custom word-ending keystrokes to Captain, recognizes sentence boundaries around abbreviations, ellipses and quotations, and confines automatic capitalization to the word being typed. The period and punctuation commands distinguish a literal abbreviation from an expansion shortcut. [[file+emacs:/Users/jay/emacs/emacs-settings/smart-return.el][Smart Return]] also reports a newline when it finishes a word in prose.
+
+All 58 strict cases in the independent audit passed with Captain alone, including the entire diary paragraph. All eleven [[file+emacs:/Users/jay/emacs/emacs-settings/tests/captain-typing-tests.el][Captain regression tests]] passed, including source blocks, list Return, punctuation, and insertion before an existing proper noun. Of the cases the audit marked ambiguous, literal ~et al.~ and ~20 ms.~ still trigger the existing ~et~ and ~ms~ expansions. The protected-word list was preserved verbatim. After a quoted question or exclamation, Captain preserves the case typed for any following word, including in ~"Ready?" my mother asked.~ Both forms of the April space-before-period report now produce ~This. Then ~. The [[file+emacs:/Users/jay/emacs/emacs-settings/docs/instructions.org][user guide]] documents the default and the buffer-local toggle. The full startup smoke test passed. Live activation is pending.
+
 * 2026-11-24: Preserve Org list and punctuation matches during automatic capitalization
 
 The buffer-change callback in [[file+emacs:/Users/jay/emacs/emacs-settings/elpa-supplement/auto-capitalize.el][auto-capitalize.el]] now preserves the calling command’s regexp match data. Enter on a numbered diary item lost the match Org needed to write the next item number. The smart punctuation commands lost their second capture group between two replacements. Replayed the failing edits with the original and repaired callbacks in batch Emacs. With the repair, Return inserted ~2. ~ and colon, period, comma, semicolon, question mark, and exclamation point worked in all four combinations of Captain and auto-capitalize. Loaded the repaired callback in the running session.

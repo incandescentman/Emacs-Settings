@@ -87,31 +87,76 @@ Skip capitalization if the line is an Org bullet."
         (setq pos nil))
       pos)))
 
-(defun my-sentence-start-with-bullets-and-buffer-start ()
+(defconst jay/prose-abbreviation-stem-regexp
+  (concat "\\b" (regexp-opt '("e.g" "i.e" "U.S" "U.K" "Ph.D" "al" "Mr" "Mrs" "Ms"
+                              "cf" "N.B" "U.N" "E.R" "M.C" "vs")))
+  "A prose abbreviation up to, but excluding, its final period.")
+
+(defvar jay/captain-finishing-word nil
+  "Non-nil while Captain automatically capitalizes a completed word.")
+
+(defun jay/captain-with-word-only-edit (run)
+  "Let Captain capitalize its word without downcasing the following word."
+  (let ((jay/captain-finishing-word (derived-mode-p 'org-mode)))
+    (funcall run)))
+
+(advice-add 'captain--run :around #'jay/captain-with-word-only-edit)
+
+(defun jay/captain-at-sentence-start-p ()
+  "Return non-nil when the word at point starts an Org prose sentence."
   (save-excursion
-    (if (re-search-backward "[.?!]\\s-+" nil t)
-        (progn
-          (skip-chars-forward ".?! \t\r\n")
-          (point))
-      ;; Fallback: start-of-line or start-of-buffer
-      (or
-       (when (> (point) (point-min))
-         (beginning-of-line)
-         (unless (looking-at-p "^[ \t]*[-+*][ \t]+")
-           (point)))
-       ;; If that was nil, treat point-min as the boundary:
-       (point-min)))))
+    (let ((opening-quote (memq (char-before) '(?\" ?“))))
+      (skip-chars-backward "\"“‘([")
+      (let ((before-space (point)))
+        (skip-chars-backward " \t")
+        (cond
+         ((and opening-quote
+               (looking-back (rx word-start
+                                 (or "said" "asked" "wrote" "replied" "answered"
+                                     "says" "asks" "writes" "replies" "answers")
+                                 ",") (line-beginning-position))) t)
+         ((and (bolp) (or (bobp)
+                          (save-excursion (forward-line -1)
+                                          (or (looking-at-p "[ \t]*$")
+                                              (org-at-heading-p))))) t)
+         (t
+          ;; A wrapped line is part of the same paragraph.
+          (when (bolp) (skip-chars-backward " \t\n"))
+          (when (< (point) before-space)
+            (let ((closed-quote (memq (char-before) '(?\" ?”))))
+              (skip-chars-backward "\")]”’")
+              (cond
+               ((memq (char-before) '(?! ??))
+                ;; The writer chooses the case after a quoted question or exclamation.
+                (not closed-quote))
+               ((eq (char-before) ?.)
+                (backward-char)
+                (and (not (eq (char-before) ?.))
+                     (not (looking-back jay/prose-abbreviation-stem-regexp
+                                        (line-beginning-position))))))))))))))
 
+(defun jay/captain-org-sentence-start ()
+  "Locate a sentence start for Captain's automatic and manual commands."
+  (save-excursion
+    (if jay/captain-finishing-word
+        (when (jay/captain-at-sentence-start-p) (point))
+      (unless (looking-at-p "\\_<") (backward-word))
+      (let ((limit (save-excursion (backward-paragraph) (point))))
+        (while (and (> (point) limit) (not (jay/captain-at-sentence-start-p)))
+          (backward-word))
+        (point)))))
 
-(add-hook 'org-mode-hook
-  (lambda ()
-    (require 'captain)
-    (captain-mode 1)
-    ;; Only auto-capitalize if not in an Org src block:
-    (setq captain-predicate
-          (lambda () (not (org-in-src-block-p))))
-    (setq captain-sentence-start-function
-          #'my-sentence-start-with-bullets-and-buffer-start)))
+(defun jay/captain-org-setup ()
+  (setq-local captain-predicate (lambda () (not (org-in-src-block-p))))
+  (setq-local captain-sentence-start-function #'jay/captain-org-sentence-start)
+  (captain-mode 1))
+
+(add-hook 'org-mode-hook #'jay/captain-org-setup)
+
+(defun jay/captain-after-prose-insertion ()
+  "Notify Captain after an Org typing command inserts its own separator."
+  (when (and (bound-and-true-p captain-mode) (derived-mode-p 'org-mode))
+    (run-hooks 'post-self-insert-hook)))
 
 #+end_src
 
@@ -615,7 +660,8 @@ Also converts full stops to commas."
 
       ;; 3) Insert a space, condense to one space
       (insert " ")
-      (just-one-space))))
+      (just-one-space)))
+  (jay/captain-after-prose-insertion))
 
 
 
@@ -944,7 +990,10 @@ Also converts full stops to commas."
 
 
 (defun smart-punctuation (new-punct &optional not-so-smart)
-    (smart-expand)
+  ;; An expansion such as eg -> e.g. can supply the requested period.
+  (unless (and (smart-expand) (equal new-punct ".")
+               (looking-back (concat jay/prose-abbreviation-stem-regexp "\\.")
+                             (line-beginning-position)))
     (save-restriction
       (when (and (eql major-mode 'org-mode)
                  (org-at-heading-p))
@@ -966,6 +1015,12 @@ Also converts full stops to commas."
               (forward-char (length new-punct)))
           (let ((old-point (point)))
             (go-back (format "[^ \t%s]\\|\\`" *smart-punctuation-marks*))
+            ;; Keep an abbreviation's final period when editing the punctuation
+            ;; that follows it (for example, the question mark in "U.S.?").
+            (when (and (eq (char-after) ?.)
+                       (looking-back jay/prose-abbreviation-stem-regexp
+                                     (line-beginning-position)))
+              (forward-char 1))
             (let ((was-after-space (and (< (point) old-point)
                                         (find ?  (buffer-substring (point) old-point)))))
               (re-search-forward (format "\\([ \t]*\\)\\([%s]*\\)"
@@ -987,10 +1042,9 @@ Also converts full stops to commas."
                 (if was-after-space
                     (my/fix-space)
                   (when (looking-at "[ \t]*\\<")
-                    (save-excursion (my/fix-space))))))))))
-    (when (and (eql major-mode 'org-mode)
-               (org-at-heading-p))
-))
+                    (save-excursion (my/fix-space)))))))))))
+  ;; Period and comma dispatch the regular post-insertion hook themselves.
+  (unless (member new-punct '("." ",")) (jay/captain-after-prose-insertion)))
 #+END_SRC
 
 ** smart-punctuation exceptions
@@ -1012,48 +1066,29 @@ Also converts full stops to commas."
 #+BEGIN_SRC emacs-lisp
 (defun smart-period ()
   (interactive)
-(cond (mark-active
- (progn (delete-region (mark) (point)))))
-(unless
-      (or
-(looking-back "\\bvs\\.[ ]*") ; Don't add extra periods to vs.
-(looking-back "\\bi\\.e[[:punct:]]*[ ]*") ; don't add extra periods to ie.
-(looking-back "\\be\\.g[[:punct:]]*[ ]*") ; don't add extra periods to eg.
-
-       )
-  (smart-punctuation ".")
-(run-hooks 'post-self-insert-hook)
-)
-  (save-excursion
-    (unless
-        (or
-         (looking-at "[ ]*$")
-         (looking-at "\][[:punct:]]*[ ]*$")
-         (looking-at "[[:punct:]]*[ ]*$")
-         (looking-at "\"[[:punct:]]*[ ]*$")
-         (looking-at "\)[ ]*$")
-         (looking-at "\)")
-         ) ; or
-    (capitalize-unless-org-heading)
-      ) ; unless
-) ; save excursion
-
-;; if two periods or two commas in a row, delete the second one
-(when
-(or
-(and
-(looking-at "\\.")
-(looking-back "\\.")
-)
-(and
-(looking-at ",")
-(looking-back ",")
-))
-(delete-char 1)
-)
-
-  )
-
+  (when mark-active (delete-region (mark) (point)))
+  (cond
+   ;; A period typed as part of an abbreviation is literal. In particular
+   ;; "Ms" and the individual letters of "e.g." are themselves shortcuts.
+   ((let ((case-fold-search nil))
+      (looking-back (concat "\\(?:" jay/prose-abbreviation-stem-regexp
+                            "\\|\\b[eiUENM]\\|\\bPh\\)")
+                    (line-beginning-position)))
+    (let ((auto-capitalize-state nil)) (insert ".")))
+   ((looking-back (concat jay/prose-abbreviation-stem-regexp "\\.[ \t]*")
+                  (line-beginning-position)))
+   (t
+    (smart-punctuation ".")
+    (run-hooks 'post-self-insert-hook)
+    (save-excursion
+      (unless (or (looking-at "[ ]*$")
+                  (looking-at "][[:punct:]]*[ ]*$")
+                  (looking-at "[[:punct:]]*[ ]*$")
+                  (looking-at "\"[[:punct:]]*[ ]*$")
+                  (looking-at ")"))
+        (capitalize-unless-org-heading)))))
+  (when (and (memq (char-after) '(?. ?,)) (eq (char-after) (char-before)))
+    (delete-char 1)))
 
 #+END_SRC
 
@@ -1345,7 +1380,7 @@ No space. Does that make sense? Thanks!
   "After capitalizing the new first word in a sentence, downcase the
 next word if it's no longer the start of the sentence. We skip downcasing
 certain words/contexts (like \"I\")."
-  (unless (or
+  (unless (or jay/captain-finishing-word
            ;; If looking at a quote right after capitalizing, skip downcasing
            (looking-at "[ ]*\"")
 
@@ -1489,6 +1524,7 @@ Don't expand past certain delimiters, e.g. line break, ), and "
   (unless
 
     (or
+       (looking-back (concat jay/prose-abbreviation-stem-regexp "\\.") (line-beginning-position))
        (looking-back "\)\n*")
 (looking-back "[[:punct:]]*\)[ ]*[[:punct:]]*[\n\t ]*[[:punct:]]*>*")
 (looking-back ":t[ ]*")

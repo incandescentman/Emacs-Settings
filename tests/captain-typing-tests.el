@@ -1,0 +1,97 @@
+;;; captain-typing-tests.el --- Org typing regressions -*- lexical-binding: t; -*-
+
+(require 'ert)
+(require 'cl) ; The writing commands use the legacy cl functions.
+(require 'org)
+(require 'use-package)
+
+(let ((root (expand-file-name ".." (file-name-directory load-file-name))))
+  (dolist (file '("elpa-supplement/auto-capitalize.el" "org-authoring.el"
+                  "spacecraft-mode.el" "smart-return.el" "keys.el"))
+    (load (expand-file-name file root) nil t)))
+
+(defun jay/test-type-with-captain (before keys &optional after)
+  "Type KEYS between BEFORE and AFTER in an Org buffer with the diary bindings."
+  (save-window-excursion
+    (with-temp-buffer
+      ;; Keyboard macros type into the selected window's buffer.
+      (switch-to-buffer (current-buffer))
+      (org-mode)
+      (insert before)
+      (save-excursion (when after (insert after)))
+      (setq-local sentence-end-double-space nil)
+      (abbrev-mode 1)
+      (should (bound-and-true-p captain-mode))
+      (should-not (bound-and-true-p auto-capitalize-mode))
+      ;; Reproduce the global bindings underneath the Org overrides.
+      (let ((global-map (copy-keymap global-map)))
+        (define-key global-map "." #'insert-period)
+        (define-key global-map ":" #'smart-colon)
+        (execute-kbd-macro keys))
+      (buffer-substring-no-properties (point-min) (point-max)))))
+
+(ert-deftest jay/captain-finishes-word-with-smart-punctuation ()
+  (dolist (ending '(" " "." "?" "!" "," ";" ":"))
+    (ert-info ((format "First word finished by %S" ending))
+      (should (equal (jay/test-type-with-captain "I asked. " (concat "why" ending))
+                     (concat "I asked. Why" ending))))))
+
+(ert-deftest jay/captain-leaves-the-following-word-alone ()
+  (should (equal (jay/test-type-with-captain "I paused. " "maybe " "Tuesday.")
+                 "I paused. Maybe Tuesday.")))
+
+(ert-deftest jay/captain-preserves-org-source-block ()
+  (should (equal (jay/test-type-with-captain "#+begin_src python\n" "count " "= 1\n#+end_src\n")
+                 "#+begin_src python\ncount = 1\n#+end_src\n")))
+
+(ert-deftest jay/captain-abbreviations-and-quoted-sentences ()
+  (should (equal (jay/test-type-with-captain "It seems. " "maybe later. ")
+                 "It seems. Maybe later. "))
+  (should (equal (jay/test-type-with-captain "For instance, e.g. " "a book.")
+                 "For instance, e.g. a book."))
+  (should (equal (jay/test-type-with-captain "She said \"ready?\" " "then ")
+                 "She said \"ready?\" then ")))
+
+(ert-deftest jay/captain-preserves-numbered-list-renumbering ()
+  (should (equal (jay/test-type-with-captain "1. First item" "\r" "\n2. Another item\n")
+                 "1. First item\n2. \n3. Another item\n")))
+
+(ert-deftest jay/captain-starts-a-new-paragraph-after-earlier-punctuation ()
+  (should (equal (jay/test-type-with-captain "It rained. We stayed inside.\n\n" "later ")
+                 "It rained. We stayed inside.\n\nLater ")))
+
+(ert-deftest jay/captain-finishes-word-with-return ()
+  (should (equal (jay/test-type-with-captain "They agreed. " "yes\r") "They agreed. Yes\n")))
+
+(ert-deftest jay/captain-capitalizes-ordinary-words-at-sentence-start ()
+  (dolist (pair '(("her" . "Her") ("their" . "Their") ("use" . "Use") ("or" . "Or")))
+    (should (equal (jay/test-type-with-captain "We paused. " (concat (car pair) " "))
+                   (concat "We paused. " (cdr pair) " ")))))
+
+(ert-deftest jay/captain-distinguishes-inline-quotations-from-sentence-starts ()
+  (should (equal (jay/test-type-with-captain "We paused. " "\"try again.\" then ")
+                 "We paused. \"Try again.\" Then "))
+  (should (equal (jay/test-type-with-captain "He said, " "\"why not?\"")
+                 "He said, \"Why not?\""))
+  (should (equal (jay/test-type-with-captain "It felt more like, " "\"ugh, that stings.\"")
+                 "It felt more like, \"ugh, that stings.\""))
+  (should (equal (jay/test-type-with-captain "She called \"wait!\" " "then ")
+                 "She called \"wait!\" then ")))
+
+(ert-deftest jay/captain-preserves-case-after-quoted-questions-and-exclamations ()
+  (dolist (text '("\"Stop!\" the guard yelled." "\"Ready?\" my mother asked."
+                  "\"Stop!\" The guard ran."))
+    (should (equal (jay/test-type-with-captain "" text) text))))
+
+(ert-deftest jay/captain-respects-mode-toggle ()
+  (save-window-excursion
+    (with-temp-buffer
+      (switch-to-buffer (current-buffer))
+      (org-mode)
+      (captain-mode -1)
+      (insert "It rained. ")
+      (execute-kbd-macro "maybe ")
+      (should (equal (buffer-string) "It rained. maybe ")))))
+
+(provide 'captain-typing-tests)
+;;; captain-typing-tests.el ends here

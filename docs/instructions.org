@@ -360,6 +360,14 @@ Notes:
 - In Org and text buffers, long lines soft-wrap visually. In Org, wrapped body paragraphs and list items stay visually indented under the heading or list body instead of snapping back to column 0.
 - Focused writing width is handled by =olivetti-mode= in prose buffers. If you want to toggle it manually, use =s-k o l=. For the longer explanation of how the writing environment is set up, see [[file+emacs:/Users/jay/emacs/emacs-settings/docs/darkroom-mode-guide.org][docs/darkroom-mode-guide.org]].
 
+**** How to use automatic capitalization in Org prose
+
+Captain starts automatically in Org buffers. Type normally and finish the first word of a sentence with Space, punctuation, or Return. Typing ~it seems. maybe ~ produces ~It seems. Maybe ~ when you press Space after ~maybe~. Use ~M-x captain-mode~ to toggle capitalization in the current buffer. Captain works on its own.
+
+After a quoted period, Captain capitalizes the next sentence. After a quoted question or exclamation, it keeps the case you type, as in ~"Stop!" the guard yelled.~
+
+Captain skips Org source blocks and recognizes abbreviations such as ~e.g.~ and ~Ms.~. When you insert a sentence before an existing proper noun, Captain changes only the word you just typed. Personal abbreviation shortcuts still apply. The typing rules live in [[file+emacs:/Users/jay/emacs/emacs-settings/spacecraft-mode.org][Spacecraft mode]].
+
 ** Org-Roam Profiles
 
 Switch between completely separate note databases:

@@ -86,10 +86,10 @@ Status indicators:
 - Removed auto-tangling overhead
 - *Savings:* No more edit-tangle-test cycle, direct edit-test workflow
 
-* High Priority (Active)
+** [COMPLETED] Captain capitalizes after a period typed following a space
+Verified 2026-11-24 with Captain alone and the configured Org keybindings. Both ~this. then ~ and ~this . then ~ produced ~This. Then ~. See [[file+emacs:/Users/jay/emacs/emacs-settings/docs/work-log.org][the repair record]].
 
-** [ACTIVE] Captain-mode fails to capitalize after "word space period"
-Date: 2026-04-17
+*** Original report and proposed diagnostics, 2026-04-17
 
 Captain-mode auto-capitalization doesn't fire when typing a period after a trailing space:
 - "this." then typing → capitalizes next word (correct)
@@ -101,6 +101,8 @@ Captain-mode auto-capitalization doesn't fire when typing a period after a trail
 3. Check whether this is a pre-existing issue or was introduced by the 2026-04-17 defadvice migration (the migration only changed =capitalize-word= :after advice, which should be unrelated to captain auto-capitalization)
 
 *Context:* Noticed during the defadvice-to-advice-add migration session. May be pre-existing — user was not certain it previously worked.
+
+* High Priority (Active)
 
 ** [ACTIVE] Capture and diagnose intermittent =s-z= undo dead-ends
 Date: 2026-04-28
