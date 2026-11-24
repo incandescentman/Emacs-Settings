@@ -1,6 +1,12 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-11-24: Preserve Org list and punctuation matches during automatic capitalization
+
+The buffer-change callback in [[file+emacs:/Users/jay/emacs/emacs-settings/elpa-supplement/auto-capitalize.el][auto-capitalize.el]] now preserves the calling command’s regexp match data. Enter on a numbered diary item lost the match Org needed to write the next item number. The smart punctuation commands lost their second capture group between two replacements. Replayed the failing edits with the original and repaired callbacks in batch Emacs. With the repair, Return inserted ~2. ~ and colon, period, comma, semicolon, question mark, and exclamation point worked in all four combinations of Captain and auto-capitalize. Loaded the repaired callback in the running session.
+
+In the diary paragraph, Captain alone missed all five sentence starts, and auto-capitalize alone handled all five. The Space binding in [[file+emacs:/Users/jay/emacs/emacs-settings/spacecraft-mode.org][Spacecraft mode]] bypasses Captain’s post-insertion hook by design since commit ~9e2c02b0~. The separate Org auto-capitalize startup hook was disabled in ~640fc7e1~. The default-mode decision remains open.
+
 * 2026-11-24: Capitalize sentences after words ending in an abbreviation
 
 In [[file+emacs:/Users/jay/emacs/emacs-settings/spacecraft-mode.org][Spacecraft mode]], the abbreviation check now requires a word boundary before letter abbreviations. It previously matched the end of ~seems.~ as ~Ms.~ and suppressed capitalization of the next sentence. Replaying the diary example with the Org typing bindings produced ~seems. Maybe~. The checks for a standalone ~Ms.~ and an ellipsis still suppress capitalization. Loaded the corrected predicate into the running Emacs session.
