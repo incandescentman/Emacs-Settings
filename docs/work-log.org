@@ -1,6 +1,12 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-11-24: Keep the Org typing audit in the regression suite
+
+The [[file+emacs:/Users/jay/emacs/emacs-settings/tests/captain-typing-tests.el][Captain typing suite]] now loads [[file+emacs:/Users/jay/emacs/emacs-settings/tests/fixtures/captain-typing-cases.el][58 strict audit cases and 13 shortcut follow-ups]]. Each case has its own ERT name and replays keystrokes through the Org bindings. With Captain and Org on the batch load path and the configuration tangled, run ~emacs -Q --batch -l tests/captain-typing-tests.el -f ert-run-tests-batch-and-exit~ from the repository root.
+
+The cases define their own abbreviation table, including the lowercase shortcuts and the literal uppercase initials needed to type ~U.S.?~. The two diary cases use an invented paragraph with the original sentence boundaries and quotation patterns. Both expect ~Ugh~ after the comma and opening quote. The second types between existing Org entries and checks the surrounding text. All 85 typing tests passed, as did a separate local replay of the original 58 cases, the other top-level ERT suites, the web-capture JavaScript tests, and the full startup check.
+
 * 2026-11-24: Keep ~ms~ as typed after a number
 
 Jay deleted the ~et~ → ~be to~ shortcut from [[file+emacs:/Users/jay/emacs/abbrevs/.abbrev_defs][his abbreviation file]] and from the running Emacs, because it turned ~et al.~ into ~be to al.~; his ~etal~ shortcut still types ~et al.~. He kept ~ms~ → ~that's~ but asked that ~20 ms~ stay as typed. [[file+emacs:/Users/jay/emacs/emacs-settings/spacecraft-mode.org::*Keep some shortcuts as typed after a number][Spacecraft mode]] now filters ~abbrev-expand-function~ so a shortcut listed in ~jay/abbrevs-literal-after-number~ does not expand right after a number, whether Space, punctuation or Return ends it. Nothing is written into the abbreviation file, so the file stays loadable without this code. All 14 regression tests and the full startup check passed, and the change is loaded in the running Emacs.

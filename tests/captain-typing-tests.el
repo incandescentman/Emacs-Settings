@@ -136,5 +136,24 @@
       (execute-kbd-macro "maybe ")
       (should (equal (buffer-string) "It rained. maybe ")))))
 
+(defmacro jay/captain-typing-case (id keys expected &optional before after)
+  "Define a typing test with audit ID.  EXPECTED includes any text after point.
+BEFORE defaults to a paragraph below an Org heading.  Insert BEFORE and AFTER
+as existing text, then replay KEYS through the normal Org bindings."
+  `(ert-deftest ,(intern (format "jay/captain-typing/%s" id)) ()
+     (let ((global-abbrev-table (make-abbrev-table))
+           (prefix ,(or before "* Diary\n\n")))
+       ;; Include shortcuts that could expand inside literal dotted abbreviations.
+       (dolist (entry '(("e" "be") ("eg" "e.g.") ("g" "go")
+                        ("i" "I" downcase-save-excursion) ("ie" "i.e.")
+                        ("m" "that") ("mr" "more") ("ms" "that's")
+                        ("p" "on") ("s" "is") ("S" "S") ("u" "you") ("U" "U")))
+         (apply #'define-abbrev global-abbrev-table entry))
+       (should (equal (jay/test-type-with-captain prefix ,keys ,after)
+                      (concat prefix ,expected))))))
+
+(load (expand-file-name "fixtures/captain-typing-cases.el"
+                        (file-name-directory load-file-name)) nil t)
+
 (provide 'captain-typing-tests)
 ;;; captain-typing-tests.el ends here
