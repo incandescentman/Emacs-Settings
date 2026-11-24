@@ -364,7 +364,7 @@ Notes:
 
 Captain starts automatically in Org buffers. Type normally and finish the first word of a sentence with Space, punctuation, or Return. Typing ~it seems. maybe ~ produces ~It seems. Maybe ~ when you press Space after ~maybe~. Use ~M-x captain-mode~ to toggle capitalization in the current buffer. Captain works on its own.
 
-After a quoted period, Captain capitalizes the next sentence. After a quoted question or exclamation, it keeps the case you type, as in ~"Stop!" the guard yelled.~
+When a comma introduces a double quote, Captain capitalizes the first word inside straight or curly quotes, as in ~He shouted, “Why not?”~. After a quoted period, Captain capitalizes the next sentence. After a quoted question or exclamation, it keeps the case you type, as in ~"Stop!" the guard yelled.~
 
 Captain skips Org source blocks and recognizes abbreviations such as ~e.g.~ and ~Ms.~. When you insert a sentence before an existing proper noun, Captain changes only the word you just typed. Personal abbreviation shortcuts still apply. The typing rules live in [[file+emacs:/Users/jay/emacs/emacs-settings/spacecraft-mode.org][Spacecraft mode]].
 

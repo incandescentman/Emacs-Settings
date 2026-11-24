@@ -1,6 +1,10 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-11-24: Capitalize quotations introduced by a comma
+
+In Org prose, Captain now capitalizes the first word after a comma and an opening double quotation mark, whether the quote is straight or curly. This handles speech after ~shouted~ and quoted thoughts after ~it felt more like,~ without maintaining a list of verbs. A quoted fragment introduced by a comma also receives a capital. The [[file+emacs:/Users/jay/emacs/emacs-settings/tests/captain-typing-tests.el][typing tests]] cover both quote styles and an inline fragment without a comma.
+
 * 2026-11-24: Expand one-letter prose shortcuts before Return and a closing parenthesis
 
 The [[file+emacs:/Users/jay/emacs/emacs-settings/spacecraft-mode.org][period command]] waits one keystroke to distinguish ~p.~ at a sentence ending from the beginning of ~p.m.~. Return and ~)~ now finish the ~e~ → ~be~, ~i~ → ~I~, and ~p~ → ~on~ shortcuts. Typing another letter continues the abbreviation. The [[file+emacs:/Users/jay/emacs/emacs-settings/tests/captain-typing-tests.el][typing tests]] cover both endings, Space, numbered lists, source blocks, and completed dotted abbreviations. With the personal abbreviation table loaded, all 58 strict audit cases and 13 additional typing cases passed.

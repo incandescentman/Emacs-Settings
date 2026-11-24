@@ -110,11 +110,7 @@ Skip capitalization if the line is an Org bullet."
       (let ((before-space (point)))
         (skip-chars-backward " \t")
         (cond
-         ((and opening-quote
-               (looking-back (rx word-start
-                                 (or "said" "asked" "wrote" "replied" "answered"
-                                     "says" "asks" "writes" "replies" "answers")
-                                 ",") (line-beginning-position))) t)
+         ((and opening-quote (eq (char-before) ?,)) t)
          ((and (bolp) (or (bobp)
                           (save-excursion (forward-line -1)
                                           (or (looking-at-p "[ \t]*$")

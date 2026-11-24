@@ -105,7 +105,11 @@
   (should (equal (jay/test-type-with-captain "He said, " "\"why not?\"")
                  "He said, \"Why not?\""))
   (should (equal (jay/test-type-with-captain "It felt more like, " "\"ugh, that stings.\"")
-                 "It felt more like, \"ugh, that stings.\""))
+                 "It felt more like, \"Ugh, that stings.\""))
+  (should (equal (jay/test-type-with-captain "He shouted, " "“why not?”")
+                 "He shouted, “Why not?”"))
+  (should (equal (jay/test-type-with-captain "She described it as " "“excitement mixed with apprehension.”")
+                 "She described it as “excitement mixed with apprehension.”"))
   (should (equal (jay/test-type-with-captain "She called \"wait!\" " "then ")
                  "She called \"wait!\" then ")))
 
