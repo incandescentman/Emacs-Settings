@@ -52,6 +52,16 @@
   (should (equal (jay/test-type-with-captain "She said \"ready?\" " "then ")
                  "She said \"ready?\" then ")))
 
+(ert-deftest jay/captain-preserves-common-prose-abbreviations ()
+  (let ((global-abbrev-table (make-abbrev-table)))
+    (define-abbrev global-abbrev-table "p" "on")
+    (define-abbrev global-abbrev-table "m" "that")
+    (dolist (line '("Ask Dr. jones today."
+                    "We bought pears, etc. and then left."
+                    "We left at 5 p.m. and drove home."))
+      (should (equal (jay/test-type-with-captain "" line) line)))
+    (should (equal (jay/test-type-with-captain "Move " "p ") "Move on "))))
+
 (ert-deftest jay/captain-preserves-numbered-list-renumbering ()
   (should (equal (jay/test-type-with-captain "1. First item" "\r" "\n2. Another item\n")
                  "1. First item\n2. \n3. Another item\n")))

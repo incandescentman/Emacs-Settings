@@ -88,7 +88,7 @@ Skip capitalization if the line is an Org bullet."
       pos)))
 
 (defconst jay/prose-abbreviation-stem-regexp
-  (concat "\\b" (regexp-opt '("e.g" "i.e" "U.S" "U.K" "Ph.D" "al" "Mr" "Mrs" "Ms"
+  (concat "\\b" (regexp-opt '("e.g" "i.e" "U.S" "U.K" "Ph.D" "p.m" "etc" "al" "Dr" "Mr" "Mrs" "Ms"
                               "cf" "N.B" "U.N" "E.R" "M.C" "vs")))
   "A prose abbreviation up to, but excluding, its final period.")
 
@@ -1072,7 +1072,7 @@ Also converts full stops to commas."
    ;; "Ms" and the individual letters of "e.g." are themselves shortcuts.
    ((let ((case-fold-search nil))
       (looking-back (concat "\\(?:" jay/prose-abbreviation-stem-regexp
-                            "\\|\\b[eiUENM]\\|\\bPh\\)")
+                            "\\|\\b[eipUENM]\\|\\bPh\\)")
                     (line-beginning-position)))
     (let ((auto-capitalize-state nil)) (insert ".")))
    ((looking-back (concat jay/prose-abbreviation-stem-regexp "\\.[ \t]*")

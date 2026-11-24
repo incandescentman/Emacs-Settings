@@ -1,6 +1,10 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-11-24: Preserve Dr., etc., and p.m. in Org prose
+
+[[file+emacs:/Users/jay/emacs/emacs-settings/spacecraft-mode.org][Captain’s Org sentence-start and punctuation rules]] recognize ~Dr.~, ~etc.~ and ~p.m.~ as abbreviations. Typing the first period in ~p.m.~ preserves the literal ~p~ even with the personal ~p~ → ~on~ shortcut enabled. Space still expands that shortcut. The [[file+emacs:/Users/jay/emacs/emacs-settings/tests/captain-typing-tests.el][regression tests]] cover all three abbreviations with Captain alone.
+
 * 2026-11-24: Captain handles automatic capitalization in Org prose
 
 Sunjay selected Captain as the single capitalization mode for Org prose. [[file+emacs:/Users/jay/emacs/emacs-settings/spacecraft-mode.org][Spacecraft mode]] now passes custom word-ending keystrokes to Captain, recognizes sentence boundaries around abbreviations, ellipses and quotations, and confines automatic capitalization to the word being typed. The period and punctuation commands distinguish a literal abbreviation from an expansion shortcut. [[file+emacs:/Users/jay/emacs/emacs-settings/smart-return.el][Smart Return]] also reports a newline when it finishes a word in prose.
