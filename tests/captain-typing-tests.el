@@ -62,6 +62,14 @@
       (should (equal (jay/test-type-with-captain "" line) line)))
     (should (equal (jay/test-type-with-captain "Move " "p ") "Move on "))))
 
+(ert-deftest jay/unit-shortcuts-stay-literal-after-numbers ()
+  (let ((global-abbrev-table (make-abbrev-table)))
+    (define-abbrev global-abbrev-table "ms" "that's")
+    (should (equal (jay/test-type-with-captain "It took 20 " "ms. ") "It took 20 ms. "))
+    (should (equal (jay/test-type-with-captain "It took 20 " "ms\r") "It took 20 ms\n"))
+    (should (equal (jay/test-type-with-captain "I think " "ms right. ")
+                   "I think that's right. "))))
+
 (ert-deftest jay/period-shortcuts-at-end-of-prose ()
   (let ((global-abbrev-table (make-abbrev-table)))
     (dolist (entry '(("e" "be") ("i" "I" downcase-save-excursion) ("p" "on")

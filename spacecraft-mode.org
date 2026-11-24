@@ -1562,6 +1562,29 @@ Don't expand past certain delimiters, e.g. line break, ), and "
 
 #+END_SRC
 
+** Keep some shortcuts as typed after a number
+Some shortcuts are also units. ~ms~ expands to ~that's~, but ~20 ms~ means milliseconds, so it stays as typed right after a number. Add a shortcut to ~jay/abbrevs-literal-after-number~ to give it the same exception. The check filters ~abbrev-expand-function~, so it covers Space, punctuation and Return, and nothing is written into the abbreviation file.
+
+#+BEGIN_SRC emacs-lisp
+(defvar jay/abbrevs-literal-after-number '("ms")
+  "Abbreviations that stay as typed right after a number, as in 20 ms.")
+
+(defun jay/abbrev-allowed-after-number-p ()
+  "Return nil when the word before point should stay literal after a number."
+  (save-excursion
+    (let ((lim (point)) start)
+      (backward-word 1)
+      (setq start (point))
+      (forward-word 1)
+      (not (and (member (buffer-substring-no-properties start (min (point) lim))
+                        jay/abbrevs-literal-after-number)
+                (progn (goto-char start)
+                       (looking-back "[0-9][ \t]*" (line-beginning-position))))))))
+
+(add-function :before-while (default-value 'abbrev-expand-function)
+              #'jay/abbrev-allowed-after-number-p)
+#+END_SRC
+
 * quick fix
 #+begin_src emacs-lisp
 (remove-hook 'post-self-insert-hook #'captain--run)
