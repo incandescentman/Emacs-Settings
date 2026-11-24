@@ -362,11 +362,13 @@ Notes:
 
 **** How to use automatic capitalization in Org prose
 
-Captain starts automatically in Org buffers. Type normally and finish the first word of a sentence with Space, punctuation, or Return. Typing ~it seems. maybe ~ produces ~It seems. Maybe ~ when you press Space after ~maybe~. Use ~M-x captain-mode~ to toggle capitalization in the current buffer. Captain works on its own.
+Org starts ~captain-mode~ as its sole capitalization mode and leaves ~auto-capitalize-mode~ off. Captain capitalizes the first word of a sentence when you finish the word with Space, punctuation, or Return. For example, type ~It seems. maybe~ and press Space to get ~It seems. Maybe~. Use ~M-x captain-mode~ to toggle capitalization in the current buffer.
 
-When a comma introduces a double quote, Captain capitalizes the first word inside straight or curly quotes, as in ~He shouted, “Why not?”~. After a quoted period, Captain capitalizes the next sentence. After a quoted question or exclamation, it keeps the case you type, as in ~"Stop!" the guard yelled.~
+After a comma and an opening double quote, Captain capitalizes the first word inside straight or curly quotes, as in ~He shouted, “Why not?”~. This also capitalizes a fragment introduced by a comma. A fragment embedded directly in a sentence keeps the case you type, as in ~She described it as “excitement mixed with apprehension.”~ After a quoted period, Captain capitalizes the next sentence. After a quoted question or exclamation, it keeps the case you type, as in ~"Stop!" the guard yelled.~
 
-Captain skips Org source blocks and recognizes abbreviations such as ~e.g.~ and ~Ms.~. When you insert a sentence before an existing proper noun, Captain changes only the word you just typed. Personal abbreviation shortcuts still apply. The typing rules live in [[file+emacs:/Users/jay/emacs/emacs-settings/spacecraft-mode.org][Spacecraft mode]].
+At the end of a sentence, type ~e.~, ~i.~ or ~p.~ and then press Space or Return, or type a closing parenthesis. The shortcuts expand to ~be.~, ~I.~ and ~on.~ respectively. For example, typing ~(Carry p.)~ produces ~(Carry on.)~. If you continue typing ~e.g.~, ~i.e.~ or ~p.m.~, the abbreviation stays intact.
+
+Captain recognizes periods in abbreviations such as ~Dr.~, ~Ms.~ and ~etc.~. It skips Org source blocks. When you insert a sentence before an existing proper noun, Captain changes only the word you just typed. The typing rules live in [[file+emacs:/Users/jay/emacs/emacs-settings/spacecraft-mode.org][Spacecraft mode]].
 
 ** Org-Roam Profiles
 
