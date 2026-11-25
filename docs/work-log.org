@@ -1,6 +1,10 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-11-25: Preserve final letters in the interactive Org heading cleaner
+
+The [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.org::*remove redundant bold tags from org headings][interactive heading cleaner]] now requires a space or tab before trailing wrapper asterisks. Verified that it preserves bold headings ending in ~Cutout~ and ~WATT~ and removes wrapper stars after either a space or a tab.
+
 * 2026-11-25: Preserve final letters in bold headings pasted into Org
 
 The [[file+emacs:/Users/jay/emacs/emacs-settings/pasteboard-copy-and-paste-functions.el][paste cleaner]] now requires an actual space or tab before stripping trailing heading asterisks. The old pattern matched the letter ~t~ as well, so a bold heading ending in ~cutout~ lost its final letter and closing emphasis marker during Command‑V. The converter now also handles a closing bold marker at the very end of the clipboard text. Replayed the reported clipboard through Command‑V in batch Org and checked both headings. The [[file+emacs:/Users/jay/emacs/emacs-settings/tests/pasteboard-comment-tests.el][paste tests]] cover lowercase and uppercase endings and redundant asterisks separated by spaces or tabs.

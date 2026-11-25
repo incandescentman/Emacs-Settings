@@ -6643,7 +6643,7 @@ Preserve asterisks used for emphasis inside the heading text."
         (end (if (use-region-p) (region-end) (point-max))))
     (save-excursion
       (goto-char start)
-      (while (re-search-forward "^\\(*+\\) \\(.*?\\)[ \\t]+\\*+[ \\t]*$" end t)
+      (while (re-search-forward "^\\(*+\\) \\(.*?\\)[ \t]+\\*+[ \t]*$" end t)
         (let ((stars (match-string 1))
               (heading (match-string 2)))
           (replace-match (concat stars " " heading)
