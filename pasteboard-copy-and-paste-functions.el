@@ -138,7 +138,6 @@ The replacements are defined in the `smart-quotes-replacement-pairs` variable."
         (goto-char beg)
         (while (re-search-forward "\\*\\*" end-marker t)
           (let* ((match-pos (match-beginning 0))
-                 (match-end (match-end 0))
                  (line-start (line-beginning-position))
                  (heading-bound
                   (save-excursion
@@ -150,9 +149,7 @@ The replacements are defined in the `smart-quotes-replacement-pairs` variable."
                       (when (and has-stars (looking-at "\\s-"))
                         (point))))))
             (unless (and heading-bound (< match-pos heading-bound))
-              (goto-char match-pos)
-              (delete-region match-pos match-end)
-              (insert "*")))))
+              (delete-char -1)))))
       ;; Remove lines that contain only '---' (possibly with surrounding spaces)
       (goto-char beg)
       (while (re-search-forward "^\\s-*---\\s-*$" end-marker t)
@@ -315,7 +312,7 @@ Preserves blank lines before headings and # directives (code blocks, properties)
 Converts '** Heading **' to '** Heading', but preserves embedded emphasis."
   (save-excursion
     (goto-char beg)
-    (while (re-search-forward "^\\(\\*+\\) \\(.*?\\)[ \\t]+\\*+[ \\t]*$" end t)
+    (while (re-search-forward "^\\(\\*+\\) \\(.*?\\)[ \t]+\\*+[ \t]*$" end t)
       (replace-match (concat (match-string 1) " " (match-string 2)) t t))))
 
 (defun pasteboard--convert-markdown-inline-emphasis (beg end)

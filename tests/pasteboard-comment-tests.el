@@ -82,6 +82,13 @@ I'd start with Joel or Jenny, whichever relationship is stronger.
     ;; Known edge case: a capitalized, unpunctuated comment looks like a title.
     (should (equal (pasteboard--clean-string "# Love this") "* Love this"))))
 
+(ert-deftest pasteboard-preserves-final-letters-in-bold-headings ()
+  (should (equal (split-string (pasteboard--clean-string "## **1. Cutout**\n## **2. WATT**") "\n" t)
+                 '("** *1. Cutout*" "** *2. WATT*")))
+  (dolist (separator '(" " "\t"))
+    (should (equal (pasteboard--clean-string (concat "** Cutout" separator "**") 'org)
+                   "** Cutout"))))
+
 
 (ert-deftest pasteboard-markdown-prose-backslashes ()
   (let* ((text "1\\. You're using his own enthusiasm as the foundation for the request.\n\n2\\. The Shruti anecdote is the heart of the email. Don't cut it.\n\n3\\. You make the referral feel like a low-stakes introduction.\n\n## My suggested revision\n\nBest,\\\nJay\n")

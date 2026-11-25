@@ -1,6 +1,10 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-11-25: Preserve final letters in bold headings pasted into Org
+
+The [[file+emacs:/Users/jay/emacs/emacs-settings/pasteboard-copy-and-paste-functions.el][paste cleaner]] now requires an actual space or tab before stripping trailing heading asterisks. The old pattern matched the letter ~t~ as well, so a bold heading ending in ~cutout~ lost its final letter and closing emphasis marker during Command‑V. The converter now also handles a closing bold marker at the very end of the clipboard text. Replayed the reported clipboard through Command‑V in batch Org and checked both headings. The [[file+emacs:/Users/jay/emacs/emacs-settings/tests/pasteboard-comment-tests.el][paste tests]] cover lowercase and uppercase endings and redundant asterisks separated by spaces or tabs.
+
 * 2026-11-24: Keep the Org typing audit in the regression suite
 
 The [[file+emacs:/Users/jay/emacs/emacs-settings/tests/captain-typing-tests.el][Captain typing suite]] now loads [[file+emacs:/Users/jay/emacs/emacs-settings/tests/fixtures/captain-typing-cases.el][58 strict audit cases and 13 shortcut follow-ups]]. Each case has its own ERT name and replays keystrokes through the Org bindings. With Captain and Org on the batch load path and the configuration tangled, run ~emacs -Q --batch -l tests/captain-typing-tests.el -f ert-run-tests-batch-and-exit~ from the repository root.
