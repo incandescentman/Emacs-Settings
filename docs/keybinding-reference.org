@@ -369,7 +369,7 @@ Annotations from [[file+emacs:/Users/jay/emacs/emacs-settings/docs/keybinding-an
 - *[NEW]* - ~<C-up>~ :: =org-metaup=
 - *[NEW]* - ~<C-down>~ :: =org-metadown=
 - *[NEW]* - ~M-<return>~ :: =smart-org-meta-return-dwim=
-- *[NEW]* - ~M-S-<return>~ :: =smart-org-insert-todo-heading-dwim=
+- *[NEW]* - ~M-S-<return>~ :: =smart-org-insert-todo-heading-dwim= — Insert a same-level heading on the next line with the current active TODO keyword. A completed or unmarked heading starts a new TODO. In a plain list, insert an unchecked checkbox item.
 - *[NEW]* - ~C-M-<return>~ :: =smart-org-insert-subheading=
 - *[NEW]* - ~<C-S-M-return>~ :: =smart-org-insert-todo-subheading=
 - *[NEW]* - ~<C-s-return>~ :: =smart-org-insert-todo-subheading=

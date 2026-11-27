@@ -209,12 +209,7 @@ formatted text without changing the buffer."
 #+BEGIN_SRC emacs-lisp
 (defun smart-org-insert-todo-heading-dwim ()
   (interactive)
-  (let ((listitem-or-checkbox (org-plain-text-list-p)))
-    (call-rebinding-org-blank-behaviour 'org-insert-heading)
-    (if listitem-or-checkbox
-        (insert "[ ] ")
-        (insert "TODO ")))
-)
+  (call-rebinding-org-blank-behaviour 'org-insert-todo-heading))
 
 #+END_SRC
 

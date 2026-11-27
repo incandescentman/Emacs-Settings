@@ -1,6 +1,10 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-11-27: Carry the current TODO keyword into the next heading
+
+The [[file+emacs:/Users/jay/emacs/emacs-settings/org-authoring.org::*smart-org-insert-todo-heading-dwim][TODO heading command]] now delegates to Org while keeping adjacent headings on consecutive lines. Verified the live shortcut with an active intention, a completed heading, and a plain list item.
+
 * 2026-11-25: Preserve final letters in the interactive Org heading cleaner
 
 The [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.org::*remove redundant bold tags from org headings][interactive heading cleaner]] now requires a space or tab before trailing wrapper asterisks. Verified that it preserves bold headings ending in ~Cutout~ and ~WATT~ and removes wrapper stars after either a space or a tab.
