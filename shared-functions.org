@@ -4888,6 +4888,10 @@ irony
 - But nicely formatted
 
 #+begin_src emacs-lisp
+(with-eval-after-load 'define-word
+  (when-let* ((service (assq 'wordnik define-word-services)))
+    (setf (nth 1 service) "https://www.wordnik.com/words/%s")))
+
 (defun define-word--convert-html-tag-to-face (str)
  "Replace semantical HTML markup in STR with the relevant faces."
  (with-temp-buffer

@@ -1,6 +1,10 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-11-28: Restore word definitions on Command-Shift-D
+
+Updated the Wordnik address in the [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.org::*~define-word~][dictionary configuration]]. The package’s old address returned HTTP 404 for “irony.” The existing word-at-point command retrieved definitions from the HTTPS address.
+
 * 2026-11-27: Carry the current TODO keyword into the next heading
 
 The [[file+emacs:/Users/jay/emacs/emacs-settings/org-authoring.org::*smart-org-insert-todo-heading-dwim][TODO heading command]] now delegates to Org while keeping adjacent headings on consecutive lines. Verified the live shortcut with an active intention, a completed heading, and a plain list item.
