@@ -3,7 +3,7 @@
 
 * 2026-11-28: Document how to remove an unwanted autocorrection
 
-Added the steps for removing a live abbrev to the [[file+emacs:/Users/jay/emacs/emacs-settings/docs/instructions.org::*How to remove an abbrev that autocorrects a word][Emacs instructions]].
+Added the steps for removing a live abbrev to the [[file+emacs:/Users/jay/emacs/emacs-settings/docs/instructions.org::*How to remove / delete an abbrev that autocorrects a word][Emacs instructions]].
 
 * 2026-11-28: Restore word definitions on Command-Shift-D
 
