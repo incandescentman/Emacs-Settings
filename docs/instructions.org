@@ -370,6 +370,10 @@ At the end of a sentence, type ~e.~, ~i.~ or ~p.~ and then press Space or Return
 
 Captain recognizes periods in abbreviations such as ~Dr.~, ~Ms.~ and ~etc.~. It skips Org source blocks. When you insert a sentence before an existing proper noun, Captain changes only the word you just typed. The typing rules live in [[file+emacs:/Users/jay/emacs/emacs-settings/spacecraft-mode.org][Spacecraft mode]].
 
+**** How to remove an abbrev that autocorrects a word
+
+Run ~M-x edit-abbrevs~. Find the word you type (for example, ~chimichurri~), delete its entire entry line, and press ~C-c C-c~ to apply the change immediately. Editing the [[file+emacs:/Users/jay/emacs/abbrevs/.abbrev_defs][saved abbrev file]] alone leaves the old correction active in the running Emacs session.
+
 ** Org-Roam Profiles
 
 Switch between completely separate note databases:

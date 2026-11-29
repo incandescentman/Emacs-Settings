@@ -1,6 +1,10 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-11-28: Document how to remove an unwanted autocorrection
+
+Added the steps for removing a live abbrev to the [[file+emacs:/Users/jay/emacs/emacs-settings/docs/instructions.org::*How to remove an abbrev that autocorrects a word][Emacs instructions]].
+
 * 2026-11-28: Restore word definitions on Command-Shift-D
 
 Updated the Wordnik address in the [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.org::*~define-word~][dictionary configuration]]. The package’s old address returned HTTP 404 for “irony.” The existing word-at-point command retrieved definitions from the HTTPS address.
