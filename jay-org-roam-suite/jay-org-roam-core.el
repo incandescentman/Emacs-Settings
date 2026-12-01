@@ -554,6 +554,7 @@ Default is `jay/revenue-block-default-sprints' (3 sprints ~= 90 minutes)."
     ("Glasses plan and vision coverage" . "/Users/jay/Dropbox/reference/health-reference/vsp-vision-coverage-summary.org")
     ("Jay's Goals" . "/Users/jay/.claude/jays-goals.org")
     ("Goal: Speak at Schools" . "/Users/jay/Dropbox/the-dixit-system/goals/socratic/speak/speak-at-schools/20261117164302-goal_speak_at_schools.org")
+    ("Standing Commitments: what to do each weekday" . "/Users/jay/Dropbox/the-dixit-system/goals/standing-commitments-what-to-do-each-weekday.org")
     ("Social Principles Streamlined" . "/Users/jay/Dropbox/social/social-principles-streamlined.org"))
   "Non-Org-roam files offered by `jay/org-roam-node-find-recent'.
 Each entry is a cons cell (LABEL . PATH).  LABEL is the text you type
@@ -614,6 +615,49 @@ Passing OTHER-WINDOW mirrors `org-roam-node-find' prefix behavior."
        (t (org-roam-capture- :node (org-roam-node-create :title choice)
                              :props '(:finalize find-file)))))))
 
+(defun jay/org-roam-node-insert-with-extras ()
+  "Insert a link to an Org-roam node or to a pinned file.
+Files listed in `jay/org-roam-extra-find-files' are offered alongside
+the nodes.  Choosing one inserts a file+emacs link labeled with its
+entry name, or with the active region's text.  Choosing a node, or
+typing a new title, behaves exactly like `org-roam-node-insert'."
+  (interactive)
+  (jay/with-org-roam
+    (let* ((region-text (when (region-active-p)
+                          (org-link-display-format
+                           (buffer-substring-no-properties
+                            (region-beginning) (region-end)))))
+           (extras (jay/org-roam-extra-find--candidates))
+           (nodes (org-roam-node-read--completions
+                   nil #'org-roam-node-read-sort-by-file-mtime))
+           (candidates (append extras nodes))
+           (choice (completing-read
+                    "Node: "
+                    (lambda (string pred action)
+                      (if (eq action 'metadata)
+                          '(metadata
+                            (display-sort-function . identity)
+                            (cycle-sort-function . identity)
+                            (annotation-function . jay/org-roam-node-find--annotation)
+                            (category . org-roam-node))
+                        (complete-with-action action candidates string pred)))
+                    nil nil region-text 'org-roam-node-history))
+           (extra (cdr (assoc choice extras))))
+      (if extra
+          (let ((label (or region-text
+                           (car (seq-find (lambda (entry)
+                                            (string= (expand-file-name (cdr entry)) extra))
+                                          jay/org-roam-extra-find-files)))))
+            (when (region-active-p)
+              (delete-region (region-beginning) (region-end)))
+            (insert (org-link-make-string (concat "file+emacs:" extra) label))
+            (deactivate-mark))
+        (let ((node (or (cdr (assoc choice nodes))
+                        (org-roam-node-create :title choice))))
+          (cl-letf (((symbol-function 'org-roam-node-read)
+                     (lambda (&rest _) node)))
+            (org-roam-node-insert)))))))
+
 ;; Keybindings -----------------------------------------------------------------
 (jay/bind-roam "f" jay/org-roam-node-find-recent)
 (jay/bind-roam "l" org-roam-buffer-toggle)
@@ -650,7 +694,7 @@ Passing OTHER-WINDOW mirrors `org-roam-node-find' prefix behavior."
 (jay/bind-roam "t" org-transclusion-make-from-link t)
 
 (global-set-key (kbd "S-s-<up>")    #'jay/org-roam-backlinks-buffer)
-(global-set-key (kbd "S-s-<left>")  (lambda () (interactive) (jay/with-org-roam (call-interactively #'org-roam-node-insert))))
+(global-set-key (kbd "S-s-<left>")  #'jay/org-roam-node-insert-with-extras)
 (global-set-key (kbd "S-s-<right>") #'jay/org-roam-node-find-recent)
 (global-set-key (kbd "s-/ sn")      #'jay/org-roam-search-nodes)
 (global-set-key (kbd "s-:")         (lambda () (interactive) (jay/with-org-roam (org-roam-dailies-goto-today))))

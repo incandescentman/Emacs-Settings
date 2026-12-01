@@ -7467,3 +7467,948 @@ Do not reopen startup optimization merely because this append-only file is modif
 | load buffer-stack.el | 0.0008 |
 | load xah-replace-pairs.el | 0.0008 |
 | load jay-osx.el | 0.0007 |
+* 2026-09-28 01:43:36
+- Emacs: 29.4
+- Org: 9.8.10
+- Total init time: 2.206s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load shared-functions.org | 0.4504 |
+| org-babel-load search-commands.org | 0.1830 |
+| require jay-org-roam-core | 0.0989 |
+| org-babel-load gnu-emacs-startup.org | 0.0672 |
+| org-babel-load goals-agenda.org | 0.0273 |
+| load frame-cmds.el | 0.0255 |
+| org-babel-load org-export.org | 0.0205 |
+| load keys.el | 0.0167 |
+| org-babel-load spacecraft-mode.org | 0.0073 |
+| load poetry_JD.el | 0.0071 |
+| load skeletons.el | 0.0069 |
+| load prelude-core.el | 0.0055 |
+| load pasteboard-copy-and-paste-functions.el | 0.0029 |
+| load auto-capitalize.el | 0.0021 |
+| org-babel-load spellcheck.org | 0.0020 |
+| load jay-org-roam-extras.el | 0.0012 |
+| load jay-goals-system.el | 0.0010 |
+| load prelude-key-chord.el | 0.0010 |
+| org-babel-load org-authoring.org | 0.0009 |
+| load buffer-stack.el | 0.0008 |
+| org-babel-load fonts-and-themes.org | 0.0008 |
+| load xah-replace-pairs.el | 0.0008 |
+| load chatgpt2org.el | 0.0006 |
+| load jay-osx.el | 0.0005 |
+* 2026-09-28 01:45:41
+- Emacs: 29.4
+- Org: 9.8.10
+- Total init time: 12.055s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load shared-functions.org | 0.3949 |
+| org-babel-load search-commands.org | 0.1911 |
+| require jay-org-roam-core | 0.0700 |
+| load frame-cmds.el | 0.0235 |
+| load keys.el | 0.0223 |
+| org-babel-load goals-agenda.org | 0.0214 |
+| org-babel-load org-export.org | 0.0214 |
+| org-babel-load spacecraft-mode.org | 0.0082 |
+| org-babel-load gnu-emacs-startup.org | 0.0074 |
+| load poetry_JD.el | 0.0072 |
+| load skeletons.el | 0.0072 |
+| load prelude-core.el | 0.0056 |
+| load pasteboard-copy-and-paste-functions.el | 0.0034 |
+| load auto-capitalize.el | 0.0023 |
+| org-babel-load spellcheck.org | 0.0017 |
+| load jay-org-roam-extras.el | 0.0016 |
+| load jay-goals-system.el | 0.0014 |
+| org-babel-load fonts-and-themes.org | 0.0011 |
+| load xah-replace-pairs.el | 0.0009 |
+| load buffer-stack.el | 0.0009 |
+| load prelude-key-chord.el | 0.0009 |
+| load chatgpt2org.el | 0.0009 |
+| org-babel-load org-authoring.org | 0.0008 |
+| load jay-osx.el | 0.0006 |
+* 2026-09-28 19:04:16
+- Emacs: 29.4
+- Org: 9.8.10
+- Total init time: 1.924s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load search-commands.org | 1.3586 |
+| org-babel-load shared-functions.org | 0.4052 |
+| require jay-org-roam-core | 0.1287 |
+| org-babel-load goals-agenda.org | 0.1221 |
+| org-babel-load gnu-emacs-startup.org | 0.0444 |
+| load frame-cmds.el | 0.0229 |
+| org-babel-load org-export.org | 0.0214 |
+| load keys.el | 0.0180 |
+| org-babel-load spacecraft-mode.org | 0.0077 |
+| load poetry_JD.el | 0.0071 |
+| load skeletons.el | 0.0068 |
+| load prelude-core.el | 0.0047 |
+| load pasteboard-copy-and-paste-functions.el | 0.0036 |
+| org-babel-load spellcheck.org | 0.0025 |
+| load auto-capitalize.el | 0.0020 |
+| org-babel-load org-authoring.org | 0.0016 |
+| load jay-osx.el | 0.0016 |
+| org-babel-load fonts-and-themes.org | 0.0015 |
+| load jay-goals-system.el | 0.0014 |
+| load jay-org-roam-extras.el | 0.0010 |
+| load buffer-stack.el | 0.0010 |
+| load prelude-key-chord.el | 0.0009 |
+| load chatgpt2org.el | 0.0008 |
+| load xah-replace-pairs.el | 0.0008 |
+* 2026-09-29 13:30:02
+- Emacs: 29.4
+- Org: 9.8.10
+- Total init time: 2.391s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load search-commands.org | 2.6207 |
+| org-babel-load shared-functions.org | 0.5032 |
+| require jay-org-roam-core | 0.1106 |
+| org-babel-load goals-agenda.org | 0.0952 |
+| org-babel-load gnu-emacs-startup.org | 0.0508 |
+| load frame-cmds.el | 0.0264 |
+| org-babel-load org-export.org | 0.0233 |
+| load keys.el | 0.0181 |
+| org-babel-load spacecraft-mode.org | 0.0097 |
+| load skeletons.el | 0.0080 |
+| load poetry_JD.el | 0.0079 |
+| load prelude-core.el | 0.0059 |
+| load pasteboard-copy-and-paste-functions.el | 0.0040 |
+| org-babel-load spellcheck.org | 0.0025 |
+| load auto-capitalize.el | 0.0023 |
+| load jay-goals-system.el | 0.0015 |
+| org-babel-load org-authoring.org | 0.0013 |
+| org-babel-load fonts-and-themes.org | 0.0013 |
+| load jay-org-roam-extras.el | 0.0012 |
+| load prelude-key-chord.el | 0.0010 |
+| load chatgpt2org.el | 0.0010 |
+| load buffer-stack.el | 0.0009 |
+| load xah-replace-pairs.el | 0.0008 |
+| load jay-osx.el | 0.0007 |
+* 2026-09-29 23:56:49
+- Emacs: 29.4
+- Org: 9.8.10
+- Total init time: 15.308s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load shared-functions.org | 0.3927 |
+| org-babel-load search-commands.org | 0.2015 |
+| require jay-org-roam-core | 0.0963 |
+| org-babel-load goals-agenda.org | 0.0910 |
+| load frame-cmds.el | 0.0272 |
+| org-babel-load org-export.org | 0.0224 |
+| load keys.el | 0.0209 |
+| load poetry_JD.el | 0.0086 |
+| org-babel-load gnu-emacs-startup.org | 0.0085 |
+| org-babel-load spacecraft-mode.org | 0.0080 |
+| load prelude-core.el | 0.0064 |
+| load pasteboard-copy-and-paste-functions.el | 0.0035 |
+| org-babel-load spellcheck.org | 0.0028 |
+| load auto-capitalize.el | 0.0028 |
+| org-babel-load org-authoring.org | 0.0017 |
+| load jay-goals-system.el | 0.0015 |
+| load jay-org-roam-extras.el | 0.0013 |
+| org-babel-load fonts-and-themes.org | 0.0012 |
+| load chatgpt2org.el | 0.0012 |
+| load skeletons.el | 0.0010 |
+| load prelude-key-chord.el | 0.0010 |
+| load buffer-stack.el | 0.0010 |
+| load xah-replace-pairs.el | 0.0008 |
+| load jay-osx.el | 0.0007 |
+* 2026-09-30 12:29:28
+- Emacs: 29.4
+- Org: 9.8.10
+- Total init time: 2.197s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load search-commands.org | 3.4571 |
+| org-babel-load shared-functions.org | 0.5063 |
+| require jay-org-roam-core | 0.2594 |
+| org-babel-load gnu-emacs-startup.org | 0.0486 |
+| org-babel-load goals-agenda.org | 0.0422 |
+| load frame-cmds.el | 0.0299 |
+| org-babel-load org-export.org | 0.0244 |
+| load keys.el | 0.0209 |
+| load poetry_JD.el | 0.0132 |
+| load skeletons.el | 0.0125 |
+| org-babel-load spacecraft-mode.org | 0.0104 |
+| load prelude-core.el | 0.0088 |
+| load pasteboard-copy-and-paste-functions.el | 0.0046 |
+| load auto-capitalize.el | 0.0025 |
+| org-babel-load spellcheck.org | 0.0021 |
+| load jay-org-roam-extras.el | 0.0019 |
+| org-babel-load fonts-and-themes.org | 0.0019 |
+| load jay-goals-system.el | 0.0018 |
+| load prelude-key-chord.el | 0.0014 |
+| org-babel-load org-authoring.org | 0.0013 |
+| load chatgpt2org.el | 0.0010 |
+| load buffer-stack.el | 0.0010 |
+| load xah-replace-pairs.el | 0.0009 |
+| load jay-osx.el | 0.0009 |
+* 2026-09-30 16:31:49
+- Emacs: 29.4
+- Org: 9.8.10
+- Total init time: 2.520s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load search-commands.org | 3.1526 |
+| org-babel-load shared-functions.org | 0.5102 |
+| require jay-org-roam-core | 0.1185 |
+| org-babel-load gnu-emacs-startup.org | 0.0491 |
+| org-babel-load goals-agenda.org | 0.0302 |
+| load frame-cmds.el | 0.0289 |
+| org-babel-load org-export.org | 0.0247 |
+| load keys.el | 0.0201 |
+| org-babel-load spacecraft-mode.org | 0.0097 |
+| load skeletons.el | 0.0087 |
+| load poetry_JD.el | 0.0086 |
+| load prelude-core.el | 0.0059 |
+| load pasteboard-copy-and-paste-functions.el | 0.0042 |
+| org-babel-load spellcheck.org | 0.0025 |
+| load auto-capitalize.el | 0.0023 |
+| org-babel-load org-authoring.org | 0.0016 |
+| org-babel-load fonts-and-themes.org | 0.0014 |
+| load jay-goals-system.el | 0.0012 |
+| load prelude-key-chord.el | 0.0011 |
+| load jay-org-roam-extras.el | 0.0011 |
+| load buffer-stack.el | 0.0009 |
+| load chatgpt2org.el | 0.0009 |
+| load xah-replace-pairs.el | 0.0009 |
+| load jay-osx.el | 0.0008 |
+* 2026-10-04 23:15:20
+- Emacs: 29.4
+- Org: 9.8.10
+- Total init time: 2.614s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load shared-functions.org | 1.2734 |
+| org-babel-load search-commands.org | 0.2735 |
+| load frame-cmds.el | 0.1886 |
+| require jay-org-roam-core | 0.1230 |
+| org-babel-load gnu-emacs-startup.org | 0.0620 |
+| load keys.el | 0.0287 |
+| org-babel-load goals-agenda.org | 0.0227 |
+| org-babel-load org-export.org | 0.0225 |
+| load poetry_JD.el | 0.0112 |
+| load skeletons.el | 0.0101 |
+| org-babel-load spacecraft-mode.org | 0.0084 |
+| load prelude-core.el | 0.0053 |
+| load auto-capitalize.el | 0.0047 |
+| load pasteboard-copy-and-paste-functions.el | 0.0039 |
+| load prelude-key-chord.el | 0.0024 |
+| org-babel-load spellcheck.org | 0.0018 |
+| load buffer-stack.el | 0.0017 |
+| load xah-replace-pairs.el | 0.0015 |
+| load jay-org-roam-extras.el | 0.0011 |
+| load jay-goals-system.el | 0.0011 |
+| org-babel-load org-authoring.org | 0.0010 |
+| load chatgpt2org.el | 0.0010 |
+| load jay-osx.el | 0.0010 |
+| org-babel-load fonts-and-themes.org | 0.0009 |
+* 2026-10-06 14:07:01
+- Emacs: 29.4
+- Org: 9.8.10
+- Total init time: 46.638s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load search-commands.org | 4.2371 |
+| org-babel-load shared-functions.org | 0.4699 |
+| require jay-org-roam-core | 0.1234 |
+| org-babel-load goals-agenda.org | 0.1096 |
+| org-babel-load org-export.org | 0.0311 |
+| load frame-cmds.el | 0.0301 |
+| load keys.el | 0.0255 |
+| load poetry_JD.el | 0.0115 |
+| org-babel-load spacecraft-mode.org | 0.0106 |
+| org-babel-load gnu-emacs-startup.org | 0.0090 |
+| load prelude-core.el | 0.0075 |
+| load pasteboard-copy-and-paste-functions.el | 0.0044 |
+| load auto-capitalize.el | 0.0033 |
+| org-babel-load spellcheck.org | 0.0025 |
+| org-babel-load fonts-and-themes.org | 0.0024 |
+| load jay-goals-system.el | 0.0019 |
+| load jay-org-roam-extras.el | 0.0017 |
+| load buffer-stack.el | 0.0015 |
+| org-babel-load org-authoring.org | 0.0014 |
+| load prelude-key-chord.el | 0.0012 |
+| load xah-replace-pairs.el | 0.0011 |
+| load chatgpt2org.el | 0.0011 |
+| load jay-osx.el | 0.0010 |
+| load skeletons.el | 0.0010 |
+* 2026-10-10 23:46:02
+- Emacs: 29.4
+- Org: 9.8.10
+- Total init time: 7.219s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load search-commands.org | 2.4098 |
+| org-babel-load shared-functions.org | 0.3929 |
+| require jay-org-roam-core | 0.0894 |
+| org-babel-load goals-agenda.org | 0.0801 |
+| load frame-cmds.el | 0.0211 |
+| org-babel-load org-export.org | 0.0189 |
+| load keys.el | 0.0171 |
+| load skeletons.el | 0.0066 |
+| org-babel-load gnu-emacs-startup.org | 0.0066 |
+| load poetry_JD.el | 0.0063 |
+| org-babel-load spacecraft-mode.org | 0.0061 |
+| load prelude-core.el | 0.0044 |
+| load pasteboard-copy-and-paste-functions.el | 0.0029 |
+| org-babel-load spellcheck.org | 0.0020 |
+| load auto-capitalize.el | 0.0018 |
+| org-babel-load org-authoring.org | 0.0013 |
+| load jay-goals-system.el | 0.0013 |
+| org-babel-load fonts-and-themes.org | 0.0011 |
+| load jay-org-roam-extras.el | 0.0010 |
+| load chatgpt2org.el | 0.0009 |
+| load prelude-key-chord.el | 0.0008 |
+| load buffer-stack.el | 0.0008 |
+| load jay-osx.el | 0.0007 |
+| load xah-replace-pairs.el | 0.0007 |
+* 2026-10-12 00:37:58
+- Emacs: 29.4
+- Org: 9.8.10
+- Total init time: 7.945s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load shared-functions.org | 0.4144 |
+| org-babel-load search-commands.org | 0.1680 |
+| require jay-org-roam-core | 0.0994 |
+| org-babel-load goals-agenda.org | 0.0987 |
+| load frame-cmds.el | 0.0239 |
+| org-babel-load org-export.org | 0.0232 |
+| load keys.el | 0.0195 |
+| load poetry_JD.el | 0.0079 |
+| org-babel-load spacecraft-mode.org | 0.0074 |
+| org-babel-load gnu-emacs-startup.org | 0.0073 |
+| load skeletons.el | 0.0071 |
+| load prelude-core.el | 0.0052 |
+| load pasteboard-copy-and-paste-functions.el | 0.0034 |
+| org-babel-load spellcheck.org | 0.0029 |
+| load auto-capitalize.el | 0.0022 |
+| load jay-goals-system.el | 0.0021 |
+| org-babel-load org-authoring.org | 0.0016 |
+| org-babel-load fonts-and-themes.org | 0.0012 |
+| load jay-org-roam-extras.el | 0.0012 |
+| load chatgpt2org.el | 0.0011 |
+| load jay-osx.el | 0.0009 |
+| load prelude-key-chord.el | 0.0009 |
+| load buffer-stack.el | 0.0009 |
+| load xah-replace-pairs.el | 0.0009 |
+* 2026-10-13 04:07:45
+- Emacs: 29.4
+- Org: 9.8.10
+- Total init time: 8.235s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load search-commands.org | 2.6749 |
+| org-babel-load shared-functions.org | 0.5039 |
+| require jay-org-roam-core | 0.1799 |
+| org-babel-load goals-agenda.org | 0.0539 |
+| load keys.el | 0.0279 |
+| load frame-cmds.el | 0.0264 |
+| org-babel-load org-export.org | 0.0240 |
+| org-babel-load fonts-and-themes.org | 0.0105 |
+| load skeletons.el | 0.0098 |
+| load poetry_JD.el | 0.0088 |
+| org-babel-load gnu-emacs-startup.org | 0.0086 |
+| org-babel-load spacecraft-mode.org | 0.0083 |
+| load prelude-core.el | 0.0067 |
+| org-babel-load org-authoring.org | 0.0036 |
+| load jay-goals-system.el | 0.0032 |
+| load pasteboard-copy-and-paste-functions.el | 0.0032 |
+| org-babel-load spellcheck.org | 0.0029 |
+| load auto-capitalize.el | 0.0027 |
+| load jay-org-roam-extras.el | 0.0023 |
+| load prelude-key-chord.el | 0.0016 |
+| load buffer-stack.el | 0.0014 |
+| load chatgpt2org.el | 0.0009 |
+| load xah-replace-pairs.el | 0.0009 |
+| load jay-osx.el | 0.0008 |
+* 2026-10-18 03:53:00
+- Emacs: 29.4
+- Org: 9.8.10
+- Total init time: 3.296s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load search-commands.org | 2.1430 |
+| org-babel-load shared-functions.org | 0.9174 |
+| require jay-org-roam-core | 0.1365 |
+| org-babel-load goals-agenda.org | 0.1048 |
+| org-babel-load gnu-emacs-startup.org | 0.0683 |
+| org-babel-load org-export.org | 0.0434 |
+| load frame-cmds.el | 0.0385 |
+| load keys.el | 0.0272 |
+| org-babel-load spacecraft-mode.org | 0.0162 |
+| load poetry_JD.el | 0.0089 |
+| load skeletons.el | 0.0083 |
+| load prelude-core.el | 0.0060 |
+| load pasteboard-copy-and-paste-functions.el | 0.0050 |
+| org-babel-load spellcheck.org | 0.0047 |
+| load jay-osx.el | 0.0027 |
+| load auto-capitalize.el | 0.0026 |
+| org-babel-load fonts-and-themes.org | 0.0021 |
+| load jay-org-roam-extras.el | 0.0021 |
+| load buffer-stack.el | 0.0018 |
+| load xah-replace-pairs.el | 0.0016 |
+| load jay-goals-system.el | 0.0015 |
+| org-babel-load org-authoring.org | 0.0015 |
+| load prelude-key-chord.el | 0.0011 |
+| load chatgpt2org.el | 0.0010 |
+* 2026-10-25 16:40:27
+- Emacs: 29.4
+- Org: 9.8.10
+- Total init time: 4.045s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load search-commands.org | 8.1426 |
+| org-babel-load shared-functions.org | 0.8490 |
+| require jay-org-roam-core | 0.1208 |
+| org-babel-load goals-agenda.org | 0.0777 |
+| org-babel-load gnu-emacs-startup.org | 0.0477 |
+| load frame-cmds.el | 0.0250 |
+| org-babel-load org-export.org | 0.0241 |
+| load keys.el | 0.0230 |
+| org-babel-load spacecraft-mode.org | 0.0096 |
+| load poetry_JD.el | 0.0086 |
+| load skeletons.el | 0.0083 |
+| load prelude-core.el | 0.0055 |
+| load pasteboard-copy-and-paste-functions.el | 0.0037 |
+| load auto-capitalize.el | 0.0030 |
+| org-babel-load spellcheck.org | 0.0023 |
+| load jay-goals-system.el | 0.0018 |
+| org-babel-load fonts-and-themes.org | 0.0017 |
+| load jay-osx.el | 0.0016 |
+| load jay-org-roam-extras.el | 0.0014 |
+| org-babel-load org-authoring.org | 0.0012 |
+| load buffer-stack.el | 0.0011 |
+| load xah-replace-pairs.el | 0.0011 |
+| load chatgpt2org.el | 0.0010 |
+| load prelude-key-chord.el | 0.0008 |
+* 2026-10-25 16:55:10
+- Emacs: 29.4
+- Org: 9.8.10
+- Total init time: 11.406s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load shared-functions.org | 0.3931 |
+| org-babel-load search-commands.org | 0.1614 |
+| org-babel-load goals-agenda.org | 0.0885 |
+| require jay-org-roam-core | 0.0765 |
+| load frame-cmds.el | 0.0242 |
+| load keys.el | 0.0219 |
+| org-babel-load org-export.org | 0.0198 |
+| load poetry_JD.el | 0.0088 |
+| load skeletons.el | 0.0073 |
+| org-babel-load gnu-emacs-startup.org | 0.0072 |
+| org-babel-load spacecraft-mode.org | 0.0069 |
+| load prelude-core.el | 0.0045 |
+| load pasteboard-copy-and-paste-functions.el | 0.0036 |
+| org-babel-load org-authoring.org | 0.0032 |
+| load auto-capitalize.el | 0.0022 |
+| org-babel-load spellcheck.org | 0.0019 |
+| load jay-goals-system.el | 0.0012 |
+| org-babel-load fonts-and-themes.org | 0.0011 |
+| load jay-org-roam-extras.el | 0.0010 |
+| load xah-replace-pairs.el | 0.0009 |
+| load chatgpt2org.el | 0.0008 |
+| load buffer-stack.el | 0.0008 |
+| load prelude-key-chord.el | 0.0007 |
+| load jay-osx.el | 0.0007 |
+* 2026-10-31 20:02:09
+- Emacs: 31.1.50
+- Org: 9.8.10
+- Total init time: 1.521s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load shared-functions.org | 0.3612 |
+| org-babel-load search-commands.org | 0.1674 |
+| require jay-org-roam-core | 0.0731 |
+| load buffer-stack.el | 0.0366 |
+| org-babel-load gnu-emacs-startup.org | 0.0339 |
+| org-babel-load goals-agenda.org | 0.0207 |
+| load frame-cmds.el | 0.0175 |
+| org-babel-load org-export.org | 0.0150 |
+| load keys.el | 0.0062 |
+| org-babel-load spacecraft-mode.org | 0.0057 |
+| load poetry_JD.el | 0.0049 |
+| load skeletons.el | 0.0047 |
+| load prelude-core.el | 0.0034 |
+| load pasteboard-copy-and-paste-functions.el | 0.0028 |
+| load auto-capitalize.el | 0.0018 |
+| org-babel-load spellcheck.org | 0.0017 |
+| org-babel-load web-capture.org | 0.0015 |
+| load jay-org-roam-extras.el | 0.0010 |
+| load jay-goals-system.el | 0.0008 |
+| org-babel-load org-authoring.org | 0.0008 |
+| org-babel-load fonts-and-themes.org | 0.0007 |
+| load prelude-key-chord.el | 0.0006 |
+| load chatgpt2org.el | 0.0005 |
+| load xah-replace-pairs.el | 0.0005 |
+| load jay-osx.el | 0.0005 |
+* 2026-10-31 20:13:32
+- Emacs: 31.1.50
+- Org: 9.8.10
+- Total init time: 2.407s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load shared-functions.org | 0.4385 |
+| require jay-org-roam-core | 0.0861 |
+| org-babel-load search-commands.org | 0.0842 |
+| load buffer-stack.el | 0.0459 |
+| org-babel-load gnu-emacs-startup.org | 0.0445 |
+| org-babel-load goals-agenda.org | 0.0277 |
+| load frame-cmds.el | 0.0232 |
+| org-babel-load org-export.org | 0.0190 |
+| load keys.el | 0.0081 |
+| org-babel-load spacecraft-mode.org | 0.0069 |
+| load poetry_JD.el | 0.0067 |
+| load skeletons.el | 0.0061 |
+| load prelude-core.el | 0.0047 |
+| load pasteboard-copy-and-paste-functions.el | 0.0035 |
+| load auto-capitalize.el | 0.0024 |
+| org-babel-load spellcheck.org | 0.0020 |
+| org-babel-load web-capture.org | 0.0019 |
+| org-babel-load org-authoring.org | 0.0014 |
+| org-babel-load fonts-and-themes.org | 0.0011 |
+| load jay-org-roam-extras.el | 0.0011 |
+| load jay-goals-system.el | 0.0011 |
+| load chatgpt2org.el | 0.0009 |
+| load xah-replace-pairs.el | 0.0008 |
+| load prelude-key-chord.el | 0.0008 |
+| load jay-osx.el | 0.0006 |
+* 2026-10-31 22:55:49
+- Emacs: 29.4
+- Org: 9.8.10
+- Total init time: 2.265s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load shared-functions.org | 0.4667 |
+| org-babel-load search-commands.org | 0.1441 |
+| require jay-org-roam-core | 0.1146 |
+| org-babel-load goals-agenda.org | 0.0729 |
+| org-babel-load gnu-emacs-startup.org | 0.0411 |
+| load frame-cmds.el | 0.0276 |
+| org-babel-load org-export.org | 0.0237 |
+| load keys.el | 0.0200 |
+| load poetry_JD.el | 0.0089 |
+| org-babel-load spacecraft-mode.org | 0.0083 |
+| load skeletons.el | 0.0083 |
+| load prelude-core.el | 0.0061 |
+| load pasteboard-copy-and-paste-functions.el | 0.0034 |
+| load auto-capitalize.el | 0.0025 |
+| org-babel-load web-capture.org | 0.0022 |
+| org-babel-load spellcheck.org | 0.0021 |
+| org-babel-load org-authoring.org | 0.0016 |
+| load jay-goals-system.el | 0.0013 |
+| load jay-org-roam-extras.el | 0.0012 |
+| org-babel-load fonts-and-themes.org | 0.0012 |
+| load buffer-stack.el | 0.0010 |
+| load chatgpt2org.el | 0.0010 |
+| load xah-replace-pairs.el | 0.0009 |
+| load prelude-key-chord.el | 0.0008 |
+| load jay-osx.el | 0.0007 |
+* 2026-11-01 00:55:03
+- Emacs: 31.1.50
+- Org: 9.8.10
+- Total init time: 7.406s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load search-commands.org | 0.7436 |
+| org-babel-load shared-functions.org | 0.7400 |
+| require jay-org-roam-core | 0.1746 |
+| org-babel-load goals-agenda.org | 0.1164 |
+| org-babel-load gnu-emacs-startup.org | 0.0695 |
+| load buffer-stack.el | 0.0528 |
+| load frame-cmds.el | 0.0245 |
+| org-babel-load org-export.org | 0.0216 |
+| load poetry_JD.el | 0.0206 |
+| org-babel-load spacecraft-mode.org | 0.0155 |
+| load prelude-core.el | 0.0141 |
+| load keys.el | 0.0094 |
+| load skeletons.el | 0.0081 |
+| load pasteboard-copy-and-paste-functions.el | 0.0080 |
+| org-babel-load web-capture.org | 0.0066 |
+| org-babel-load spellcheck.org | 0.0036 |
+| org-babel-load fonts-and-themes.org | 0.0033 |
+| load auto-capitalize.el | 0.0029 |
+| load prelude-key-chord.el | 0.0026 |
+| load jay-org-roam-extras.el | 0.0023 |
+| load jay-goals-system.el | 0.0020 |
+| org-babel-load org-authoring.org | 0.0015 |
+| load jay-osx.el | 0.0011 |
+| load xah-replace-pairs.el | 0.0011 |
+| load chatgpt2org.el | 0.0010 |
+* 2026-11-01 01:51:45
+- Emacs: 31.1.50
+- Org: 9.8.10
+- Total init time: 0.003s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load shared-functions.org | 1.2688 |
+| require jay-org-roam-core | 0.0644 |
+| org-babel-load search-commands.org | 0.0524 |
+| org-babel-load gnu-emacs-startup.org | 0.0265 |
+| org-babel-load goals-agenda.org | 0.0207 |
+| load frame-cmds.el | 0.0151 |
+| org-babel-load org-export.org | 0.0121 |
+| load keys.el | 0.0051 |
+| org-babel-load spacecraft-mode.org | 0.0046 |
+| load poetry_JD.el | 0.0044 |
+| load skeletons.el | 0.0040 |
+| load prelude-core.el | 0.0031 |
+| load pasteboard-copy-and-paste-functions.el | 0.0022 |
+| load auto-capitalize.el | 0.0015 |
+| org-babel-load spellcheck.org | 0.0014 |
+| load buffer-stack.el | 0.0012 |
+| org-babel-load web-capture.org | 0.0012 |
+| load jay-goals-system.el | 0.0007 |
+| load jay-org-roam-extras.el | 0.0006 |
+| org-babel-load fonts-and-themes.org | 0.0006 |
+| org-babel-load org-authoring.org | 0.0005 |
+| load xah-replace-pairs.el | 0.0005 |
+| load prelude-key-chord.el | 0.0004 |
+| load chatgpt2org.el | 0.0004 |
+| load jay-osx.el | 0.0004 |
+* 2026-11-02 13:38:36
+- Emacs: 31.1.50
+- Org: 9.8.10
+- Total init time: 1.828s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load shared-functions.org | 0.3674 |
+| org-babel-load org-export.org | 0.0746 |
+| require jay-org-roam-core | 0.0684 |
+| org-babel-load search-commands.org | 0.0568 |
+| org-babel-load gnu-emacs-startup.org | 0.0262 |
+| org-babel-load goals-agenda.org | 0.0207 |
+| load frame-cmds.el | 0.0154 |
+| load keys.el | 0.0056 |
+| load poetry_JD.el | 0.0054 |
+| org-babel-load spacecraft-mode.org | 0.0048 |
+| load skeletons.el | 0.0043 |
+| load prelude-core.el | 0.0033 |
+| load pasteboard-copy-and-paste-functions.el | 0.0024 |
+| org-babel-load web-capture.org | 0.0017 |
+| org-babel-load spellcheck.org | 0.0017 |
+| load auto-capitalize.el | 0.0016 |
+| org-babel-load fonts-and-themes.org | 0.0011 |
+| load jay-goals-system.el | 0.0009 |
+| load jay-org-roam-extras.el | 0.0009 |
+| load buffer-stack.el | 0.0009 |
+| org-babel-load org-authoring.org | 0.0008 |
+| load chatgpt2org.el | 0.0007 |
+| load xah-replace-pairs.el | 0.0005 |
+| load prelude-key-chord.el | 0.0005 |
+| load jay-osx.el | 0.0004 |
+* 2026-11-02 14:11:17
+- Emacs: 31.1.50
+- Org: 9.8.10
+- Total init time: 3.001s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load shared-functions.org | 1.8768 |
+| org-babel-load search-commands.org | 0.3574 |
+| require jay-org-roam-core | 0.0832 |
+| org-babel-load goals-agenda.org | 0.0455 |
+| org-babel-load gnu-emacs-startup.org | 0.0413 |
+| load frame-cmds.el | 0.0178 |
+| org-babel-load org-export.org | 0.0147 |
+| org-babel-load spacecraft-mode.org | 0.0130 |
+| load keys.el | 0.0067 |
+| load poetry_JD.el | 0.0058 |
+| load skeletons.el | 0.0058 |
+| load pasteboard-copy-and-paste-functions.el | 0.0046 |
+| org-babel-load web-capture.org | 0.0044 |
+| load prelude-core.el | 0.0042 |
+| org-babel-load spellcheck.org | 0.0018 |
+| load auto-capitalize.el | 0.0018 |
+| load jay-goals-system.el | 0.0012 |
+| org-babel-load org-authoring.org | 0.0012 |
+| load jay-org-roam-extras.el | 0.0011 |
+| load buffer-stack.el | 0.0011 |
+| org-babel-load fonts-and-themes.org | 0.0011 |
+| load chatgpt2org.el | 0.0008 |
+| load xah-replace-pairs.el | 0.0006 |
+| load prelude-key-chord.el | 0.0006 |
+| load jay-osx.el | 0.0005 |
+* 2026-11-02 16:24:06
+- Emacs: 29.4
+- Org: 9.8.10
+- Total init time: 1.960s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load shared-functions.org | 0.3750 |
+| org-babel-load search-commands.org | 0.1246 |
+| require jay-org-roam-core | 0.0910 |
+| org-babel-load gnu-emacs-startup.org | 0.0580 |
+| org-babel-load goals-agenda.org | 0.0241 |
+| load frame-cmds.el | 0.0215 |
+| org-babel-load org-export.org | 0.0192 |
+| load keys.el | 0.0163 |
+| org-babel-load spacecraft-mode.org | 0.0076 |
+| load skeletons.el | 0.0066 |
+| load poetry_JD.el | 0.0065 |
+| load prelude-core.el | 0.0046 |
+| load pasteboard-copy-and-paste-functions.el | 0.0032 |
+| org-babel-load web-capture.org | 0.0023 |
+| org-babel-load spellcheck.org | 0.0020 |
+| load auto-capitalize.el | 0.0019 |
+| load buffer-stack.el | 0.0012 |
+| org-babel-load fonts-and-themes.org | 0.0012 |
+| load jay-org-roam-extras.el | 0.0011 |
+| load jay-goals-system.el | 0.0011 |
+| load chatgpt2org.el | 0.0008 |
+| org-babel-load org-authoring.org | 0.0008 |
+| load xah-replace-pairs.el | 0.0007 |
+| load prelude-key-chord.el | 0.0006 |
+| load jay-osx.el | 0.0005 |
+* 2026-11-03 11:39:26
+- Emacs: 31.1.50
+- Org: 9.8.10
+- Total init time: 11.502s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load shared-functions.org | 0.5757 |
+| org-babel-load search-commands.org | 0.2753 |
+| org-babel-load goals-agenda.org | 0.1896 |
+| require jay-org-roam-core | 0.0803 |
+| org-babel-load org-export.org | 0.0169 |
+| load frame-cmds.el | 0.0163 |
+| load poetry_JD.el | 0.0114 |
+| org-babel-load web-capture.org | 0.0112 |
+| org-babel-load spacecraft-mode.org | 0.0079 |
+| load keys.el | 0.0075 |
+| load jay-goals-system.el | 0.0063 |
+| load skeletons.el | 0.0056 |
+| org-babel-load gnu-emacs-startup.org | 0.0052 |
+| load prelude-core.el | 0.0042 |
+| load pasteboard-copy-and-paste-functions.el | 0.0031 |
+| org-babel-load spellcheck.org | 0.0023 |
+| load auto-capitalize.el | 0.0021 |
+| org-babel-load org-authoring.org | 0.0019 |
+| org-babel-load fonts-and-themes.org | 0.0012 |
+| load buffer-stack.el | 0.0012 |
+| load jay-org-roam-extras.el | 0.0010 |
+| load chatgpt2org.el | 0.0009 |
+| load prelude-key-chord.el | 0.0009 |
+| load xah-replace-pairs.el | 0.0008 |
+| load jay-osx.el | 0.0007 |
+* 2026-11-03 23:36:35
+- Emacs: 31.1.50
+- Org: 9.8.10
+- Total init time: 2.466s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load search-commands.org | 2.4719 |
+| org-babel-load shared-functions.org | 0.3404 |
+| org-babel-load goals-agenda.org | 0.0917 |
+| require jay-org-roam-core | 0.0693 |
+| org-babel-load gnu-emacs-startup.org | 0.0359 |
+| load frame-cmds.el | 0.0164 |
+| org-babel-load org-export.org | 0.0152 |
+| load keys.el | 0.0061 |
+| org-babel-load spacecraft-mode.org | 0.0055 |
+| load poetry_JD.el | 0.0053 |
+| load skeletons.el | 0.0049 |
+| load prelude-core.el | 0.0034 |
+| load jay-goals-system.el | 0.0027 |
+| load pasteboard-copy-and-paste-functions.el | 0.0026 |
+| org-babel-load spellcheck.org | 0.0020 |
+| load auto-capitalize.el | 0.0018 |
+| org-babel-load web-capture.org | 0.0017 |
+| org-babel-load org-authoring.org | 0.0015 |
+| org-babel-load fonts-and-themes.org | 0.0012 |
+| load buffer-stack.el | 0.0010 |
+| load jay-org-roam-extras.el | 0.0009 |
+| load chatgpt2org.el | 0.0009 |
+| load jay-osx.el | 0.0006 |
+| load xah-replace-pairs.el | 0.0006 |
+| load prelude-key-chord.el | 0.0006 |
+* 2026-11-06 22:26:16
+- Emacs: 29.4
+- Org: 9.8.10
+- Total init time: 2.319s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load shared-functions.org | 0.3929 |
+| org-babel-load search-commands.org | 0.1276 |
+| require jay-org-roam-core | 0.0941 |
+| org-babel-load gnu-emacs-startup.org | 0.0445 |
+| org-babel-load goals-agenda.org | 0.0297 |
+| load frame-cmds.el | 0.0231 |
+| org-babel-load org-export.org | 0.0209 |
+| load keys.el | 0.0180 |
+| org-babel-load spacecraft-mode.org | 0.0069 |
+| load poetry_JD.el | 0.0064 |
+| load skeletons.el | 0.0064 |
+| load prelude-core.el | 0.0051 |
+| load pasteboard-copy-and-paste-functions.el | 0.0032 |
+| load auto-capitalize.el | 0.0020 |
+| org-babel-load spellcheck.org | 0.0020 |
+| org-babel-load web-capture.org | 0.0017 |
+| org-babel-load fonts-and-themes.org | 0.0017 |
+| load buffer-stack.el | 0.0012 |
+| load jay-goals-system.el | 0.0011 |
+| load jay-org-roam-extras.el | 0.0010 |
+| org-babel-load org-authoring.org | 0.0008 |
+| load xah-replace-pairs.el | 0.0007 |
+| load chatgpt2org.el | 0.0007 |
+| load prelude-key-chord.el | 0.0007 |
+| load jay-osx.el | 0.0005 |
+* 2026-11-10 15:18:53
+- Emacs: 29.4
+- Org: 9.8.10
+- Total init time: 3.060s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load shared-functions.org | 0.4829 |
+| org-babel-load search-commands.org | 0.1670 |
+| require jay-org-roam-core | 0.1283 |
+| org-babel-load gnu-emacs-startup.org | 0.0748 |
+| org-babel-load goals-agenda.org | 0.0591 |
+| load frame-cmds.el | 0.0300 |
+| org-babel-load org-export.org | 0.0240 |
+| load keys.el | 0.0200 |
+| load poetry_JD.el | 0.0095 |
+| load skeletons.el | 0.0093 |
+| org-babel-load spacecraft-mode.org | 0.0087 |
+| load prelude-core.el | 0.0066 |
+| load pasteboard-copy-and-paste-functions.el | 0.0034 |
+| load auto-capitalize.el | 0.0025 |
+| org-babel-load spellcheck.org | 0.0024 |
+| org-babel-load web-capture.org | 0.0022 |
+| load jay-org-roam-extras.el | 0.0012 |
+| load jay-goals-system.el | 0.0012 |
+| load buffer-stack.el | 0.0012 |
+| org-babel-load fonts-and-themes.org | 0.0011 |
+| org-babel-load org-authoring.org | 0.0010 |
+| load prelude-key-chord.el | 0.0008 |
+| load xah-replace-pairs.el | 0.0008 |
+| load chatgpt2org.el | 0.0008 |
+| load jay-osx.el | 0.0006 |
+* 2026-11-16 14:02:16
+- Emacs: 31.1.50
+- Org: 9.8.10
+- Total init time: 2.862s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load search-commands.org | 2.5256 |
+| org-babel-load shared-functions.org | 0.2957 |
+| org-babel-load goals-agenda.org | 0.0753 |
+| require jay-org-roam-core | 0.0699 |
+| org-babel-load gnu-emacs-startup.org | 0.0365 |
+| load frame-cmds.el | 0.0169 |
+| org-babel-load org-export.org | 0.0150 |
+| load keys.el | 0.0061 |
+| org-babel-load spacecraft-mode.org | 0.0057 |
+| load poetry_JD.el | 0.0053 |
+| load skeletons.el | 0.0049 |
+| load prelude-core.el | 0.0036 |
+| load pasteboard-copy-and-paste-functions.el | 0.0028 |
+| load auto-capitalize.el | 0.0019 |
+| org-babel-load web-capture.org | 0.0018 |
+| org-babel-load spellcheck.org | 0.0017 |
+| load jay-goals-system.el | 0.0015 |
+| org-babel-load fonts-and-themes.org | 0.0012 |
+| org-babel-load org-authoring.org | 0.0011 |
+| load buffer-stack.el | 0.0010 |
+| load jay-org-roam-extras.el | 0.0009 |
+| load chatgpt2org.el | 0.0008 |
+| load prelude-key-chord.el | 0.0007 |
+| load jay-osx.el | 0.0007 |
+| load xah-replace-pairs.el | 0.0007 |
+* 2026-11-24 08:50:22
+- Emacs: 31.1.50
+- Org: 9.8.10
+- Total init time: 0.002s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load shared-functions.org | 0.2897 |
+| org-babel-load search-commands.org | 0.1406 |
+| require jay-org-roam-core | 0.0672 |
+| org-babel-load gnu-emacs-startup.org | 0.0274 |
+| org-babel-load goals-agenda.org | 0.0170 |
+| load frame-cmds.el | 0.0166 |
+| org-babel-load org-export.org | 0.0134 |
+| load keys.el | 0.0054 |
+| load poetry_JD.el | 0.0044 |
+| org-babel-load spacecraft-mode.org | 0.0044 |
+| load skeletons.el | 0.0040 |
+| load prelude-core.el | 0.0029 |
+| load pasteboard-copy-and-paste-functions.el | 0.0018 |
+| load auto-capitalize.el | 0.0017 |
+| org-babel-load spellcheck.org | 0.0013 |
+| org-babel-load web-capture.org | 0.0010 |
+| load buffer-stack.el | 0.0008 |
+| load jay-goals-system.el | 0.0008 |
+| org-babel-load org-authoring.org | 0.0006 |
+| load jay-org-roam-extras.el | 0.0005 |
+| load xah-replace-pairs.el | 0.0005 |
+| load chatgpt2org.el | 0.0005 |
+| org-babel-load fonts-and-themes.org | 0.0004 |
+| load jay-osx.el | 0.0004 |
+| load prelude-key-chord.el | 0.0003 |
+* 2026-11-30 18:54:07
+- Emacs: 31.1.50
+- Org: 9.8.7
+- Total init time: 9.908s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load search-commands.org | 1.9311 |
+| org-babel-load shared-functions.org | 0.3058 |
+| require jay-org-roam-core | 0.0752 |
+| org-babel-load goals-agenda.org | 0.0293 |
+| load frame-cmds.el | 0.0196 |
+| org-babel-load org-export.org | 0.0185 |
+| load keys.el | 0.0072 |
+| org-babel-load gnu-emacs-startup.org | 0.0064 |
+| org-babel-load spacecraft-mode.org | 0.0063 |
+| load poetry_JD.el | 0.0062 |
+| load prelude-core.el | 0.0036 |
+| load pasteboard-copy-and-paste-functions.el | 0.0029 |
+| load auto-capitalize.el | 0.0025 |
+| org-babel-load web-capture.org | 0.0022 |
+| org-babel-load spellcheck.org | 0.0019 |
+| load jay-goals-system.el | 0.0018 |
+| org-babel-load org-authoring.org | 0.0014 |
+| org-babel-load fonts-and-themes.org | 0.0012 |
+| load jay-org-roam-extras.el | 0.0011 |
+| load buffer-stack.el | 0.0011 |
+| load prelude-key-chord.el | 0.0009 |
+| load skeletons.el | 0.0009 |
+| load xah-replace-pairs.el | 0.0008 |
+| load jay-osx.el | 0.0007 |
+| load chatgpt2org.el | 0.0007 |

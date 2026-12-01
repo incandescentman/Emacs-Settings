@@ -2,6 +2,18 @@
 #+DATE: 2025-09-24
 #+DESCRIPTION: Debugging post-mortems and prevention checklists.
 
+* Org-roam never indexes a file outside the vault, whatever its frontmatter
+Date: 2026-11-30
+
+** Trigger
+A page in the-dixit-system got an ~:ID:~ drawer and an entry in ~jay/org-roam-extra-find-files~. Jay ran ~org-roam-db-sync~ and the page still did not appear under S-s-<left>.
+
+** Mechanism
+~org-roam-directory~ is ~/Users/jay/Dropbox/roam~, and the database only indexes files under it, so syncing cannot add an outside file. Stock ~org-roam-node-insert~ reads only the database. The alias list is Jay's own addition, and only the commands that read it offer those files: ~jay/org-roam-node-find-recent~ (S-s-<right>) and, from 2026-11-30, ~jay/org-roam-node-insert-with-extras~ (S-s-<left>). An inserted link to an alias file is a ~file+emacs:~ link, so the file gets no backlinks.
+
+** Actionable insight
+To make an outside file findable and linkable, add it to the alias list; do not expect frontmatter or a sync to do it. Any new roam command that should offer those files has to merge ~jay/org-roam-extra-find--candidates~ itself. To reuse Org-roam's own insertion logic after a custom prompt, bind ~org-roam-node-read~ with ~cl-letf~ to return the chosen node and call ~org-roam-node-insert~.
+
 * Window edge drags cannot resize emacs-mac on macOS 27
 Date: 2026-10-31
 
