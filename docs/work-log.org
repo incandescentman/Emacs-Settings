@@ -3,6 +3,8 @@
 
 * 2026-12-01: Restore Olivetti when enlarging text
 
+The [[file+emacs:/Users/jay/emacs/emacs-settings/docs/instructions.org::*How to change text size and restore Olivetti margins][user guide]] now documents both zoom shortcuts and the manual margin toggle.
+
 ~s-=~ now restores Olivetti when text moves from normal size to the first enlarged size. In a narrow Org split, it restores the margins once the window widens. Verified the shrink-and-enlarge sequence, split handling, and buffer exclusions in batch Emacs, passed the full startup smoke test, and loaded ~embiggen-text~ into the running session.
 
 * 2026-11-30: Insert links to pinned files with S-s-<left>

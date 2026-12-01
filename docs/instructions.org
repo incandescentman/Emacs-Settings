@@ -358,7 +358,17 @@ For writing prose, a few editing behaviors are worth knowing:
 Notes:
 - In Org buffers, =s-k u p= uses Org-aware unfilling, so it preserves structure like property drawers and avoids clobbering protected title-label paragraphs.
 - In Org and text buffers, long lines soft-wrap visually. In Org, wrapped body paragraphs and list items stay visually indented under the heading or list body instead of snapping back to column 0.
-- Focused writing width is handled by =olivetti-mode= in prose buffers. If you want to toggle it manually, use =s-k o l=. For the longer explanation of how the writing environment is set up, see [[file+emacs:/Users/jay/emacs/emacs-settings/docs/darkroom-mode-guide.org][docs/darkroom-mode-guide.org]].
+
+**** How to change text size and restore Olivetti margins
+
+~s--~   ~ensmallen-text~
+    - Shrink the text one step. At normal size or smaller, Olivetti turns off so you can use the full window width.
+
+~s-=~   ~embiggen-text~
+    - Enlarge the text one step. Olivetti turns back on when you go from normal size to one step above normal. In an Org window narrower than 80 columns, the margins return when you widen it to at least 80 columns.
+
+~s-k o l~   ~olivetti-mode~
+    - Toggle centered margins at the current text size.
 
 **** How to use automatic capitalization in Org prose
 
