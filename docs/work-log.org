@@ -1,6 +1,10 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-12-01: Restore Olivetti when enlarging text
+
+~s-=~ now restores Olivetti when text moves from normal size to the first enlarged size. In a narrow Org split, it restores the margins once the window widens. Verified the shrink-and-enlarge sequence, split handling, and buffer exclusions in batch Emacs, passed the full startup smoke test, and loaded ~embiggen-text~ into the running session.
+
 * 2026-11-30: Insert links to pinned files with S-s-<left>
 
 S-s-<left> now runs ~jay/org-roam-node-insert-with-extras~ in [[file+emacs:/Users/jay/emacs/emacs-settings/jay-org-roam-suite/jay-org-roam-core.el][jay-org-roam-core.el]]. It offers the files in ~jay/org-roam-extra-find-files~ alongside the Org-roam nodes, as S-s-<right> already did for finding. Choosing a pinned file inserts a ~file+emacs:~ link labeled with its alias, or with the selected text. Choosing a node or typing a new title hands the choice to ~org-roam-node-insert~, so its region handling and capture of new nodes are unchanged.

@@ -4239,9 +4239,20 @@ In collapsed view, hide empty lines between subtrees
 #+begin_SRC emacs-lisp
 
 (defun embiggen-text ()
- (interactive)
- (text-scale-increase 1)
- )
+  "Enlarge text, restoring Olivetti when leaving normal size."
+  (interactive)
+  (text-scale-increase 1)
+  (when (and (= text-scale-mode-amount 1)
+             (bound-and-true-p olivetti-global-mode)
+             (not (bound-and-true-p olivetti-mode))
+             (not (bound-and-true-p disable-olivetti-auto-toggle))
+             (not (minibufferp))
+             (not (derived-mode-p 'dired-mode)))
+    (if (memq #'activate-olivetti-in-split window-configuration-change-hook)
+        (progn
+          (setq-local jay/olivetti-disabled-for-split t)
+          (activate-olivetti-in-split))
+      (olivetti-mode 1))))
 
 (defun ensmallen-text ()
   "Shrink text, removing Olivetti margins at normal size or below."
