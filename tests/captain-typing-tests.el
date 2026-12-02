@@ -83,6 +83,14 @@
     (jay/downcase-next-prose-word)
     (should (equal (buffer-string) "Jensen"))))
 
+(ert-deftest jay/punctuation-without-jinx-word-check ()
+  (let ((org-mode-hook (cons (lambda () (setq-local jinx--dicts '(test-dictionary)))
+                             org-mode-hook)))
+    (cl-letf (((symbol-function 'jinx--word-valid-p) nil))
+      (dolist (key '("," ";"))
+        (should (equal (jay/test-type-with-captain "After that" key " Then")
+                       (concat "After that" key " Then")))))))
+
 (ert-deftest jay/captain-preserves-org-source-block ()
   (should (equal (jay/test-type-with-captain "#+begin_src python\n" "count " "= 1\n#+end_src\n")
                  "#+begin_src python\ncount = 1\n#+end_src\n")))

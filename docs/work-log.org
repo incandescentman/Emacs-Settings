@@ -1,6 +1,10 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-12-01: Keep punctuation working when the Jinx word check is unavailable
+
+The [[file+emacs:/Users/jay/emacs/emacs-settings/spacecraft-mode.org::*Automatic downcasing in prose][automatic downcasing helper]] now checks that Jinx provides its word-validation function before calling it. A regression test simulates a loaded dictionary with the function missing and verifies that comma and semicolon insert normally while preserving the following capital. All 94 typing and punctuation tests and the full startup smoke test passed. Loaded the helper into the running editor.
+
 * 2026-12-01: Preserve the typed case after dotted initials
 
 The [[file+emacs:/Users/jay/emacs/emacs-settings/docs/instructions.org::*How to use automatic capitalization in Org prose][Org capitalization guide]] covers dotted initials and common abbreviations. The punctuation and sentence-start commands now recognize a sequence of single letters separated by periods, so typing ~I went to L.A. this weekend.~ preserves ~this~. Batch keystroke tests with the personal abbreviation table also covered ~e.g.~, ~i.e.~, ~etc.~, ~Dr.~, ~Mr.~, and normal capitalization after a later sentence ending.

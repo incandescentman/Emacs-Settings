@@ -219,6 +219,7 @@ Skip capitalization if the line is an Org bullet."
                      (not (and (string-suffix-p "'s" word)
                                (member (substring word 0 -2) never-downcase-words)))
                      (bound-and-true-p jinx--dicts)
+                     (fboundp 'jinx--word-valid-p)
                      (jinx--word-valid-p (downcase word)))
             (downcase-region (point) (1+ (point)))))))))
 #+END_SRC
