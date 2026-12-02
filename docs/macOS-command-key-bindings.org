@@ -46,7 +46,10 @@ Notes:
 - ~s-E~ :: =new-email-from-subtree-no-signature=
 - ~s-F~ :: =pasteboard-search-for-clipboard-contents=
 - ~s-G~ :: =counsel-projectile-ag=
-- ~s-I~ :: =clone-indirect-buffer-new-window-and-focus=
+
+~s-I~   ~clone-indirect-buffer-new-window-and-focus~
+    - Run ~s-b~ in a new, focused view of the same text. In an Org heading’s body, this shows the current subtree and keeps your place in the original window. If already narrowed, the new view widens. Use ~C-u s-I~ to narrow again within the current bounds.
+
 - ~s-K~ :: =org-cut-subtree=
 - ~s-L~ :: =org-mac-link-chrome-insert-frontmost-url=
 - ~s-M~ :: =tr-toggle-transclusion=

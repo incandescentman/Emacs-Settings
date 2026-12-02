@@ -189,7 +189,10 @@ Annotations from [[file+emacs:/Users/jay/emacs/emacs-settings/docs/keybinding-an
 - *[NEW]* - ~M-s-<left>~ :: =previous-buffer=
 - *[NEW]* - ~M-q~ :: =prelude-switch-to-previous-buffer=
 - *[NEW]* - ~s-t~ :: =new-buffer=
-- *[NEW]* - ~s-I~ :: =clone-indirect-buffer-new-window-and-focus=
+
+~s-I~   ~clone-indirect-buffer-new-window-and-focus~
+    - Run ~s-b~ in a new, focused view of the same text. In an Org heading’s body, this shows the current subtree and keeps your place in the original window. If already narrowed, the new view widens. Use ~C-u s-I~ to narrow again within the current bounds.
+
 - *[NEW]* - ~M-h~ :: =help-command=
 - *[NEW]* - ~M-h M-k~ :: =describe-key=
 - *[NEW]* - ~s-D~ :: =define-word-at-point=
