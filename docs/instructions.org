@@ -386,11 +386,13 @@ After a dotted abbreviation, Captain keeps the case you type. For example, ~I we
 
 Captain skips Org source blocks. When you insert a sentence before an existing proper noun, Captain changes only the word you just typed. The typing rules live in [[file+emacs:/Users/jay/emacs/emacs-settings/spacecraft-mode.org][Spacecraft mode]].
 
+To insert punctuation inside an existing number, put the cursor between the digits and type the period, comma, or colon. This gives ~3.14~, ~1,000~, or ~10:30~ without adding a space.
+
 **** How to keep proper nouns capitalized after a comma or semicolon
 
 Insert a comma or semicolon between words and the next word keeps the capitalization you typed. This gives ~Tuesday, March 3~, ~In his book, The Righteous Mind~, and ~Oh, God~. Typing a comma after an abbreviation gives ~e.g.,~ or ~L.A.,~ and preserves the following word’s capitalization.
 
-To join two sentences, leave the period, question mark, exclamation point, or three-dot ellipsis in place and type the comma or semicolon with the cursor immediately before or after it. For example, ~that. Then~ becomes ~that, then~, and ~Wait... Then he left~ becomes ~Wait, then he left~. This also works from just after a closing quote or parenthesis. If you delete the period yourself first, Emacs sees an ordinary insertion, so ~that Then~ becomes ~that, Then~.
+To join two sentences, leave the period, question mark, exclamation point, or ellipsis in place and type the comma or semicolon with the cursor immediately before or after it. Both ~...~ and ~…~ work. For example, ~that. Then~ becomes ~that, then~, and ~Wait… Then he left~ becomes ~Wait, then he left~. This also works from just after a closing quote or parenthesis. If you delete the period yourself first, Emacs sees an ordinary insertion, so ~that Then~ becomes ~that, Then~.
 
 When joining sentences, Emacs lowers an initial capital only if Jinx accepts the lowercase spelling. Unknown names, dotted initials, acronyms, and mixed-case words keep their capitals. The protected list ~never-downcase-words~ also preserves ~China~, ~Bush~, ~Yale~, ~Romeo~, and their possessives. Without the dictionary check, the word stays as typed. To insert punctuation literally, press ~C-q~ followed by the punctuation mark.
 

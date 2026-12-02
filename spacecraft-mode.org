@@ -1026,10 +1026,16 @@ Also converts full stops to commas."
 
 
 (defun smart-punctuation (new-punct &optional not-so-smart)
-  ;; An expansion such as eg -> e.g. can supply the requested period.
-  (unless (and (smart-expand) (equal new-punct ".")
-               (looking-back (concat jay/prose-abbreviation-stem-regexp "\\.")
-                             (line-beginning-position)))
+  (cond
+   ((and (member new-punct '("." "," ":"))
+         (looking-at-p (rx digit))
+         (looking-back (rx digit) (max (point-min) (1- (point)))))
+    (insert new-punct))
+   ;; An expansion such as eg -> e.g. can supply the requested period.
+   ((and (smart-expand) (equal new-punct ".")
+         (looking-back (concat jay/prose-abbreviation-stem-regexp "\\.")
+                       (line-beginning-position))))
+   (t
     (save-restriction
       (when (and (eql major-mode 'org-mode)
                  (org-at-heading-p))
@@ -1084,7 +1090,7 @@ Also converts full stops to commas."
                 (if was-after-space
                     (my/fix-space)
                   (when (looking-at "[ \t]*\\<")
-                    (save-excursion (my/fix-space)))))))))))
+                    (save-excursion (my/fix-space))))))))))))
   ;; Period and comma dispatch the regular post-insertion hook themselves.
   (unless (member new-punct '("." ",")) (jay/captain-after-prose-insertion)))
 #+END_SRC
@@ -1165,10 +1171,10 @@ Also converts full stops to commas."
   (save-excursion
     (skip-chars-backward " \t")
     (skip-chars-backward "\"”’)")
-    (skip-chars-backward ".!?")
+    (skip-chars-backward ".!?…")
     ;; A space before the punctuation can also be removed by smart-punctuation.
     (skip-chars-forward " \t")
-    (when (looking-at "[.?!]+")
+    (when (looking-at "[.?!…]+")
       (let ((marks (match-string-no-properties 0))
             (end (match-end 0)))
         (unless (and (equal marks ".")
@@ -1189,7 +1195,8 @@ Also converts full stops to commas."
                        (memq (char-after ending) '(?\" ?” ?’ ?\)))
                        (copy-marker (point) t))))
     (when outside (goto-char ending))
-    (smart-punctuation separator)
+    (let ((*smart-punctuation-marks* (concat "…" *smart-punctuation-marks*)))
+      (smart-punctuation separator))
     (when (equal separator ",") (run-hooks 'post-self-insert-hook))
     (when ending
       ;; A comma belongs inside closing quotes but outside a parenthesis.

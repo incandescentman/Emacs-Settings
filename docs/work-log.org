@@ -1,6 +1,10 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-12-01: Insert punctuation inside numbers and replace a Unicode ellipsis
+
+Between existing digits, a period, comma, or colon now inserts literally, so editing ~314~, ~1000~, or ~1030~ can produce ~3.14~, ~1,000~, or ~10:30~. A comma or semicolon replaces ~…~ the same way it replaces ~...~, including the spelling check on the following word. Both regressions failed before the fix. All 102 typing, punctuation, and backtick tests and the full startup smoke test passed. Loaded the three changed functions into the running editor.
+
 * 2026-12-01: Protect month names in backtick corrections and sentence joins
 
 The shared list in [[file+emacs:/Users/jay/emacs/emacs-settings/spacecraft-mode.org][Spacecraft mode]] now protects all twelve months and the 113 distinct expansions from the 171 abbreviations kept capitalized in the Roam review. Confirmed the regression before editing: a backtick correction of ~Agust~ inserted ~August~ but later expanded ~in agust~ to ~in august~. Tests now cover both ~in August~ and ~in March~ after backtick and preserve month names and ~Fortune’s~ when joining sentences. All 101 typing, punctuation, and backtick tests passed, as did the full startup smoke test. The running editor has the updated list.
