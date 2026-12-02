@@ -396,6 +396,8 @@ Insert a comma or semicolon between words and the next word keeps the capitaliza
 
 To join two sentences, leave the period, question mark, exclamation point, or ellipsis in place and type the comma or semicolon with the cursor immediately before or after it. Both ~...~ and ~…~ work. For example, ~that. Then~ becomes ~that, then~, and ~Wait… Then he left~ becomes ~Wait, then he left~. This also works from just after a closing quote or parenthesis. If you delete the period yourself first, Emacs sees an ordinary insertion, so ~that Then~ becomes ~that, Then~.
 
+The case adjustment stops at a hard line break. If ~Then~ begins the next line, replacing the previous line’s period with a comma keeps ~Then~ capitalized. A long paragraph that wraps visually is still one line for this purpose.
+
 When joining sentences, Emacs lowers an initial capital only if Jinx accepts the lowercase spelling. Unknown names, dotted initials, acronyms, and mixed-case words keep their capitals. The protected list ~never-downcase-words~ also preserves ~China~, ~Bush~, ~Yale~, ~Romeo~, and their possessives. Without the dictionary check, the word stays as typed. To insert punctuation literally, press ~C-q~ followed by the punctuation mark.
 
 The separate ~capitalize-word~ and abbreviation commands still use the spelling check when they adjust a following word.
