@@ -88,8 +88,9 @@ Skip capitalization if the line is an Org bullet."
       pos)))
 
 (defconst jay/prose-abbreviation-stem-regexp
-  (concat "\\b" (regexp-opt '("e.g" "i.e" "U.S" "U.K" "Ph.D" "p.m" "etc" "al" "Dr" "Mr" "Mrs" "Ms"
-                              "cf" "N.B" "U.N" "E.R" "M.C" "vs")))
+  (rx word-start
+      (or (seq alpha (+ (seq "." alpha)))
+          "Ph.D" "etc" "al" "Dr" "Mr" "Mrs" "Ms" "cf" "vs"))
   "A prose abbreviation up to, but excluding, its final period.")
 
 (defvar jay/captain-finishing-word nil
@@ -202,7 +203,7 @@ Skip capitalization if the line is an Org bullet."
 * capitalization
 ** words to never downcase
 #+BEGIN_SRC emacs-lisp
-(setq never-downcase-words '("Internet" "Jay" "Dixit" "Monday" "Tuesday" "Wednesday" "Thursday" "Friday" "Saturday" "Sunday" "York" "Canada" "Chinese" "I" "U" "I'm" "I'll" "I've" "I'd" "OK"))
+(setq never-downcase-words '("Internet" "Jay" "Dixit" "Monday" "Tuesday" "Wednesday" "Thursday" "Friday" "Saturday" "Sunday" "York" "Canada" "Chinese" "China" "Bush" "Yale" "Romeo" "I" "U" "I'm" "I'll" "I've" "I'd" "OK"))
 #+END_SRC
 
 ** Automatic downcasing in prose
@@ -215,6 +216,8 @@ Skip capitalization if the line is an Org bullet."
       (when (looking-at (rx (group upper (* lower) (* (seq (any "'’") (+ lower)))) word-end))
         (let ((word (subst-char-in-string ?’ ?' (match-string-no-properties 1))))
           (when (and (not (member word never-downcase-words))
+                     (not (and (string-suffix-p "'s" word)
+                               (member (substring word 0 -2) never-downcase-words)))
                      (bound-and-true-p jinx--dicts)
                      (jinx--word-valid-p (downcase word)))
             (downcase-region (point) (1+ (point)))))))))
@@ -1235,7 +1238,7 @@ Also converts full stops to commas."
 (defun comma-or-smart-comma ()
   "Insert a comma, adjusting spacing and capitalization in running prose."
   (interactive)
-  (if (or (bolp) (org-at-heading-p) (looking-at-p " \""))
+  (if (or (bolp) (org-at-heading-p) (looking-at-p (rx " " (any "\"“"))))
       (insert ",")
     (smart-comma)))
 #+END_SRC

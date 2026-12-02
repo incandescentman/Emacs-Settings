@@ -47,6 +47,8 @@
         (before "And then after that"))
     (dolist (pair '(("Chinese intelligence seized the opportunity." . "Chinese intelligence seized the opportunity.")
                     ("Jensen" . "Jensen") ("Alice" . "Alice") ("Zalveth" . "Zalveth")
+                    ("China" . "China") ("China’s" . "China’s") ("Bush" . "Bush")
+                    ("Yale" . "Yale") ("Romeo" . "Romeo")
                     ("Then" . "then") ("It" . "it") ("Will" . "will")
                     ("Tuesday" . "Tuesday") ("CIA" . "CIA") ("iPhone" . "iPhone")
                     ("I’m" . "I’m") ("She" . "she")))
@@ -66,6 +68,12 @@
         (downcase-save-excursion)
         (should (= (point) 2))
         (should (equal (buffer-string) (concat "I " (cdr pair))))))))
+
+(ert-deftest jay/comma-keeps-space-before-quoted-speech ()
+  (should (equal (jay/test-type-with-captain "He said" "," " “Then” he left.")
+                 "He said, “Then” he left."))
+  (should (equal (jay/test-type-with-captain "He said " "," "“Then” he left.")
+                 "He said, “Then” he left.")))
 
 (ert-deftest jay/automatic-downcasing-requires-a-dictionary ()
   (with-temp-buffer
@@ -96,6 +104,23 @@
                     "We left at 5 p.m. and drove home."))
       (should (equal (jay/test-type-with-captain "" line) line)))
     (should (equal (jay/test-type-with-captain "Move " "p ") "Move on "))))
+
+(ert-deftest jay/dotted-abbreviations-preserve-the-following-case ()
+  (dolist (line '("I went to L.A. this weekend."
+                  "I went to L.A. This time I flew."
+                  "The D.C. office called the F.B.I. yesterday."
+                  "For example, e.g. this one, i.e. the blue one."
+                  "At 9 a.m. we met and at 5 p.m. we left."
+                  "We packed books, etc. for the weekend."
+                  "I wrote Dr. and Mr. on the form."
+                  "I saw Dr. Lee and Mr. Jones."))
+    (should (equal (jay/test-type-with-captain "" line) line)))
+  (should (equal (jay/test-type-with-captain "I went to L.A" "." " this weekend.")
+                 "I went to L.A. this weekend."))
+  (should (equal (jay/test-type-with-captain "" "I went to L.A. this weekend. today I flew home.")
+                 "I went to L.A. this weekend. Today I flew home."))
+  (should (equal (jay/test-type-with-captain "" "Was it L.A.? yes.")
+                 "Was it L.A.? Yes.")))
 
 (ert-deftest jay/unit-shortcuts-stay-literal-after-numbers ()
   (let ((global-abbrev-table (make-abbrev-table)))

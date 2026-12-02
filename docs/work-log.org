@@ -1,6 +1,12 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-12-01: Preserve the typed case after dotted initials
+
+The [[file+emacs:/Users/jay/emacs/emacs-settings/docs/instructions.org::*How to use automatic capitalization in Org prose][Org capitalization guide]] covers dotted initials and common abbreviations. The punctuation and sentence-start commands now recognize a sequence of single letters separated by periods, so typing ~I went to L.A. this weekend.~ preserves ~this~. Batch keystroke tests with the personal abbreviation table also covered ~e.g.~, ~i.e.~, ~etc.~, ~Dr.~, ~Mr.~, and normal capitalization after a later sentence ending.
+
+Added China, Bush, Yale, and Romeo to the protected words. Two of the draft’s four occurrences of China are possessives, so protection also covers straight and curly possessive endings. Restored the curly-quote regression case that was dropped during the initial comma fix. It reproduced the lost space before the change and now passes with point on either side of the space. All 93 punctuation and typing tests passed. The full-init smoke test loaded Spacecraft and exited successfully, and the updated definitions were loaded into the running editor.
+
 * 2026-12-01: Share the spelling check for automatic downcasing
 
 Documented the typing behavior and literal punctuation shortcut in the [[file+emacs:/Users/jay/emacs/emacs-settings/docs/instructions.org::*How to keep proper nouns capitalized after a comma or semicolon][Emacs user guide]].
