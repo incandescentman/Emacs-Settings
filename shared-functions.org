@@ -6030,6 +6030,7 @@ Pass the current prefix argument through and keep the original window visible."
         (position (point))
         (anchor (mark t))
         (active mark-active)
+        (windows (current-window-configuration))
         (narrow-or-widen-dwim-single-window nil))
     (clone-indirect-buffer-other-window nil t)
     ;; A clone of an indirect buffer can inherit the base buffer's bounds.
@@ -6038,7 +6039,13 @@ Pass the current prefix argument through and keep the original window visible."
     (goto-char position)
     (set-marker (mark-marker) anchor (current-buffer))
     (setq mark-active active)
-    (call-interactively #'narrow-or-widen-dwim)))
+    (let ((clone (current-buffer)))
+      (condition-case err
+          (call-interactively #'narrow-or-widen-dwim)
+        (error
+         (set-window-configuration windows)
+         (kill-buffer clone)
+         (signal (car err) (cdr err)))))))
 #+end_src
 
 

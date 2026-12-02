@@ -3,7 +3,7 @@
 
 * 2026-12-02: Narrow or widen in an indirect buffer
 
-~s-I~ opens a focused indirect clone and applies the same command as ~s-b~, preserving the original window and its narrowing.
+~s-I~ opens a focused indirect clone and applies the same command as ~s-b~, preserving the original window and its narrowing. If narrowing signals an error, the command restores the prior window layout, kills the new indirect buffer, and reports the original error.
 
 * 2026-12-01: Preserve addresses when inserting a period
 
