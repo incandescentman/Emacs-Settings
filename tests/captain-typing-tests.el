@@ -40,6 +40,18 @@
   (should (equal (jay/test-type-with-captain "I paused. " "maybe " "Tuesday.")
                  "I paused. Maybe Tuesday.")))
 
+(ert-deftest jay/comma-preserves-proper-names-and-lowers-ordinary-words ()
+  (require 'jinx)
+  (let ((org-mode-hook (cons #'jinx-mode org-mode-hook))
+        (jinx-languages "en_US")
+        (before "And then after that"))
+    (dolist (pair '(("Chinese intelligence seized the opportunity." . "Chinese intelligence seized the opportunity.")
+                    ("Jensen" . "Jensen") ("Then" . "then") ("It" . "it")
+                    ("Tuesday" . "Tuesday") ("CIA" . "CIA") ("iPhone" . "iPhone")
+                    ("I’m" . "I’m") ("She" . "she")))
+      (should (equal (jay/test-type-with-captain before "," (concat " " (car pair)))
+                     (concat before ", " (cdr pair)))))))
+
 (ert-deftest jay/captain-preserves-org-source-block ()
   (should (equal (jay/test-type-with-captain "#+begin_src python\n" "count " "= 1\n#+end_src\n")
                  "#+begin_src python\ncount = 1\n#+end_src\n")))

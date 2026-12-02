@@ -202,7 +202,7 @@ Skip capitalization if the line is an Org bullet."
 * capitalization
 ** words to never downcase
 #+BEGIN_SRC emacs-lisp
-(setq never-downcase-words '("Internet" "Jay" "Dixit" "Monday" "Tuesday" "Wednesday" "Thursday" "Friday" "Saturday" "Sunday" "York" "Canada" "I" "U" "I'm" "I'll" "I've" "I'd" "OK"))
+(setq never-downcase-words '("Internet" "Jay" "Dixit" "Monday" "Tuesday" "Wednesday" "Thursday" "Friday" "Saturday" "Sunday" "York" "Canada" "Chinese" "I" "U" "I'm" "I'll" "I've" "I'd" "OK"))
 #+END_SRC
 
 ** auto-capitalize-predicate
@@ -1114,44 +1114,30 @@ Also converts full stops to commas."
 
 ** smart-comma
 #+BEGIN_SRC emacs-lisp
+(defun jay/downcase-after-comma ()
+  "Lower an ordinary initial capital after a comma, preserving names and acronyms."
+  (save-excursion
+    (skip-chars-forward " \t")
+    (let ((case-fold-search nil))
+      (when (looking-at (rx (group upper (* lower) (* (seq (any "'’") (+ lower)))) word-end))
+        (let ((word (subst-char-in-string ?’ ?' (match-string-no-properties 1))))
+          (when (and (not (member word never-downcase-words))
+                     ;; Jinx already holds the prose buffer's spelling dictionary.
+                     ;; With no dictionary, retain the usual initial-capital edit.
+                     (or (not (bound-and-true-p jinx--dicts))
+                         (jinx--word-valid-p (downcase word))))
+            (downcase-region (point) (1+ (point)))))))))
+
 (defun smart-comma ()
   (interactive)
-(cond (mark-active
- (progn (delete-region (mark) (point)))))
-
+  (when mark-active
+    (delete-region (mark) (point)))
   (smart-punctuation ",")
-(run-hooks 'post-self-insert-hook)
-(unless
-(or
-
-(looking-at "\]*[[:punct:]]*[ ]*$")
-(looking-at "[[:punct:]]*[ ]*$")
-(looking-at "[ ]*I\\b")          ; never downcase the word "I"
-(looking-at "[ ]*I\'")          ; never downcase the word "I'
-(looking-at "[[:punct:]]*[ ]*\"")          ; beginning of a quote
-)
-
-(save-excursion (downcase-word 1)))
-(when
-
-;; if two periods or two commas in a row, delete the second one
-(or
-(and
-(looking-at "\\.")
-(looking-back "\\.")
-)
-(and
-(looking-at ",")
-(looking-back ",")
-))
-(delete-char 1)
-)
-
-)
-
-
-
-;; (define-key orgalist-mode-map (kbd ",") 'comma-or-smart-comma)
+  (run-hooks 'post-self-insert-hook)
+  (jay/downcase-after-comma)
+  (when (and (memq (char-after) '(?. ?,))
+             (eq (char-after) (char-before)))
+    (delete-char 1)))
 #+END_SRC
 
 *** smart-question-mark
@@ -1254,16 +1240,11 @@ Also converts full stops to commas."
 ** comma-or-smart-comma
 #+BEGIN_SRC emacs-lisp
 (defun comma-or-smart-comma ()
-(interactive)
-(if
-(or
-(bolp)
-(org-at-heading-p)
-(looking-at " \"")
-)
-(insert ",")
-(smart-comma))
-)
+  "Insert a comma, adjusting spacing and capitalization in running prose."
+  (interactive)
+  (if (or (bolp) (org-at-heading-p) (looking-at-p " \""))
+      (insert ",")
+    (smart-comma)))
 #+END_SRC
 
 

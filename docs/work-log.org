@@ -1,6 +1,10 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-12-01: Keep Chinese capitalized after a comma
+
+The [[file+emacs:/Users/jay/emacs/emacs-settings/spacecraft-mode.org::*smart-comma][smart comma command]] now lowers an initial capital when the active Jinx dictionary accepts the lowercase word. It honors the existing protected-word list, including ~Chinese~, and preserves acronyms and mixed-case words. Words with two valid spellings, such as ~May~ and ~may~, still follow the usual downcasing behavior unless explicitly protected. Verified the comma keystroke on the subtitle sentence and loaded the change into the running Emacs session.
+
 * 2026-12-01: Restore Olivetti when enlarging text
 
 The [[file+emacs:/Users/jay/emacs/emacs-settings/docs/instructions.org::*How to change text size and restore Olivetti margins][user guide]] now documents both zoom shortcuts and the manual margin toggle.
