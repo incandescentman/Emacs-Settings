@@ -388,6 +388,8 @@ Captain skips Org source blocks. When you insert a sentence before an existing p
 
 To insert punctuation inside an existing number, put the cursor between the digits and type the period, comma, or colon. This gives ~3.14~, ~1,000~, or ~10:30~ without adding a space.
 
+To repair a URL, email address, or Org link target, put the cursor where the dot belongs and press period. For example, inserting a dot between ~example~ and ~com~ in ~pat@examplecom~ gives ~pat@example.com~. In the description of an Org link or in prose after the address, the period key still starts a sentence.
+
 **** How to keep proper nouns capitalized after a comma or semicolon
 
 Insert a comma or semicolon between words and the next word keeps the capitalization you typed. This gives ~Tuesday, March 3~, ~In his book, The Righteous Mind~, and ~Oh, God~. Typing a comma after an abbreviation gives ~e.g.,~ or ~L.A.,~ and preserves the following word’s capitalization.

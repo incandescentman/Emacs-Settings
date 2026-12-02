@@ -37,4 +37,16 @@
   (should (equal (jay/test-smart-period "hello ") '("hello. " 7)))
   (should (equal (jay/test-smart-period "hello, ") '("hello. " 7))))
 
+(ert-deftest jay/smart-period-edits-addresses-in-plain-text ()
+  (dolist (parts '(("Contact pat@example" "com today.")
+                   ("Visit https://example.org/my" "file today.")
+                   ("Visit www.example" "com today.")))
+    (with-temp-buffer
+      (text-mode)
+      (insert (car parts))
+      (save-excursion (insert (cadr parts)))
+      (smart-period)
+      (should (equal (buffer-string) (concat (car parts) "." (cadr parts))))
+      (should (eq (char-before) ?.)))))
+
 (provide 'smart-punctuation-tests)

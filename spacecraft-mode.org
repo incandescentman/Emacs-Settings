@@ -1133,34 +1133,60 @@ Also converts full stops to commas."
             (narrow-to-region (point-min) (point))
             (smart-expand)))))))
 
+(require 'thingatpt)
+
+(defun jay/period-in-link-target-p ()
+  "Return non-nil when a period at point is part of an address or Org target."
+  (save-match-data
+    (cond
+     ;; A bracket link can have a prose description. Only group 1 is its target.
+     ((and (derived-mode-p 'org-mode) (org-in-regexp org-link-bracket-re 1))
+      (<= (match-beginning 1) (point) (match-end 1)))
+     ((and (derived-mode-p 'org-mode) (org-in-regexp org-link-angle-re 1))
+      (<= (match-beginning 2) (point) (match-end 2)))
+     ((and (derived-mode-p 'org-mode) (org-in-regexp org-link-plain-re))
+      (< (match-beginning 0) (point) (match-end 0)))
+     (t
+      (save-restriction
+        (narrow-to-region (line-beginning-position) (line-end-position))
+        (and (not (eobp))
+             (not (looking-at-p (rx blank)))
+             (let ((bounds (or (thing-at-point-bounds-of-url-at-point)
+                               (bounds-of-thing-at-point 'email)
+                               (and (thing-at-point-looking-at thing-at-point-short-url-regexp)
+                                    (cons (match-beginning 0) (match-end 0))))))
+               (and bounds (< (car bounds) (point) (cdr bounds))))))))))
+
 (defun smart-period ()
   (interactive)
   (when mark-active (delete-region (mark) (point)))
-  (cond
-   ;; A period typed as part of an abbreviation is literal. In particular
-   ;; "Ms" and the individual letters of "e.g." are themselves shortcuts.
-   ((let ((case-fold-search nil))
-      (looking-back (concat "\\(?:" jay/prose-abbreviation-stem-regexp
-                            "\\|\\b[eipUENM]\\|\\bPh\\)")
+  (if (jay/period-in-link-target-p)
+      (insert ".")
+    (cond
+     ;; A period typed as part of an abbreviation is literal. In particular
+     ;; "Ms" and the individual letters of "e.g." are themselves shortcuts.
+     ((let ((case-fold-search nil))
+        (looking-back (concat "\\(?:" jay/prose-abbreviation-stem-regexp
+                              "\\|\\b[eipUENM]\\|\\bPh\\)")
+                      (line-beginning-position)))
+      (let ((auto-capitalize-state nil)) (insert "."))
+      (when (and (derived-mode-p 'org-mode)
+                 (memq (char-before (1- (point))) '(?e ?i ?p)))
+        (add-hook 'pre-command-hook #'jay/finish-period-shortcut nil t)))
+     ((looking-back (concat jay/prose-abbreviation-stem-regexp "\\.[ \t]*")
                     (line-beginning-position)))
-    (let ((auto-capitalize-state nil)) (insert "."))
-    (when (and (derived-mode-p 'org-mode)
-               (memq (char-before (1- (point))) '(?e ?i ?p)))
-      (add-hook 'pre-command-hook #'jay/finish-period-shortcut nil t)))
-   ((looking-back (concat jay/prose-abbreviation-stem-regexp "\\.[ \t]*")
-                  (line-beginning-position)))
-   (t
-    (smart-punctuation ".")
-    (run-hooks 'post-self-insert-hook)
-    (save-excursion
-      (unless (or (looking-at "[ ]*$")
-                  (looking-at "][[:punct:]]*[ ]*$")
-                  (looking-at "[[:punct:]]*[ ]*$")
-                  (looking-at "\"[[:punct:]]*[ ]*$")
-                  (looking-at ")"))
-        (capitalize-unless-org-heading t)))))
-  (when (and (memq (char-after) '(?. ?,)) (eq (char-after) (char-before)))
-    (delete-char 1)))
+     (t
+      (smart-punctuation ".")
+      (run-hooks 'post-self-insert-hook)
+      (save-excursion
+        (unless (or (looking-at "[ ]*$")
+                    (looking-at "][[:punct:]]*[ ]*$")
+                    (looking-at "[[:punct:]]*[ ]*$")
+                    (looking-at "\"[[:punct:]]*[ ]*$")
+                    (looking-at ")"))
+          (capitalize-unless-org-heading t)))))
+    (when (and (memq (char-after) '(?. ?,)) (eq (char-after) (char-before)))
+      (delete-char 1))))
 
 #+END_SRC
 

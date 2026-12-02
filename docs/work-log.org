@@ -1,6 +1,10 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-12-01: Preserve addresses when inserting a period
+
+The period key previously turned ~pat@examplecom~ into ~pat@example. Com~ when repairing the domain. Inside a URL, email address, or Org link target, it now inserts the dot at point and preserves the surrounding text. Tests cover email usernames and domains, URL paths with an adjacent dot, Org file and section links, and sentence punctuation in descriptions and after addresses. All 105 typing, punctuation, and backtick tests passed, as did the full startup smoke test. Loaded the updated period command and its address check into the running editor.
+
 * 2026-12-01: Insert punctuation inside numbers and replace a Unicode ellipsis
 
 Between existing digits, a period, comma, or colon now inserts literally, so editing ~314~, ~1000~, or ~1030~ can produce ~3.14~, ~1,000~, or ~10:30~. A comma or semicolon replaces ~…~ the same way it replaces ~...~, including the spelling check on the following word. Both regressions failed before the fix. All 102 typing, punctuation, and backtick tests and the full startup smoke test passed. Loaded the three changed functions into the running editor.

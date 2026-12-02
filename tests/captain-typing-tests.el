@@ -110,6 +110,27 @@
   (should (equal (jay/test-type-with-captain "We counted 3" "," " then left.")
                  "We counted 3, then left.")))
 
+(ert-deftest jay/period-inside-address-or-org-target-is-literal ()
+  (dolist (parts '(("Visit https://example" "com today.")
+                   ("Visit www.example" "com today.")
+                   ("Write to pat@example" "com today.")
+                   ("Write to first" "last@example.com today.")
+                   ("Visit https://example.com/a" ".b today.")
+                   ("Open [[https://example" "com][the site]].")
+                   ("Open [[file:My notes/report" "pdf][the draft]].")
+                   ("Open <file:report" "pdf>.")
+                   ("Open [[my" "section]].")))
+    (should (equal (jay/test-type-with-captain (car parts) "." (cadr parts))
+                   (concat (car parts) "." (cadr parts))))))
+
+(ert-deftest jay/period-after-address-or-in-link-description-ends-sentence ()
+  (dolist (before '("Visit https://example.com" "Email pat@example.com"
+                    "Open [[https://example.com][the site]]"))
+    (should (equal (jay/test-type-with-captain before "." " then leave.")
+                   (concat before ". Then leave."))))
+  (should (equal (jay/test-type-with-captain "See [[https://example.com][one" "." " then two]].")
+                 "See [[https://example.com][one. Then two]].")))
+
 (ert-deftest jay/typing-mixed-case-names-with-personal-abbrevs ()
   (let ((global-abbrev-table (make-abbrev-table)))
     (dolist (entry '(("iphone" "iPhone") ("ebay" "eBay") ("ios" "iOS") ("macos" "MacOS")))
