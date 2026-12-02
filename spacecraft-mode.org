@@ -1044,6 +1044,9 @@ Also converts full stops to commas."
                                          ,*smart-punctuation-marks*)
                                  nil t)
               (let* ((old-punct (match-string 2))
+                     (space-before-quote (and (member new-punct '("," ";"))
+                                              (< (match-beginning 1) (match-end 1))
+                                              (looking-at-p (rx (any "“‘")))))
                      (was-after-punct (>= old-point (point))))
                 (replace-match "" nil t nil 1)
                 (replace-match (or (when (and was-after-punct
@@ -1058,7 +1061,7 @@ Also converts full stops to commas."
                                nil t nil 2)
                 (if was-after-space
                     (my/fix-space)
-                  (when (looking-at "[ \t]*\\<")
+                  (when (or space-before-quote (looking-at "[ \t]*\\<"))
                     (save-excursion (my/fix-space)))))))))))
   ;; Period and comma dispatch the regular post-insertion hook themselves.
   (unless (member new-punct '("." ",")) (jay/captain-after-prose-insertion)))
@@ -1146,11 +1149,9 @@ Also converts full stops to commas."
     (when (looking-at "[.?!]+")
       (let ((marks (match-string-no-properties 0))
             (end (match-end 0)))
-        (unless (and (string-prefix-p "." marks)
-                     (or (equal marks "...")
-                         (and (equal marks ".")
-                              (looking-back jay/prose-abbreviation-stem-regexp
-                                            (line-beginning-position)))))
+        (unless (and (equal marks ".")
+                     (looking-back jay/prose-abbreviation-stem-regexp
+                                   (line-beginning-position)))
           (goto-char end)
           (when (or (eolp) (looking-at-p (rx (any " \t\"”’)"))))
             end))))))

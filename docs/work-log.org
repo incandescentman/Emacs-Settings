@@ -1,6 +1,10 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-12-01: Keep the space before a curly quote and join sentences across three dots
+
+Inserting a semicolon before quoted speech now preserves the existing space before either opening curly quote. Replacing three dots with a comma or semicolon uses the same capitalization check as replacing a period. The [[file+emacs:/Users/jay/emacs/emacs-settings/tests/captain-typing-tests.el][typing tests]] cover both keys, both curly quote styles, and ordinary and protected words after three dots. All 95 typing and punctuation tests and the full startup smoke test passed. Loaded the changes into the running editor.
+
 * 2026-12-01: Preserve typed capitals unless comma or semicolon joins sentences
 
 Inserting a comma or semicolon now preserves mid-sentence capitals, including dates and titles. Replacing a sentence-ending period, question mark, or exclamation point still applies the dictionary and protected-word checks to the next word. An abbreviation keeps its period and the following capitalization. The [[file+emacs:/Users/jay/emacs/emacs-settings/docs/instructions.org::*How to keep proper nouns capitalized after a comma or semicolon][typing guide]] explains the difference between typing over a period and deleting it first. Verified both separator keys on either side of sentence punctuation, after spaces and closing delimiters, and beside abbreviations. All 95 typing and punctuation tests and the full startup smoke test passed. Loaded the changes into the running editor.
