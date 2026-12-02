@@ -5,9 +5,28 @@
 (require 'flyspell)
 (require 'jinx)
 (require 'use-package)
+(load (expand-file-name "../spacecraft-mode.el" (file-name-directory load-file-name)) nil t)
 (load (expand-file-name "../spellcheck.el" (file-name-directory load-file-name)) nil t)
 
 (defvar never-downcase-words)
+
+(ert-deftest jay/jinx-backtick-preserves-months-for-later-typing ()
+  (let ((global-abbrev-table (make-abbrev-table))
+        (flyspell-use-global-abbrev-table-p t)
+        (jay/jinx-corrections-log nil))
+    (with-temp-buffer
+      (jinx-mode 1)
+      (dolist (pair '(("Agust" . "August") ("Mrach" . "March")))
+        (erase-buffer)
+        (insert (car pair))
+        (cl-letf (((symbol-function 'jinx--correct-suggestions)
+                   (lambda (_) (list (cdr pair)))))
+          (jay/jinx-correct-word-near-point))
+        (should (equal (buffer-string) (cdr pair)))
+        (erase-buffer)
+        (insert "in " (downcase (car pair)))
+        (expand-abbrev)
+        (should (equal (buffer-string) (concat "in " (cdr pair))))))))
 
 (ert-deftest jay/jinx-backtick-saves-reusable-case ()
   (let ((global-abbrev-table (make-abbrev-table))

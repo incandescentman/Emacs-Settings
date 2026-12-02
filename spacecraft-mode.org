@@ -204,7 +204,26 @@ Skip capitalization if the line is an Org bullet."
 * capitalization
 ** words to never downcase
 #+BEGIN_SRC emacs-lisp
-(setq never-downcase-words '("Internet" "Jay" "Dixit" "Monday" "Tuesday" "Wednesday" "Thursday" "Friday" "Saturday" "Sunday" "York" "Canada" "Chinese" "China" "Bush" "Yale" "Romeo" "I" "U" "I'm" "I'll" "I've" "I'd" "OK"))
+(setq never-downcase-words
+      '("Internet" "Jay" "Dixit" "Monday" "Tuesday" "Wednesday" "Thursday" "Friday"
+        "Saturday" "Sunday" "York" "Canada" "Chinese" "China" "Bush" "Yale" "Romeo" "I"
+        "U" "I'm" "I'll" "I've" "I'd" "OK"
+        ;; Calendar months, including the ordinary words March, May, and August.
+        "January" "February" "March" "April" "May" "June" "July" "August" "September"
+        "October" "November" "December"
+        ;; Other spellings kept capitalized in the December 2026 Roam audit.
+        "AC" "Amazon" "ASAP" "Association" "AV" "B" "Bailey" "Bing" "C" "CA" "Charlie"
+        "Christian" "Chrome" "Commander" "CS" "CT" "D" "DC" "Eastern" "El" "Emacs"
+        "Entropy" "Erika" "Fortune" "Ft" "G" "Google" "Graham" "H" "Heather" "Holocaust"
+        "HR" "ID" "II" "Interdependence" "International" "J" "Japan" "Jay's" "Jenny"
+        "Jessica" "John" "Josh" "K" "Knight" "L" "LaTeX" "LG" "M" "Maria" "Mars"
+        "Medicaid" "Mike" "Moth" "Murmurs" "N" "Napoleon" "NeuroLeadership"
+        "Neuroleadership" "North" "Northwestern" "NYC" "OpenAI" "P" "Pacific" "Pantheon"
+        "Pentagon" "PIP" "Playboy" "PM" "PR" "Q" "R" "Republicans" "Robin's" "S"
+        "Salience" "SCARF" "SF" "Silicon" "Sol" "Southeast" "Southern" "Southwest" "ST"
+        "St" "Stephen" "Stochastic" "Substack" "TA" "TBD" "Tbd" "Ted" "Terminator"
+        "Thanksgiving" "Tinder" "TODO" "Tom" "Trump" "Twitter" "Wed" "Western" "X" "Y"
+        "Z"))
 #+END_SRC
 
 ** Automatic downcasing in prose

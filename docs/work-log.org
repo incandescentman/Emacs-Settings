@@ -1,6 +1,12 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-12-01: Protect month names in backtick corrections and sentence joins
+
+The shared list in [[file+emacs:/Users/jay/emacs/emacs-settings/spacecraft-mode.org][Spacecraft mode]] now protects all twelve months and the 113 distinct expansions from the 171 abbreviations kept capitalized in the Roam review. Confirmed the regression before editing: a backtick correction of ~Agust~ inserted ~August~ but later expanded ~in agust~ to ~in august~. Tests now cover both ~in August~ and ~in March~ after backtick and preserve month names and ~Fortune’s~ when joining sentences. All 101 typing, punctuation, and backtick tests passed, as did the full startup smoke test. The running editor has the updated list.
+
+In the abbreviations repository, commit ~c80c241~ fixes four Substack shortcuts, six shortcuts whose expansions were still misspelled, and the capitalization of Instagram, Salesforce, and Belgium. All 13 passed typing checks and were applied to the running table. The [[file+emacs:/Users/jay/emacs/emacs-settings/docs/codebase-wisdom.org::*How to trace a spelling or capitalization change while typing][debugging notes]] record how to trace these problems.
+
 * 2026-12-01: Save reusable capitalization for backtick corrections
 
 Correcting ~Cocktgail~ with backtick still inserts ~Cocktail~ at point and now saves ~cocktail~ for later typing. The save checks both spellings, the protected list, and the active Jinx dictionary. The [[file+emacs:/Users/jay/emacs/emacs-settings/tests/jinx-abbrev-tests.el][backtick regression tests]] cover new and existing entries, reuse with either initial case, proper names, mixed-case spellings, and an unavailable dictionary. Both tests, all 98 typing and punctuation tests, and the full startup smoke test passed. The updated save command is active in the running Emacs.

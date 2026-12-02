@@ -2,6 +2,27 @@
 #+DATE: 2025-09-24
 #+DESCRIPTION: Debugging post-mortems and prevention checklists.
 
+* How to trace a spelling or capitalization change while typing
+Date: 2026-12-01
+
+** A mixed-case name changes when Space is pressed
+Typing ~iPhone~ mid-sentence produced ~IPhone~. Space ran ~smart-expand~, and a case-insensitive abbreviation match let ~abbrev-insert~ capitalize the first letter of the expansion. Captain alone preserved the spelling. In Captain buffers, ~jay/abbrev-case-change-allowed-p~ skips a case-only replacement when the typed word already has an internal capital. To reproduce this path, load the personal abbreviation table before typing the word and its trailing space.
+
+** Backtick can teach Emacs the wrong word
+Backtick applies Jinx’s first suggestion and saves it for future expansion. The [[file+emacs:/Users/jay/emacs/Spelling/jinx-corrections.log][Jinx corrections log]] shows that ~Fllow~ got ~Fallow~ while ~Follow~ ranked third. The log records up to five suggestions per correction. Compare it with the [[file+emacs:/Users/jay/emacs/abbrevs/.abbrev_defs][saved abbreviations]] when an unexpected word keeps appearing. A sentence-start capital can persist the same way. Test both the immediate correction and reuse of the lowercase typo mid-sentence.
+
+** A correctly spelled word disappears on Space
+A real word can be an abbreviation key. Typing ~transactional~ used to insert ~transnational~, and the reverse entry prevented typing ~transnational~ as well. To keep a word literal, map it to itself as in ~spy → spy~. Check the intended meaning before changing other real-word shortcuts. For example, ~subjects → participants~ is deliberate.
+
+** Starting a sentence can damage capitals inside a name
+Emacs’s ~capitalize-word~ lowercases letters after the first, so applying it to ~CIA~ produces ~Cia~. When punctuation makes the next word a sentence start, preserve any word that already contains a capital and uppercase only the first letter of an all-lowercase word. This also avoids invoking the advice on ~capitalize-word~ that can change the following word.
+
+** Dictionary acceptance alone cannot decide case
+The dictionary accepts ~march~ and ~august~. To audit ambiguous expansions, count lowercase and capitalized uses after a lowercase word and one space on the same line in Roam prose. In the December audit, ~August~ had 268 capitalized uses and three lowercase uses. With at least five examples, the audit lowercased expansions at 90% lowercase and kept them capitalized at 50% capitalized. Mixed results and words with fewer than five examples went to review. The corpus includes quoted prose, and the counts describe usage across senses. The shared ~never-downcase-words~ list preserves an existing capital during punctuation edits and backtick saves.
+
+** An expansion can itself be a typo or another abbreviation
+Typing ~compeltyl~ and Space used to produce ~completly~, even though a separate ~completly~ entry expanded to ~completely~. A single Space applied one expansion. Another shortcut, ~sbustack~, produced the valid but unintended word ~unstack~. Point each typo directly to the intended spelling and verify by typing it mid-sentence with the real table loaded. Then read the entry back from the running editor, whose loaded table can differ from the file on disk.
+
 * Org-roam never indexes a file outside the vault, whatever its frontmatter
 Date: 2026-11-30
 

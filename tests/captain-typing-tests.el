@@ -50,6 +50,8 @@
                     ("China" . "China") ("China’s" . "China’s") ("Bush" . "Bush")
                     ("Yale" . "Yale") ("Romeo" . "Romeo")
                     ("Then" . "then") ("It" . "it") ("Will" . "will")
+                    ("August" . "August") ("March" . "March") ("May" . "May")
+                    ("Fortune" . "Fortune") ("Fortune’s" . "Fortune’s")
                     ("Tuesday" . "Tuesday") ("CIA" . "CIA") ("iPhone" . "iPhone")
                     ("L.A." . "L.A.") ("D.C." . "D.C.") ("J. Smith" . "J. Smith")
                     ("I’m" . "I’m") ("She" . "she")))
