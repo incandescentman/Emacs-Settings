@@ -1,6 +1,10 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-12-01: Share the spelling check for automatic downcasing
+
+The [[file+emacs:/Users/jay/emacs/emacs-settings/spacecraft-mode.org::*Automatic downcasing in prose][shared spelling check]] now governs comma, semicolon, the word following ~capitalize-word~, and the ~downcase-save-excursion~ abbreviation hook. Automatic edits require a dictionary that accepts the lowercase spelling. An unknown name keeps its capital even when it has never been added to the protected list. To type a literal comma before an ambiguous name such as ~Will~, press ~C-q ,~. Tested all four commands and literal comma insertion and loaded the definitions into the running session.
+
 * 2026-12-01: Keep Chinese capitalized after a comma
 
 The [[file+emacs:/Users/jay/emacs/emacs-settings/spacecraft-mode.org::*smart-comma][smart comma command]] now lowers an initial capital when the active Jinx dictionary accepts the lowercase word. It honors the existing protected-word list, including ~Chinese~, and preserves acronyms and mixed-case words. Words with two valid spellings, such as ~May~ and ~may~, still follow the usual downcasing behavior unless explicitly protected. Verified the comma keystroke on the subtitle sentence and loaded the change into the running Emacs session.

@@ -205,6 +205,21 @@ Skip capitalization if the line is an Org bullet."
 (setq never-downcase-words '("Internet" "Jay" "Dixit" "Monday" "Tuesday" "Wednesday" "Thursday" "Friday" "Saturday" "Sunday" "York" "Canada" "Chinese" "I" "U" "I'm" "I'll" "I've" "I'd" "OK"))
 #+END_SRC
 
+** Automatic downcasing in prose
+#+BEGIN_SRC emacs-lisp
+(defun jay/downcase-next-prose-word ()
+  "Lower the next initial capital only if Jinx accepts the lowercase spelling."
+  (save-excursion
+    (skip-chars-forward " \t")
+    (let ((case-fold-search nil))
+      (when (looking-at (rx (group upper (* lower) (* (seq (any "'’") (+ lower)))) word-end))
+        (let ((word (subst-char-in-string ?’ ?' (match-string-no-properties 1))))
+          (when (and (not (member word never-downcase-words))
+                     (bound-and-true-p jinx--dicts)
+                     (jinx--word-valid-p (downcase word)))
+            (downcase-region (point) (1+ (point)))))))))
+#+END_SRC
+
 ** auto-capitalize-predicate
 #+BEGIN_SRC emacs-lisp
 (setq auto-capitalize-predicate
@@ -1114,27 +1129,13 @@ Also converts full stops to commas."
 
 ** smart-comma
 #+BEGIN_SRC emacs-lisp
-(defun jay/downcase-after-comma ()
-  "Lower an ordinary initial capital after a comma, preserving names and acronyms."
-  (save-excursion
-    (skip-chars-forward " \t")
-    (let ((case-fold-search nil))
-      (when (looking-at (rx (group upper (* lower) (* (seq (any "'’") (+ lower)))) word-end))
-        (let ((word (subst-char-in-string ?’ ?' (match-string-no-properties 1))))
-          (when (and (not (member word never-downcase-words))
-                     ;; Jinx already holds the prose buffer's spelling dictionary.
-                     ;; With no dictionary, retain the usual initial-capital edit.
-                     (or (not (bound-and-true-p jinx--dicts))
-                         (jinx--word-valid-p (downcase word))))
-            (downcase-region (point) (1+ (point)))))))))
-
 (defun smart-comma ()
   (interactive)
   (when mark-active
     (delete-region (mark) (point)))
   (smart-punctuation ",")
   (run-hooks 'post-self-insert-hook)
-  (jay/downcase-after-comma)
+  (jay/downcase-next-prose-word)
   (when (and (memq (char-after) '(?. ?,))
              (eq (char-after) (char-before)))
     (delete-char 1)))
@@ -1198,18 +1199,10 @@ Also converts full stops to commas."
 #+BEGIN_SRC emacs-lisp
 (defun smart-semicolon ()
   (interactive)
-(cond (mark-active
- (progn (delete-region (mark) (point)))))
+  (when mark-active
+    (delete-region (mark) (point)))
   (smart-punctuation ";")
-(unless
-(or
-(looking-at "[[:punct:]]*[ ]*$")
-(looking-at "[ ]*I\\b")     ; never downcase the word "I"
-(looking-at "[ ]*I\\'")     ; never downcase the word "I'
-(looking-at "[[:punct:]]*[ ]*\"")     ; beginning of a quote
-)
-
-(save-excursion (downcase-word 1))))
+  (jay/downcase-next-prose-word))
 
 ;; (define-key orgalist-mode-map (kbd ";") 'smart-semicolon)
 #+END_SRC
@@ -1408,9 +1401,7 @@ certain words/contexts (like \"I\")."
            ;; An optional check for your full name (if you never want it downcased)
            (looking-at (user-full-name)))
 
-    ;; Move ahead by one word and downcase it
-    (save-excursion
-      (downcase-word 1))))
+    (jay/downcase-next-prose-word)))
 (advice-add 'capitalize-word :after #'jay/capitalize-word-then-downcase-next)
 #+END_SRC
 
@@ -1466,9 +1457,7 @@ I tried to add exceptions for "line-end" and also for user-full name.
 
 
 )
-  (save-excursion
-      (downcase-word 1))
-  ))
+  (jay/downcase-next-prose-word)))
   #+END_SRC
 
 
