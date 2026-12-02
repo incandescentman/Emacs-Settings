@@ -51,6 +51,7 @@
                     ("Yale" . "Yale") ("Romeo" . "Romeo")
                     ("Then" . "then") ("It" . "it") ("Will" . "will")
                     ("Tuesday" . "Tuesday") ("CIA" . "CIA") ("iPhone" . "iPhone")
+                    ("L.A." . "L.A.") ("D.C." . "D.C.") ("J. Smith" . "J. Smith")
                     ("I’m" . "I’m") ("She" . "she")))
       (dolist (key '("," ";"))
         (should (equal (jay/test-type-with-captain before key (concat " " (car pair)))
@@ -70,6 +71,10 @@
         (should (equal (buffer-string) (concat "I " (cdr pair))))))))
 
 (ert-deftest jay/comma-keeps-space-before-quoted-speech ()
+  (should (equal (jay/test-type-with-captain "He said" "," " ‘Then’ he left.")
+                 "He said, ‘Then’ he left."))
+  (should (equal (jay/test-type-with-captain "He said " "," "‘Then’ he left.")
+                 "He said, ‘Then’ he left."))
   (should (equal (jay/test-type-with-captain "He said" "," " “Then” he left.")
                  "He said, “Then” he left."))
   (should (equal (jay/test-type-with-captain "He said " "," "“Then” he left.")
@@ -117,6 +122,10 @@
   (dolist (line '("I went to L.A. this weekend."
                   "I went to L.A. This time I flew."
                   "The D.C. office called the F.B.I. yesterday."
+                  "Acme Inc. announced the deal."
+                  "I heard King Jr. speak."
+                  "I heard King Sr. speak."
+                  "It is approx. three miles."
                   "For example, e.g. this one, i.e. the blue one."
                   "At 9 a.m. we met and at 5 p.m. we left."
                   "We packed books, etc. for the weekend."

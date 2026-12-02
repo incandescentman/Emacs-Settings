@@ -90,7 +90,8 @@ Skip capitalization if the line is an Org bullet."
 (defconst jay/prose-abbreviation-stem-regexp
   (rx word-start
       (or (seq alpha (+ (seq "." alpha)))
-          "Ph.D" "etc" "al" "Dr" "Mr" "Mrs" "Ms" "cf" "vs"))
+          "Ph.D" "etc" "al" "Dr" "Mr" "Mrs" "Ms" "cf" "vs"
+          "Inc" "Jr" "Sr" "approx"))
   "A prose abbreviation up to, but excluding, its final period.")
 
 (defvar jay/captain-finishing-word nil
@@ -215,7 +216,8 @@ Skip capitalization if the line is an Org bullet."
     (let ((case-fold-search nil))
       (when (looking-at (rx (group upper (* lower) (* (seq (any "'’") (+ lower)))) word-end))
         (let ((word (subst-char-in-string ?’ ?' (match-string-no-properties 1))))
-          (when (and (not (member word never-downcase-words))
+          (when (and (not (looking-at-p (rx upper ".")))
+                     (not (member word never-downcase-words))
                      (not (and (string-suffix-p "'s" word)
                                (member (substring word 0 -2) never-downcase-words)))
                      (bound-and-true-p jinx--dicts)
@@ -1239,7 +1241,7 @@ Also converts full stops to commas."
 (defun comma-or-smart-comma ()
   "Insert a comma, adjusting spacing and capitalization in running prose."
   (interactive)
-  (if (or (bolp) (org-at-heading-p) (looking-at-p (rx " " (any "\"“"))))
+  (if (or (bolp) (org-at-heading-p) (looking-at-p (rx " " (any "\"“‘"))))
       (insert ",")
     (smart-comma)))
 #+END_SRC

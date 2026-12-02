@@ -1,6 +1,10 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-12-01: Preserve dotted initials and the space before single-quoted speech
+
+The [[file+emacs:/Users/jay/emacs/emacs-settings/spacecraft-mode.org][prose commands]] preserve a single capital followed by a period, including the first letter of ~L.A.~ and ~D.C.~. Inserting a comma before ~‘Then’~ keeps the space. Captain recognizes ~Inc.~, ~Jr.~, ~Sr.~ and ~approx.~ within sentences. The targeted typing cases reproduced all three failures before the fix. All 94 typing and punctuation tests and the full startup smoke test passed afterward. Loaded the changes into the running editor.
+
 * 2026-12-01: Keep punctuation working when the Jinx word check is unavailable
 
 The [[file+emacs:/Users/jay/emacs/emacs-settings/spacecraft-mode.org::*Automatic downcasing in prose][automatic downcasing helper]] now checks that Jinx provides its word-validation function before calling it. A regression test simulates a loaded dictionary with the function missing and verifies that comma and semicolon insert normally while preserving the following capital. All 94 typing and punctuation tests and the full startup smoke test passed. Loaded the helper into the running editor.
