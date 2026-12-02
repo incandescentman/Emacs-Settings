@@ -80,12 +80,25 @@ as context so ranking quality can be audited against other backends."
         (write-region line nil jay/jinx-corrections-log 'append 'silent)))))
 
 (defun jay/jinx-save-correction-as-abbrev (wrong right)
-  "Save WRONG -> RIGHT using Flyspell's abbrev behavior.
-Strip text properties from RIGHT so abbrev expansions serialize cleanly."
+  "Save WRONG -> RIGHT without carrying sentence capitalization into the abbrev."
   (when (and (require 'flyspell nil t)
              (bound-and-true-p flyspell-abbrev-p))
-    (let ((table (flyspell-abbrev-table))
+    (let ((case-fold-search nil)
+          (initial-cap (rx string-start upper (* lower)
+                           (* (any "'’-") (+ lower)) string-end))
+          (table (flyspell-abbrev-table))
           (plain-right (substring-no-properties right)))
+      (when (and (string-match-p initial-cap wrong)
+                 (string-match-p initial-cap plain-right)
+                 (boundp 'never-downcase-words)
+                 (let ((word (subst-char-in-string ?’ ?' plain-right)))
+                   (not (or (member word never-downcase-words)
+                            (member (string-remove-suffix "'s" word)
+                                    never-downcase-words))))
+                 (bound-and-true-p jinx--dicts)
+                 (fboundp 'jinx--word-valid-p)
+                 (jinx--word-valid-p (downcase plain-right)))
+        (setq plain-right (downcase plain-right)))
       (if (flyspell-already-abbrevp table wrong)
           (flyspell-change-abbrev table wrong plain-right)
         (flyspell-define-abbrev wrong plain-right)))))

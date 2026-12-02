@@ -1,6 +1,12 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-12-01: Save reusable capitalization for backtick corrections
+
+Correcting ~Cocktgail~ with backtick still inserts ~Cocktail~ at point and now saves ~cocktail~ for later typing. The save checks both spellings, the protected list, and the active Jinx dictionary. The [[file+emacs:/Users/jay/emacs/emacs-settings/tests/jinx-abbrev-tests.el][backtick regression tests]] cover new and existing entries, reuse with either initial case, proper names, mixed-case spellings, and an unavailable dictionary. Both tests, all 98 typing and punctuation tests, and the full startup smoke test passed. The updated save command is active in the running Emacs.
+
+In the abbreviations repository, commit ~a88a245~ fixes 46 confirmed mappings. Commit ~acf8bf9~ separately applies the Roam usage threshold to 822 older entries. The [[file+emacs:/Users/jay/emacs/abbrevs/abbrev-capitalization-review.org][capitalization review]] lists the 277 mixed or low-evidence entries, grouped into 238 expansions. Verified all 868 updated entries in the live table and typed all 46 confirmed corrections plus a sample from the usage-based batch.
+
 * 2026-12-01: Preserve names when splitting a sentence and spaces before quotes
 
 Typing ~iPhone~, ~eBay~, ~iOS~, or ~macOS~ also changed capitalization when finishing the word with Space, even mid-sentence. Tracing the keystroke with the personal abbreviation table located that edit in ~smart-expand~. Captain alone preserved the spelling. In Captain buffers a case-insensitive abbrev match that only changes capitalization now preserves a word typed with an internal capital. Exact-match shortcuts, expansions with hooks, and lowercase spelling corrections retain their normal behavior. Verified sentence starts and mid-sentence typing with the personal table, plus the actual ~C-d~ binding on both ~CIA~ and ~iPhone~. The final run passed all 98 typing and punctuation tests and the full startup smoke test. Loaded the abbreviation change in the running editor.
