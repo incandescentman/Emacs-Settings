@@ -380,6 +380,14 @@ At the end of a sentence, type ~e.~, ~i.~ or ~p.~ and then press Space or Return
 
 Captain recognizes periods in abbreviations such as ~Dr.~, ~Ms.~ and ~etc.~. It skips Org source blocks. When you insert a sentence before an existing proper noun, Captain changes only the word you just typed. The typing rules live in [[file+emacs:/Users/jay/emacs/emacs-settings/spacecraft-mode.org][Spacecraft mode]].
 
+**** How to keep proper nouns capitalized after a comma or semicolon
+
+Type the comma or semicolon normally. In ~And then after that, Chinese intelligence…~, ~Chinese~ keeps its capital. Inserting the same comma before ~Then~ changes it to ~then~.
+
+Emacs checks the next word’s lowercase spelling with Jinx. If the dictionary rejects that spelling, the capital stays. This works even for names you have never added to a list. Acronyms, mixed-case words, and entries in ~never-downcase-words~ also keep their capitalization. Without an active dictionary, Emacs leaves the word as typed.
+
+The same check applies when ~capitalize-word~ adjusts the word after the one you capitalized, and when an abbreviation uses ~downcase-save-excursion~. To keep exactly what you typed even when the lowercase spelling is valid, press ~C-q~ followed by the punctuation mark.
+
 **** How to remove / delete an abbrev that autocorrects a word
 
 Run ~M-x edit-abbrevs~. Find the word you type (for example, ~chimichurri~), delete its entire entry line, and press ~C-c C-c~ to apply the change immediately. Editing the [[file+emacs:/Users/jay/emacs/abbrevs/.abbrev_defs][saved abbrev file]] alone leaves the old correction active in the running Emacs session.

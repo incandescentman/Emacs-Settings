@@ -3,6 +3,8 @@
 
 * 2026-12-01: Share the spelling check for automatic downcasing
 
+Documented the typing behavior and literal punctuation shortcut in the [[file+emacs:/Users/jay/emacs/emacs-settings/docs/instructions.org::*How to keep proper nouns capitalized after a comma or semicolon][Emacs user guide]].
+
 The [[file+emacs:/Users/jay/emacs/emacs-settings/spacecraft-mode.org::*Automatic downcasing in prose][shared spelling check]] now governs comma, semicolon, the word following ~capitalize-word~, and the ~downcase-save-excursion~ abbreviation hook. Automatic edits require a dictionary that accepts the lowercase spelling. An unknown name keeps its capital even when it has never been added to the protected list. To type a literal comma before an ambiguous name such as ~Will~, press ~C-q ,~. Tested all four commands and literal comma insertion and loaded the definitions into the running session.
 
 * 2026-12-01: Keep Chinese capitalized after a comma
