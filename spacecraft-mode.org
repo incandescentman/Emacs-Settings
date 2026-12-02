@@ -1039,14 +1039,17 @@ Also converts full stops to commas."
                                      (line-beginning-position)))
               (forward-char 1))
             (let ((was-after-space (and (< (point) old-point)
-                                        (find ?  (buffer-substring (point) old-point)))))
+                                        (find ?  (buffer-substring (point) old-point))))
+                  ;; Insert before the quote's leading space. Consuming it
+                  ;; would attach the opening quote to the punctuation.
+                  (quote-space-start
+                   (and (member new-punct '("," ";" ":" "." "?" "!"))
+                        (looking-at-p (rx (+ blank) (any "\"“‘")))
+                        (point))))
               (re-search-forward (format "\\([ \t]*\\)\\([%s]*\\)"
                                          ,*smart-punctuation-marks*)
-                                 nil t)
+                                 quote-space-start t)
               (let* ((old-punct (match-string 2))
-                     (space-before-quote (and (member new-punct '("," ";"))
-                                              (< (match-beginning 1) (match-end 1))
-                                              (looking-at-p (rx (any "“‘")))))
                      (was-after-punct (>= old-point (point))))
                 (replace-match "" nil t nil 1)
                 (replace-match (or (when (and was-after-punct
@@ -1061,7 +1064,7 @@ Also converts full stops to commas."
                                nil t nil 2)
                 (if was-after-space
                     (my/fix-space)
-                  (when (or space-before-quote (looking-at "[ \t]*\\<"))
+                  (when (looking-at "[ \t]*\\<")
                     (save-excursion (my/fix-space)))))))))))
   ;; Period and comma dispatch the regular post-insertion hook themselves.
   (unless (member new-punct '("." ",")) (jay/captain-after-prose-insertion)))
@@ -1130,7 +1133,7 @@ Also converts full stops to commas."
                   (looking-at "[[:punct:]]*[ ]*$")
                   (looking-at "\"[[:punct:]]*[ ]*$")
                   (looking-at ")"))
-        (capitalize-unless-org-heading)))))
+        (capitalize-unless-org-heading t)))))
   (when (and (memq (char-after) '(?. ?,)) (eq (char-after) (char-before)))
     (delete-char 1)))
 
@@ -1215,7 +1218,7 @@ Also converts full stops to commas."
          (looking-at ")[ ]*$")
          (looking-at ")")
          ) ; or
-    (capitalize-unless-org-heading)
+    (capitalize-unless-org-heading t)
       ) ; unless
     ) ; save excursion
   ) ; defun
@@ -1235,7 +1238,7 @@ Also converts full stops to commas."
   (smart-punctuation "!")
 (save-excursion
 (unless (looking-at "[ ]*$")
-(capitalize-unless-org-heading))
+(capitalize-unless-org-heading t))
 ))
 
 ;; (define-key orgalist-mode-map (kbd "!") 'smart-exclamation-point)
@@ -1464,15 +1467,13 @@ I tried to add exceptions for "line-end" and also for user-full name.
 
 ** capitalize-unless-org-heading
   #+BEGIN_SRC emacs-lisp
-(defun capitalize-unless-org-heading ()
+(defun capitalize-unless-org-heading (&optional initial-only)
+  "Capitalize a lowercase prose word outside protected Org contexts.
+With INITIAL-ONLY, edit just its initial and leave the following word alone."
   (interactive)
-;(when capitalist-mode
   (unless
       (or
        (looking-at "[[:punct:]]*[\n\t ]*\\*")
-       (let ((case-fold-search nil))
-         (looking-at "[ ]*[\n\t ]*[[:punct:]]*[\n\t ]*[A-Z]")
-         (looking-at "[A-Z].*"))
        (looking-at "[\n\t ]*[[:punct:]]*[\n\t ]*#\\+")
        (looking-at "[\n\t ]*[[:punct:]]*[\n\t ]*\(")
        (looking-at "[\n\t ]*[[:punct:]]*[\n\t ]*<")
@@ -1490,8 +1491,16 @@ I tried to add exceptions for "line-end" and also for user-full name.
          (reduce (lambda (a b) (concat a "\\|" b))
                  auto-capitalize-words)
          "\\)")))
-    (capitalize-word 1)))
-;)
+    (let ((initial (save-excursion
+                     (skip-syntax-forward "^w" (line-end-position))
+                     (let ((case-fold-search nil))
+                       (when (and (looking-at-p (rx lower))
+                                  (not (looking-at-p (rx (* (or word (any "'’-"))) upper))))
+                         (point))))))
+      (when initial
+        (if initial-only
+            (upcase-region initial (1+ initial))
+          (capitalize-word 1))))))
   #+END_SRC
 
 ** downcase-save-excursion
@@ -1608,6 +1617,22 @@ Some shortcuts are also units. ~ms~ expands to ~that's~, but ~20 ms~ means milli
 
 (add-function :before-while (default-value 'abbrev-expand-function)
               #'jay/abbrev-allowed-after-number-p)
+#+END_SRC
+
+** Preserve mixed-case words when typing with Captain
+#+BEGIN_SRC emacs-lisp
+(defun jay/abbrev-case-change-allowed-p (abbrev &optional name _start _end)
+  "Allow ABBREV unless a case-insensitive match would recase a mixed-case word."
+  (let ((case-fold-search nil))
+    (not (and (bound-and-true-p captain-mode)
+              name
+              (string-match-p (rx string-start any (* any) upper) name)
+              (not (equal name (symbol-name abbrev)))
+              (not (symbol-function abbrev))
+              (stringp (symbol-value abbrev))
+              (string-equal-ignore-case name (symbol-value abbrev))))))
+
+(advice-add 'abbrev-insert :before-while #'jay/abbrev-case-change-allowed-p)
 #+END_SRC
 
 * quick fix

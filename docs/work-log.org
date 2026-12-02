@@ -1,6 +1,12 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-12-01: Preserve names when splitting a sentence and spaces before quotes
+
+Typing ~iPhone~, ~eBay~, ~iOS~, or ~macOS~ also changed capitalization when finishing the word with Space, even mid-sentence. Tracing the keystroke with the personal abbreviation table located that edit in ~smart-expand~. Captain alone preserved the spelling. In Captain buffers a case-insensitive abbrev match that only changes capitalization now preserves a word typed with an internal capital. Exact-match shortcuts, expansions with hooks, and lowercase spelling corrections retain their normal behavior. Verified sentence starts and mid-sentence typing with the personal table, plus the actual ~C-d~ binding on both ~CIA~ and ~iPhone~. The final run passed all 98 typing and punctuation tests and the full startup smoke test. Loaded the abbreviation change in the running editor.
+
+Typing a period, question mark, or exclamation point over a comma now uppercases only the first letter of a lowercase word. Existing capitals anywhere in that word and the spelling of the following word are preserved. The shared smart punctuation command also keeps the existing space before an opening quotation mark for comma, semicolon, colon, period, question mark, and exclamation point. The [[file+emacs:/Users/jay/emacs/emacs-settings/tests/captain-typing-tests.el][typing tests]] cover both sides of the comma, acronyms and mixed-case names, ~then Mark~ and ~then March~, and both cursor positions around the space before quoted speech. All 96 typing and punctuation tests and the full startup smoke test passed. Loaded the changes into the running editor.
+
 * 2026-12-01: Keep the space before a curly quote and join sentences across three dots
 
 Inserting a semicolon before quoted speech now preserves the existing space before either opening curly quote. Replacing three dots with a comma or semicolon uses the same capitalization check as replacing a period. The [[file+emacs:/Users/jay/emacs/emacs-settings/tests/captain-typing-tests.el][typing tests]] cover both keys, both curly quote styles, and ordinary and protected words after three dots. All 95 typing and punctuation tests and the full startup smoke test passed. Loaded the changes into the running editor.

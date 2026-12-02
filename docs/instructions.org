@@ -374,6 +374,10 @@ Notes:
 
 Org starts ~captain-mode~ as its sole capitalization mode and leaves ~auto-capitalize-mode~ off. Captain capitalizes the first word of a sentence when you finish the word with Space, punctuation, or Return. For example, type ~It seems. maybe~ and press Space to get ~It seems. Maybe~. Use ~M-x captain-mode~ to toggle capitalization in the current buffer.
 
+Type mixed-case names such as ~iPhone~, ~eBay~, ~iOS~, and ~macOS~ with their usual capitals anywhere in the sentence. Typing ~iphone~ in lowercase still uses your saved correction to ~iPhone~.
+
+To split a sentence, type a period, question mark, or exclamation point over the comma. For example, ~He left, then Mark said~ becomes ~He left. Then Mark said~. Only the initial of a lowercase word changes. A word with a capital anywhere, such as ~CIA~, ~NVIDIA~, ~YouTube~, or ~iPhone~, keeps its spelling.
+
 After a comma and an opening double quote, Captain capitalizes the first word inside straight or curly quotes, as in ~He shouted, “Why not?”~. This also capitalizes a fragment introduced by a comma. A fragment embedded directly in a sentence keeps the case you type, as in ~She described it as “excitement mixed with apprehension.”~ After a quoted period, Captain capitalizes the next sentence. After a quoted question or exclamation, it keeps the case you type, as in ~"Stop!" the guard yelled.~
 
 At the end of a sentence, type ~e.~, ~i.~ or ~p.~ and then press Space or Return, or type a closing parenthesis. The shortcuts expand to ~be.~, ~I.~ and ~on.~ respectively. For example, typing ~(Carry p.)~ produces ~(Carry on.)~. If you continue typing ~e.g.~, ~i.e.~ or ~p.m.~, the abbreviation stays intact.
