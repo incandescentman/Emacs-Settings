@@ -1135,13 +1135,62 @@ Also converts full stops to commas."
 
 ** smart-comma
 #+BEGIN_SRC emacs-lisp
-(defun smart-comma ()
-  (interactive)
+(defun jay/prose-sentence-ending-to-replace ()
+  "Return the position just after the sentence-ending marks beside point."
+  (save-excursion
+    (skip-chars-backward " \t")
+    (skip-chars-backward "\"”’)")
+    (skip-chars-backward ".!?")
+    ;; A space before the punctuation can also be removed by smart-punctuation.
+    (skip-chars-forward " \t")
+    (when (looking-at "[.?!]+")
+      (let ((marks (match-string-no-properties 0))
+            (end (match-end 0)))
+        (unless (and (string-prefix-p "." marks)
+                     (or (equal marks "...")
+                         (and (equal marks ".")
+                              (looking-back jay/prose-abbreviation-stem-regexp
+                                            (line-beginning-position)))))
+          (goto-char end)
+          (when (or (eolp) (looking-at-p (rx (any " \t\"”’)"))))
+            end))))))
+
+(defun jay/insert-prose-separator (separator)
+  "Insert SEPARATOR and adjust the following word only when joining sentences."
   (when mark-active
     (delete-region (mark) (point)))
-  (smart-punctuation ",")
-  (run-hooks 'post-self-insert-hook)
-  (jay/downcase-next-prose-word)
+  (let* ((ending (jay/prose-sentence-ending-to-replace))
+         ;; When the cursor is outside a closing quote or parenthesis, operate on
+         ;; the punctuation inside it. Preserve the user's position relative to it.
+         (outside (and ending (> (point) ending)
+                       (memq (char-after ending) '(?\" ?” ?’ ?\)))
+                       (copy-marker (point) t))))
+    (when outside (goto-char ending))
+    (smart-punctuation separator)
+    (when (equal separator ",") (run-hooks 'post-self-insert-hook))
+    (when ending
+      ;; A comma belongs inside closing quotes but outside a parenthesis.
+      ;; A semicolon belongs outside both.
+      (when (and (eq (char-before) (string-to-char separator))
+                 (looking-at-p (rx (any "\"”’)"))))
+        (let ((start (point)))
+          (if (equal separator ";")
+              (skip-chars-forward "\"”’)")
+            (when (looking-at (rx (* (any "\"”’")) (+ ")")))
+              (goto-char (match-end 0))))
+          (when (> (point) start)
+            (delete-region (1- start) start)
+            (insert separator))))
+      (save-excursion
+        (skip-chars-forward "\"”’)")
+        (jay/downcase-next-prose-word)))
+    (when outside
+      (goto-char outside)
+      (set-marker outside nil))))
+
+(defun smart-comma ()
+  (interactive)
+  (jay/insert-prose-separator ",")
   (when (and (memq (char-after) '(?. ?,))
              (eq (char-after) (char-before)))
     (delete-char 1)))
@@ -1205,10 +1254,7 @@ Also converts full stops to commas."
 #+BEGIN_SRC emacs-lisp
 (defun smart-semicolon ()
   (interactive)
-  (when mark-active
-    (delete-region (mark) (point)))
-  (smart-punctuation ";")
-  (jay/downcase-next-prose-word))
+  (jay/insert-prose-separator ";"))
 
 ;; (define-key orgalist-mode-map (kbd ";") 'smart-semicolon)
 #+END_SRC
@@ -1241,7 +1287,9 @@ Also converts full stops to commas."
 (defun comma-or-smart-comma ()
   "Insert a comma, adjusting spacing and capitalization in running prose."
   (interactive)
-  (if (or (bolp) (org-at-heading-p) (looking-at-p (rx " " (any "\"“‘"))))
+  (if (or (bolp) (org-at-heading-p)
+          (and (looking-at-p (rx " " (any "\"“‘")))
+               (not (jay/prose-sentence-ending-to-replace))))
       (insert ",")
     (smart-comma)))
 #+END_SRC
