@@ -6022,58 +6022,23 @@ This tells Emacs to simply insert a "<" whenever you press that key, bypassing a
 ** clone-indirect-buffer-new-window-and-focus
 #+begin_src emacs-lisp
 (defun clone-indirect-buffer-new-window-and-focus ()
-  "Clone to other window, narrow clone to current subtree, and narrow original to the previous subtree.
-
-Result: two windows, each narrowed to a different Org subtree.
-Focus ends in the new (cloned) window, with point where you invoked the command."
+  "Select an indirect clone in another window and run `narrow-or-widen-dwim' there.
+Pass the current prefix argument through and keep the original window visible."
   (interactive)
-  (unless (derived-mode-p 'org-mode)
-    (user-error "This command is intended for Org buffers"))
-
-  (let* ((orig-win   (selected-window))
-         (orig-buf   (current-buffer))
-         (orig-pt    (point))
-         (cur-head   (save-excursion
-                       (save-restriction
-                         (widen)
-                         (org-back-to-heading t)
-                         (point))))
-         (prev-head  (save-excursion
-                       (save-restriction
-                         (widen)
-                         (goto-char cur-head)
-                         (ignore-errors
-                           (outline-previous-heading)
-                           (point)))))
-         clone-win)
-
-    ;; Make sure the clone doesn't inherit any current narrowing.
-    (widen)
-
-    ;; Create and select the cloned indirect buffer in the other window.
+  (let ((start (point-min))
+        (end (point-max))
+        (position (point))
+        (anchor (mark t))
+        (active mark-active)
+        (narrow-or-widen-dwim-single-window nil))
     (clone-indirect-buffer-other-window nil t)
-    (setq clone-win (selected-window))
-
-    ;; In the clone: narrow to the subtree we started in, keep original point.
+    ;; A clone of an indirect buffer can inherit the base buffer's bounds.
     (widen)
-    (goto-char cur-head)
-    (org-narrow-to-subtree)
-    (goto-char orig-pt)
-
-    ;; In the original: go to the subtree *before* the one we started in, and narrow.
-    (with-current-buffer orig-buf
-      (widen)
-      (if prev-head
-          (goto-char prev-head)
-        (goto-char cur-head))          ;; fallback if there is no previous heading
-      (org-narrow-to-subtree)
-      (set-window-point orig-win (point)))
-
-    ;; Keep focus in the clone window.
-    (select-window clone-win)
-
-    (unless prev-head
-      (message "No previous heading found; original window narrowed to the current subtree."))))
+    (narrow-to-region start end)
+    (goto-char position)
+    (set-marker (mark-marker) anchor (current-buffer))
+    (setq mark-active active)
+    (call-interactively #'narrow-or-widen-dwim)))
 #+end_src
 
 

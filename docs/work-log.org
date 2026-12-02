@@ -1,6 +1,10 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-12-02: Narrow or widen in an indirect buffer
+
+~s-I~ opens a focused indirect clone and applies the same command as ~s-b~, preserving the original window and its narrowing.
+
 * 2026-12-01: Preserve addresses when inserting a period
 
 The period key previously turned ~pat@examplecom~ into ~pat@example. Com~ when repairing the domain. Inside a URL, email address, or Org link target, it now inserts the dot at point and preserves the surrounding text. Tests cover email usernames and domains, URL paths with an adjacent dot, Org file and section links, and sentence punctuation in descriptions and after addresses. All 105 typing, punctuation, and backtick tests passed, as did the full startup smoke test. Loaded the updated period command and its address check into the running editor.
