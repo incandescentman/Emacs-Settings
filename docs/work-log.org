@@ -1,6 +1,14 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-12-04: Preserve calendar notes and literal clipboard text, and remove Markdown indentation
+
+Saving the diary adds the standard bullet to plain notes so they appear in the Calendar itinerary and Upcoming. Canceling a date counts those notes as content before asking whether to delete it. See the [[file+emacs:/Users/jay/emacs/emacs-settings/docs/emacs-calendar-instructions.org][calendar guide]].
+
+Org copy now reuses ~jay/period-in-link-target-p~ at the original buffer positions, preserving addresses and link targets while converting prose dashes. Org code and long command options such as ~--stat~ copy literally, including when mixed with prose. ~C-u~ before Command-C still copies the whole selection verbatim.
+
+Removed the inactive Markdown visual indentation functions and their hooks, along with the global outline override. Restored Emacs's outline defaults in the running session. Markdown keeps its local heading detection, visual wrapping, date highlighting, and folding. The 24 Timeline tests, five clipboard tests, and full-init smoke check passed.
+
 * 2026-12-02: Narrow or widen in an indirect buffer
 
 ~s-I~ opens a focused indirect clone and applies the same command as ~s-b~, preserving the original window and its narrowing. If narrowing signals an error, the command restores the prior window layout, kills the new indirect buffer, and reports the original error. Both shortcut references now explain when to use ~s-I~ and ~C-u s-I~.

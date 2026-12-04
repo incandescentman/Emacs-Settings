@@ -156,7 +156,7 @@
     (unwind-protect
         (with-current-buffer (find-file-noselect diary-temp)
           (erase-buffer)
-          (insert "# 2025\n\n## October 2025\n\n10/22/2025\n  - Keep me\n\n")
+          (insert "# 2025\n\n## October 2025\n\n10/22/2025\nKeep me\n\n")
           (goto-char (point-min))
           (search-forward "10/22/2025")
           (beginning-of-line)
@@ -165,7 +165,7 @@
                     ((symbol-function 'run-at-time)
                      (lambda (&rest _) nil)))
             (my-calendar-cancel-current-entry))
-          (should (string-match-p "10/22/2025\n  - Keep me" (buffer-string))))
+          (should (string-match-p "10/22/2025\nKeep me" (buffer-string))))
       (when (get-buffer diary-buffer-name)
         (kill-buffer diary-buffer-name))
       (when (file-exists-p diary-temp)
@@ -322,6 +322,37 @@
                         source)))
              ,@body))
        (kill-buffer source))))
+
+(ert-deftest my-timeline-test-save-makes-plain-notes-visible ()
+  "A note typed without a bullet survives saving and appears in both views."
+  (my-timeline-test-with-real-diary-copy
+    (let ((date '(12 4 2099))
+          (note "Note typed without a bullet"))
+      (with-current-buffer source
+        (setq-local buffer-file-name diary-file)
+        (goto-char (point-max))
+        (insert "\n# 2099\n## December 2099\n12/3/2099\n - \n12/4/2099\n"
+                note "\n- Already typed a dash\n  -Existing entry\n  - Correct bullet"
+                "\n# Section boundary\nOutside the date\n")
+        (run-hooks 'before-save-hook)
+        (should (string-suffix-p
+                 (concat "# 2099\n## December 2099\n12/4/2099\n  - " note
+                         "\n  - Already typed a dash\n  - Existing entry\n  - Correct bullet"
+                         "\n# Section boundary\nOutside the date\n")
+                 (buffer-string)))
+        (let ((tick (buffer-chars-modified-tick)))
+          (run-hooks 'before-save-hook)
+          (should (= tick (buffer-chars-modified-tick)))))
+      (with-temp-buffer
+        (my-timeline-preview-mode)
+        (my-timeline--render-preview date)
+        (should (search-forward note nil t)))
+      (save-window-excursion
+        (cl-letf (((symbol-function 'calendar-current-date) (lambda (&rest _) date)))
+          (my-timeline-upcoming nil)
+          (with-current-buffer "*Timeline Upcoming*"
+            (goto-char (point-min))
+            (should (search-forward note nil t))))))))
 
 (ert-deftest my-timeline-test-real-source-cache-and-narrowing ()
   "Caching preserves point/restriction and refreshes after unsaved character edits."

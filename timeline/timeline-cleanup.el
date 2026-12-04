@@ -9,79 +9,69 @@
 (require 'timeline-calendar)
 (require 'timeline-diary)
 
+(defconst my-timeline--date-line-regexp "^[0-9]+/[0-9]+/[0-9]+$")
+(defconst my-timeline--block-boundary-regexp
+  (concat my-timeline--date-line-regexp "\\|^#")
+  "Date line or diary comment, where the agenda reader ends an entry.")
+
+(defun my-timeline--scan-date-body (&optional normalize)
+  "From a date line, move to the next boundary and return t for a populated date.
+When NORMALIZE is non-nil, give unbulleted notes the diary's bullet prefix."
+  (forward-line 1)
+  (let (populated)
+    (while (and (not (eobp)) (not (looking-at-p my-timeline--block-boundary-regexp)))
+      (unless (looking-at-p "^[ \t]*\\(?:-[ \t]*\\)?$")
+        (setq populated t)
+        (when (and normalize (not (looking-at-p "^  - ")))
+          ;; The agenda also accepts a two-space bullet without a following space.
+          (looking-at "^\\(?:  -[ \t]*\\|[ \t]*\\(?:-[ \t]+\\)?\\)")
+          (replace-match "  - " t t)))
+      (forward-line 1))
+    populated))
+
 (defun my-timeline--cleanup-empty-entries ()
-  "Remove empty date stubs (date lines with only a blank bullet) from the diary file before saving."
-  (when (and (not my-timeline--suspend-cleanup)
-             buffer-file-name
+  "Normalize note bullets and remove empty date stubs before saving the diary."
+  (when (and buffer-file-name
              (string= (expand-file-name buffer-file-name)
                       (expand-file-name diary-file)))
     (save-excursion
-      (goto-char (point-min))
-      (let ((heading-regex "^\\([0-9]+\\)/\\([0-9]+\\)/\\([0-9]+\\)$\\|^## \\|^# "))
-        (while (re-search-forward "^\\([0-9]+\\)/\\([0-9]+\\)/\\([0-9]+\\)$" nil t)
-          (let ((date-start (match-beginning 0))
-                (current-date (match-string 0))
-                (has-content nil)
-                (block-end nil))
-            (save-excursion
-              (goto-char (match-end 0))
-              (forward-line 1)
-              (while (and (not (eobp)) (not (looking-at heading-regex)))
-                (when (looking-at "^  -\\(.*\\)$")
-                  (let ((content (string-trim (match-string 1))))
-                    (unless (string-empty-p content)
-                      (setq has-content t))))
-                (forward-line 1))
-              (setq block-end (point)))
-            (unless (or has-content
-                        (and my-timeline--cleanup-skip-date
-                             (string= current-date my-timeline--cleanup-skip-date)))
-              (delete-region date-start block-end)
-              (goto-char date-start))))))))
+      (save-restriction
+        (widen)
+        (goto-char (point-min))
+        (while (re-search-forward my-timeline--date-line-regexp nil t)
+          (let ((start (match-beginning 0))
+                (date (match-string-no-properties 0)))
+            (unless (or (my-timeline--scan-date-body t)
+                        my-timeline--suspend-cleanup
+                        (equal date my-timeline--cleanup-skip-date))
+              (delete-region start (point)))))))))
 
 (add-hook 'before-save-hook #'my-timeline--cleanup-empty-entries)
 
 (defun my-calendar-cancel-current-entry ()
-  "Delete the current date block if empty (or ask if non-empty), then return to Calendar.
-Briefly highlights the candidate block before deletion."
+  "Delete the current empty date, or ask before deleting a populated date."
   (interactive)
   (unless (and buffer-file-name
                (string= (expand-file-name buffer-file-name)
                         (expand-file-name diary-file)))
     (user-error "Not in the diary file"))
   (save-excursion
-    (let* ((date-line-regex "^\\([0-9]+\\)/\\([0-9]+\\)/\\([0-9]+\\)$")
-           (heading-regex "^\\([0-9]+\\)/\\([0-9]+\\)/\\([0-9]+\\)$\\|^## \\|^# ")
-           (date-pos (progn
-                       (beginning-of-line)
-                       (if (looking-at date-line-regex)
-                           (point)
-                         (re-search-backward date-line-regex nil t)))))
-      (unless date-pos
+    (save-restriction
+      (widen)
+      (beginning-of-line)
+      (unless (looking-at-p my-timeline--block-boundary-regexp)
+        (re-search-backward my-timeline--block-boundary-regexp nil t))
+      (unless (looking-at-p my-timeline--date-line-regexp)
         (user-error "Not on a date entry"))
-      (let* ((block-start date-pos)
-             (block-end nil)
-             (has-nonblank-bullet nil))
-        (goto-char (line-end-position))
-        (forward-line 1)
-        (while (and (not (eobp)) (not (looking-at heading-regex)))
-          (when (looking-at "^  -\\(.*\\)$")
-            (let ((content (string-trim (match-string 1))))
-              (unless (string-empty-p content)
-                (setq has-nonblank-bullet t))))
-          (forward-line 1))
-        (setq block-end (point))
-        (let ((ov (make-overlay block-start block-end)))
-          (overlay-put ov 'face '(:background "lemonchiffon"))
-          (run-at-time 0.5 nil (lambda (o) (when (overlayp o) (delete-overlay o))) ov))
-        (if has-nonblank-bullet
-            (when (yes-or-no-p "Date entry is not empty. Delete anyway? ")
-              (delete-region block-start block-end)
-              (message "Deleted non-empty date block.")
-              (when (fboundp 'my-diary-return-to-calendar)
-                (run-at-time 0.1 nil #'my-diary-return-to-calendar)))
-          (delete-region block-start block-end)
-          (message "Deleted empty date block.")
+      (let* ((start (point))
+             (populated (my-timeline--scan-date-body))
+             (overlay (make-overlay start (point))))
+        (overlay-put overlay 'face '(:background "lemonchiffon"))
+        (run-at-time 0.5 nil #'delete-overlay overlay)
+        (when (or (not populated)
+                  (yes-or-no-p "Date entry is not empty. Delete anyway? "))
+          (delete-region start (point))
+          (message "Deleted %s date block." (if populated "non-empty" "empty"))
           (when (fboundp 'my-diary-return-to-calendar)
             (run-at-time 0.1 nil #'my-diary-return-to-calendar)))))))
 

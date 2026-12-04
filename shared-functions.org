@@ -7109,13 +7109,6 @@ removed an empty bullet line.")
   ;; Wrap lines visually (no hard breaks)
   (add-hook 'markdown-mode-hook #'visual-line-mode)
 
-  ;; Outline settings: treat #, ##, ### as headings
-  (setq outline-regexp "^\$begin:math:text$#+\\$end:math:text$ "
-        outline-level
-        (lambda ()
-          (save-excursion
-            (looking-at "^\$begin:math:text$#+\\$end:math:text$")
-            (length (match-string 1)))))
   (add-hook 'markdown-mode-hook #'outline-minor-mode)
 
   ;; Highlight dates like "3/30/2025" in a special face
@@ -7127,46 +7120,7 @@ removed an empty bullet line.")
    '(("^[0-9]+/[0-9]+/[0-9]+" . 'markdown-date-face)))
 
 ;; --------------------------------------------------------------------
-;; 3) (Optional) Visual Indentation with Overlays
-;; --------------------------------------------------------------------
-(defun my-markdown-current-level ()
-  "Return the heading level of the nearest markdown heading above this line.
-If none found, returns 1."
-  (save-excursion
-    (let ((level 1))
-      (while (and (not (bobp)) (>= (point) (point-min)))
-        (when (looking-at "^\$begin:math:text$#+\\$end:math:text$ ")
-          (setq level (length (match-string 1)))
-          (goto-char (point-min)))  ;; Stop after finding one
-        (forward-line -1))
-      level)))
-
-(defun my-markdown-visual-indent ()
-  "Visually indent lines under Markdown headings using overlays.
-Indents each line by 2*(heading-level-1) spaces if inside a heading."
-  (interactive)
-  (let ((inhibit-read-only t))
-    (remove-overlays (point-min) (point-max) 'my-markdown-indent t)
-    (save-excursion
-      (goto-char (point-min))
-      (while (not (eobp))
-        (let ((level (my-markdown-current-level)))
-          (when (> level 1)
-            (let* ((spaces (make-string (* 2 (1- level)) ?\s))
-                   (ov (make-overlay (point) (point))))
-              (overlay-put ov 'my-markdown-indent t)
-              (overlay-put ov 'display spaces)))
-          (forward-line 1))))))
-
-(defun my-markdown-visual-indent-refresh (_beg _end _len)
-  (when (eq major-mode 'markdown-mode)
-    (my-markdown-visual-indent)))
-
-(add-hook 'markdown-mode-hook #'my-markdown-visual-indent)
-(add-hook 'after-change-functions #'my-markdown-visual-indent-refresh)
-
-;; --------------------------------------------------------------------
-;; 4) Optional: Custom <tab> folding
+;; 3) Optional: Custom <tab> folding
 ;; --------------------------------------------------------------------
 (defun my-markdown-cycle ()
   "Toggle visibility of current heading's children in markdown."

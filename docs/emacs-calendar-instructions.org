@@ -109,8 +109,7 @@ buffer-local keys are installed:
   confirmation; then it pops back to the Calendar.
 - ~/~ --- =my-diary-search= (the stock ~s~ self-insert is preserved for typing).
 
-*Auto-cleanup:* saving the diary removes empty date stubs (a date heading whose
-only bullet is blank), so exploring or cancelling entries never leaves debris.
+When you save the diary, Emacs adds the standard two-space bullet to each note under a date, so a note typed as plain text appears in both the itinerary and Upcoming. A date is removed only when all its lines are blank or empty bullets. Canceling a date with a plain-text note asks for confirmation even before you save.
 
 * Diary File Format
 Entries are grouped by year and month with Markdown headings, then a bare

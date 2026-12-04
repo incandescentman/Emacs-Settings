@@ -480,6 +480,49 @@ Unlike the old echo→pbcopy helper, this uses Emacs' built-in
     (gui-select-text txt))
   (message "Copied %d characters verbatim." (- end beg)))
 
+(declare-function jay/period-in-link-target-p "spacecraft-mode")
+
+(defun pasteboard--literal-dash-at-point-p ()
+  "Return non-nil when dashes at point belong to literal text.
+Check the original buffer so partial selections retain their full context."
+  (or (jay/period-in-link-target-p)
+      (and (derived-mode-p 'org-mode)
+           (or (memq (org-element-type (org-element-context))
+                     '(code verbatim inline-src-block))
+               (memq (org-element-type (org-element-at-point))
+                     '(src-block example-block fixed-width))))
+      ;; A command option stays literal even when it appears in prose.
+      (and (or (bolp) (memq (char-before) '(?\s ?\t ?\n)))
+           (looking-at-p "--[[:alnum:]][[:alnum:]-]*\\b"))))
+
+(defun pasteboard--copy-with-prose-em-dashes (beg end)
+  "Return BEG through END with prose dash sequences converted to em dashes.
+Link targets, addresses, Org code, and command options remain literal."
+  (if (not (fboundp 'jay/period-in-link-target-p))
+      ;; Standalone use must not risk changing an address when the shared
+      ;; detector has not been loaded yet.
+      (buffer-substring-no-properties beg end)
+    (save-excursion
+      (save-match-data
+        (let ((case-fold-search nil)
+              (cursor beg)
+              (parts nil))
+          (goto-char beg)
+          (while (re-search-forward "---\\|--" end t)
+            (let* ((dash-beg (match-beginning 0))
+                   (dash-end (match-end 0))
+                   (literal (save-excursion
+                              (goto-char dash-beg)
+                              (pasteboard--literal-dash-at-point-p))))
+              (push (buffer-substring-no-properties cursor dash-beg) parts)
+              (push (if literal
+                        (buffer-substring-no-properties dash-beg dash-end)
+                      "—")
+                    parts)
+              (setq cursor dash-end)))
+          (push (buffer-substring-no-properties cursor end) parts)
+          (apply #'concat (nreverse parts)))))))
+
 (defun pasteboard-copy-and-replace-em-dashes-in-clipboard (&optional arg)
   "Copy region to macOS pasteboard.
 
@@ -489,7 +532,8 @@ ARG zero or negative       → force replacement."
   (interactive "P")
   (unless (use-region-p)
     (user-error "No region selected"))
-  (let* ((txt (buffer-substring-no-properties (region-beginning) (region-end)))
+  (let* ((beg (region-beginning))
+         (end (region-end))
          ;; Decide which behaviour to use.
          (verbatim
           (cond
@@ -501,15 +545,17 @@ ARG zero or negative       → force replacement."
                   (eq major-mode 'shell-script-mode)
                   (eq major-mode 'emacs-lisp-mode)
                   (eq major-mode 'web-mode)
-                  (bound-and-true-p org-config-files-local-mode))))))
+                  (bound-and-true-p org-config-files-local-mode)))))
+         (txt (if verbatim
+                  (buffer-substring-no-properties beg end)
+                (pasteboard--copy-with-prose-em-dashes beg end))))
     (with-temp-buffer
-      (insert (if verbatim
-                  txt
-                  (replace-regexp-in-string "\\(---\\|--\\)" "—" txt)))
+      (insert txt)
       (shell-command-on-region (point-min) (point-max) "pbcopy"))
-    (message (if verbatim
-                 "Copied text verbatim."
-                 "Copied text with em dashes."))))
+    (message (cond (verbatim "Copied text verbatim.")
+                   ((not (fboundp 'jay/period-in-link-target-p))
+                    "Copied text verbatim (link detector unavailable).")
+                   (t "Copied text with em dashes.")))))
 
 (defun pasteboard-copy-to-end-of-buffer ()
   "Copy text from point to the end of the buffer to OS X system pasteboard."
