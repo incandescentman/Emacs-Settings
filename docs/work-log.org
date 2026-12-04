@@ -5,6 +5,8 @@
 
 Corrected the Trash command and regeneration instructions in the [[file+emacs:/Users/jay/emacs/emacs-settings/docs/instructions.org][usage guide]], and added instructions for inserting Skim links and preserving selected text when a clipboard operation fails. The [[file+emacs:/Users/jay/emacs/emacs-settings/README.org][repository overview]] now points to the hand-edited clipboard source. The [[file+emacs:/Users/jay/emacs/emacs-settings/docs/lab/startup-profile.org][startup profile]] explains the two timing intervals and records the December 4 launch.
 
+The regeneration how-to now leads with saving and restarting. For a single function, it gives the ~M-x eval-last-sexp~ shortcut to activate the edit immediately. Verified that command on a function in the saved Org source.
+
 * 2026-12-04: Protect selected writing and restore editing commands
 
 Command-X now checks that the clipboard write succeeded before removing the selection. A failed paste, an empty clipboard, or pasted content that cleans down to an empty string leaves the selection in place. Spaces and newlines can still be pasted. The eleven clipboard tests cover these cases. The [[file+emacs:/Users/jay/emacs/emacs-settings/docs/backup-system.org][recovery guide]] now starts with ~M-x diff-backup~ to find a passage from a previous save.

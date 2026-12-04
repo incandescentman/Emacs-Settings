@@ -587,17 +587,9 @@ Legacy Pomodoro keys still work, but now route to the same engine:
 
 ** How to regenerate a literate configuration module
 
-Save the Org source first. The save hook for ~#+auto_tangle: t~ runs the same bare tangle as ~C-c C-v t~. For blocks that inherit ~:tangle no~, neither action writes Elisp. Spacemacs can regenerate a missing or older output file at startup.
+Save the ~.org~ file and restart Emacs. At startup, Emacs regenerates and loads the ~.el~ file when the ~.org~ file is newer.
 
-To regenerate [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.org][Shared Functions]] immediately, open its saved Org buffer and evaluate the following with ~M-:~. Before regenerating, preserve any independent edits to the generated file in the Org source.
-
-#+begin_src emacs-lisp
-(org-babel-tangle-file buffer-file-name
-                       (file-name-with-extension buffer-file-name "el")
-                       "emacs-lisp")
-#+end_src
-
-Open the generated Elisp and run ~M-x check-parens~. For an individual function change, evaluate the updated definition to use it in the current session. Clipboard changes go directly into [[file+emacs:/Users/jay/emacs/emacs-settings/pasteboard-copy-and-paste-functions.el][the clipboard Elisp source]].
+To use one edited function right away, put the cursor immediately after the closing parenthesis of its ~defun~ in the saved Org file and run ~M-x eval-last-sexp~.
 
 * Search and Navigation
 
