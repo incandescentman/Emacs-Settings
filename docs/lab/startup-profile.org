@@ -8444,3 +8444,67 @@ Do not reopen startup optimization merely because this append-only file is modif
 | load chatgpt2org.el | 0.0008 |
 | load prelude-key-chord.el | 0.0006 |
 | load jay-osx.el | 0.0005 |
+* 2026-12-04 16:47:47
+- Emacs: 31.1.50
+- Org: 9.8.7
+- Total init time: 2.189s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load shared-functions.org | 0.3091 |
+| org-babel-load search-commands.org | 0.1464 |
+| require jay-org-roam-core | 0.0758 |
+| org-babel-load gnu-emacs-startup.org | 0.0299 |
+| org-babel-load goals-agenda.org | 0.0230 |
+| org-babel-load org-export.org | 0.0190 |
+| load frame-cmds.el | 0.0187 |
+| load keys.el | 0.0066 |
+| org-babel-load spacecraft-mode.org | 0.0060 |
+| load poetry_JD.el | 0.0057 |
+| load skeletons.el | 0.0054 |
+| load chatgpt2org.el | 0.0039 |
+| load prelude-core.el | 0.0035 |
+| load pasteboard-copy-and-paste-functions.el | 0.0025 |
+| org-babel-load spellcheck.org | 0.0020 |
+| load auto-capitalize.el | 0.0020 |
+| load buffer-stack.el | 0.0020 |
+| org-babel-load web-capture.org | 0.0019 |
+| load jay-goals-system.el | 0.0014 |
+| load jay-org-roam-extras.el | 0.0010 |
+| org-babel-load fonts-and-themes.org | 0.0009 |
+| org-babel-load org-authoring.org | 0.0008 |
+| load xah-replace-pairs.el | 0.0007 |
+| load prelude-key-chord.el | 0.0005 |
+| load jay-osx.el | 0.0005 |
+* 2026-12-04 16:48:48
+- Emacs: 31.1.50
+- Org: 9.8.7
+- Total init time: 1.743s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load shared-functions.org | 0.4207 |
+| require jay-org-roam-core | 0.0643 |
+| org-babel-load search-commands.org | 0.0539 |
+| org-babel-load gnu-emacs-startup.org | 0.0252 |
+| org-babel-load goals-agenda.org | 0.0177 |
+| load frame-cmds.el | 0.0145 |
+| org-babel-load org-export.org | 0.0133 |
+| org-babel-load spacecraft-mode.org | 0.0056 |
+| load keys.el | 0.0053 |
+| load poetry_JD.el | 0.0048 |
+| load skeletons.el | 0.0040 |
+| load prelude-core.el | 0.0031 |
+| load pasteboard-copy-and-paste-functions.el | 0.0026 |
+| load auto-capitalize.el | 0.0019 |
+| org-babel-load web-capture.org | 0.0017 |
+| load jay-goals-system.el | 0.0014 |
+| org-babel-load spellcheck.org | 0.0013 |
+| load buffer-stack.el | 0.0010 |
+| load jay-org-roam-extras.el | 0.0009 |
+| org-babel-load fonts-and-themes.org | 0.0009 |
+| org-babel-load org-authoring.org | 0.0008 |
+| load xah-replace-pairs.el | 0.0007 |
+| load chatgpt2org.el | 0.0007 |
+| load prelude-key-chord.el | 0.0005 |
+| load jay-osx.el | 0.0004 |

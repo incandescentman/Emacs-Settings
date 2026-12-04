@@ -21,7 +21,7 @@ Restored the custom Skim handler, removed the three placeholder definitions, and
 
 The full batch startup check passed, including 25 capture tests. The 24 Calendar tests and 11 clipboard tests passed separately.
 
-The November 30 startup profile measured 9.908 seconds through Emacs's after-init boundary. Spacemacs calls its user configuration later, from the startup hook, where the wrapped modules took 2.4293 seconds. Subtracting the latter from the former cannot locate the delay. Spacemacs core initialization, user initialization, and layer setup run during the earlier interval. The cause of the slow launches remains unknown pending three clean interactive launches.
+The November 30 startup profile measured 9.908 seconds through Emacs's after-init boundary. Spacemacs calls its user configuration later, from the startup hook, where the wrapped modules took 2.4293 seconds. Subtracting the latter from the former cannot locate the delay. Spacemacs core initialization, user initialization, and layer setup run during the earlier interval. The cause of the November delay remains unknown. Three consecutive interactive launches on December 4 took 2.275, 2.189, and 1.743 seconds through after-init. The search module took 0.155, 0.146, and 0.054 seconds respectively. The third launch felt responsive to Jay. This completes the startup check.
 
 * 2026-12-04: Correct the configuration guide
 
