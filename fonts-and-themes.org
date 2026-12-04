@@ -156,8 +156,8 @@ And create a function to restore the red cursor in case a color-theme overwrites
 ;; Set transparency of emacs
 (defun transparency-set-value (value)
   "Sets the transparency of the frame window. 0=transparent/100=opaque"
+  (interactive "nTransparency (0–100, 100 is opaque): ")
   (incarnadine-cursor)
-  (interactive "nTransparency Value 0 - 100 opaque:")
   (set-frame-parameter (selected-frame) 'alpha value))
 
 

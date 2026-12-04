@@ -1157,7 +1157,7 @@ Interactively, use a prefix arg (`\\[universal-argument]') to be prompted for FR
                        (selected-frame))))
   (when frame
     (dolist (fr  (frame-list))
-      (unless (eq fr frame) (condition-cl-case nil (delete-frame fr) (error nil))))))
+      (unless (eq fr frame) (condition-case nil (delete-frame fr) (error nil))))))
 
 ;;;###autoload
 (defun maximize-frame-horizontally (&optional frame)

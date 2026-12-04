@@ -1,6 +1,39 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-12-04: Protect selected writing and restore editing commands
+
+Command-X now checks that the clipboard write succeeded before removing the selection. A failed paste, an empty clipboard, or pasted content that cleans down to an empty string leaves the selection in place. Spaces and newlines can still be pasted. The eleven clipboard tests cover these cases. The [[file+emacs:/Users/jay/emacs/emacs-settings/docs/backup-system.org][recovery guide]] now starts with ~M-x diff-backup~ to find a passage from a previous save.
+
+The ~s-k df~ binding now calls ~jay/trash-current-file-and-buffer~, so a later Crux load cannot replace the command that checks for unsaved changes and moves the file to the Trash. Removed the undo debug logger and its live advice after the undo dead-ends stopped recurring. The ~s-|~ binding has a single entry for copying the path.
+
+Fixed region word count, killing a paragraph from its beginning, copying a Yasnippet field, region list toggling, interactive transparency, and ~C-x 5 1~. The installed Tiny package generates the seven daily headings for ~new-week~.
+
+Restored Org 9.8.7's own ~org-in-item-p~ in the running session. Both Org-roam commands now use the installed API. Auto-linking advances on unmatched words, respects narrowing, and skips ambiguous titles and existing links. The backlink browser follows source nodes and visits the chosen node when selected again.
+
+Restored the custom Skim handler, removed the three placeholder definitions, and kept the custom commands active across package reloads. New links carry the ~skim:~ prefix. A real round trip opened the [[file+emacs:/Users/jay/emacs/emacs-settings/tufte-org-mode-master/tufte-latex/sample-handout.pdf][sample PDF]] on page 2 for a page link and page 1 for a document link. The [[file+emacs:/Users/jay/emacs/emacs-settings/docs/codebase-wisdom.org::*How to test Skim links from Org][Skim test notes]] record the batch process crash observed during diagnosis and the switch to a separate AppleScript process.
+
+The full batch startup check passed, including 25 capture tests. The 24 Calendar tests and 11 clipboard tests passed separately.
+
+The November 30 startup profile measured 9.908 seconds through Emacs's after-init boundary. Spacemacs calls its user configuration later, from the startup hook, where the wrapped modules took 2.4293 seconds. Subtracting the latter from the former cannot locate the delay. Spacemacs core initialization, user initialization, and layer setup run during the earlier interval. The cause of the slow launches remains unknown pending three clean interactive launches.
+
+* 2026-12-04: Correct the configuration guide
+
+Verified the Spacemacs loader, the clipboard Elisp source, and the four retired documentation links. A bare tangle of a copy of the current GNU startup Org source produced zero blocks. Passing the explicit output reproduced its installed Elisp byte for byte.
+
+** Previous instruction text, superseded 2026-12-04
+
+- [[file+emacs:docs/the-emacs-settings-approach.org][📄 the-emacs-settings-approach.org]] - Philosophy and approach of this configuration
+- [[file+emacs:docs/visual-design-philosophy.org][📄 visual-design-philosophy.org]] - Visual design principles and theming approach
+- [[file+emacs:docs/pasteboard-markdown-detection.org][📄 pasteboard-markdown-detection.org]] - Documentation for the smart pasteboard system
+- [[file+emacs:docs/experimental-mode-playbook.org][📄 experimental-mode-playbook.org]] - Guide for experimental mode features
+- *Secondary Config*: =gnu-emacs-startup.el= (standalone GNU Emacs option)
+- =gnu-emacs-startup.org= - Alternative startup configuration
+- =pasteboard-copy-and-paste-functions.org= - macOS clipboard integration
+- =pasteboard-copy-and-paste-functions.el= - Enhanced clipboard operations
+- Auto-tangling enabled via =#+auto_tangle: t= header
+- When touching any literate Org file (e.g., =pasteboard-copy-and-paste-functions.org=), delete the stale tangled =.el=, retangle immediately, and run =emacs --batch <file.el> --eval '(check-parens)'= before restarting.
+
 * 2026-12-04: Continue numbered Org checklists with Return
 
 Return on a populated numbered checkbox inserts the next number with an unchecked box. Org also renumbers any following items. The regression test covers both ~1.~ and ~1)~ markers. Batch checks also covered ordinary numbered items, unordered checkboxes, and exiting an empty item.

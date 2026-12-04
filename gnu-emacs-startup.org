@@ -520,15 +520,13 @@ Adds an empty line before the cloned subtree."
 
 * toggle item or hyphenation
 #+BEGIN_SRC emacs-lisp
-(defun toggle-item-or-hyphenation ()
-(interactive "P")
-(if
-
-    (region-active-p)                               ; if
-    (org-toggle-item) ; then
-    (cycle-hyphenation); else
-)
-)
+(defun toggle-item-or-hyphenation (&optional arg)
+  "Toggle list items in the region, or cycle hyphenation at point.
+With prefix ARG, turn the region into a single item."
+  (interactive "P")
+  (if (use-region-p)
+      (org-toggle-item arg)
+    (cycle-hyphenation)))
 #+END_SRC
 
 * replace-inner

@@ -2,6 +2,10 @@
 #+DATE: 2025-10-26
 #+DESCRIPTION: How to protect and recover your Emacs configuration
 
+* How to recover a paragraph from the previous save
+
+Open the draft, run ~M-x diff-backup~, and select the draft. Emacs compares the last backup with the saved file. Lines beginning with a single minus sign in the diff show the older wording. Open the backup named at the top of the diff to copy the passage back into the draft. If you need an earlier version, open the [[file+emacs:/Users/jay/emacs/backup/per-save/][per-save backup directory]] in Dired and filter by the draft's filename.
+
 * Overview
 
 This configuration has multiple layers of backup protection to ensure you can recover from mistakes, corruption, or disasters.
@@ -24,14 +28,14 @@ Think of it as layered protection:
 
 *Location*: =~/emacs/backup/per-save/=
 
-*Format*: =file.el~1~=, =file.el~2~=, =file.el~3~=, etc.
+*Format*: Emacs encodes the original path with exclamation marks and appends a numbered suffix. For instance, backups of [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.org][shared-functions.org]] have names beginning with ~!Users!jay!emacs!emacs-settings!shared-functions.org.~ followed by a tilde, version number, and tilde.
 
 *How it works*:
 #+BEGIN_SRC emacs-lisp
 ;; In shared-functions.el
 (setq version-control t          ; Use numbered backups
       kept-new-versions 9        ; Keep 9 newest
-      kept-old-versions 2        ; Keep 2 oldest
+      kept-old-versions 6        ; Keep 6 oldest
       delete-old-versions t      ; Auto-delete in between
       backup-directory-alist     ; Save to backup folder
         '(("." . "~/emacs/backup/per-save")))
@@ -42,18 +46,13 @@ Think of it as layered protection:
 - Recover from bad edits
 - See history of changes within a session
 
-*Example*: You accidentally delete a function. Just open the latest backup:
-#+BEGIN_SRC
-C-x C-f ~/emacs/backup/per-save/shared-functions.el~47~
-#+END_SRC
-
 ** Per-Session Backups
 
 *What*: One backup per file per Emacs session (when you first save).
 
 *Location*: =~/.emacs.d/backup/per-session/=
 
-*Format*: =file.el~= (single tilde, no number)
+*Format*: Numbered backups with the encoded original path, in the separate per-session directory.
 
 *Why useful*:
 - Recover from mistakes made during current session
@@ -186,30 +185,11 @@ Run these checks weekly:
    C-_   or   C-x u   (undo)
    #+END_SRC
 
-2. *If already closed the buffer*, open latest backup:
-   #+BEGIN_SRC
-   C-x C-f ~/emacs/backup/per-save/file.el~<highest-number>~
-   #+END_SRC
+2. If the buffer has already been closed, reopen the draft and follow [[*How to recover a paragraph from the previous save][How to recover a paragraph from the previous save]].
 
-3. *Copy the good version back*
+** Scenario 2: Recover a deleted function from an earlier save
 
-** Scenario 2: Recover Deleted Function (Same Day)
-
-*Problem*: Deleted a function hours ago, need it back.
-
-*Solution*:
-1. *Check per-save backups* (reverse chronological):
-   #+BEGIN_SRC sh
-   ls -lt ~/emacs/backup/per-save/shared-functions.el~*
-   #+END_SRC
-
-2. *Open recent backups* until you find the one with the function:
-   #+BEGIN_SRC
-   C-x C-f ~/emacs/backup/per-save/shared-functions.el~50~
-   C-x C-f ~/emacs/backup/per-save/shared-functions.el~49~
-   #+END_SRC
-
-3. *Copy the function back* to your current file
+Open the [[file+emacs:/Users/jay/emacs/backup/per-save/][per-save directory]] in Dired. Press ~/~ to filter by the original filename, then ~s~ to sort by modification time if needed. Open the numbered backups until you find the function and copy it back into your working file.
 
 ** Scenario 3: Revert Bad Commit (Git)
 
@@ -421,7 +401,7 @@ When disaster strikes:
 
 | Backup Type      | Location                              | Retention      |
 |------------------+---------------------------------------+----------------|
-| Per-save         | =~/emacs/backup/per-save/=            | 50 newest      |
+| Per-save         | =~/emacs/backup/per-save/=            | 6 oldest + 9 newest |
 | Per-session      | =~/.emacs.d/backup/per-session/=      | Session-based  |
 | Git history      | =.git/= + GitHub                      | Forever        |
 | Dropbox          | Dropbox cloud                         | 30-365 days    |
@@ -431,7 +411,7 @@ When disaster strikes:
 
 #+BEGIN_SRC sh
 # See recent saves
-ls -lt ~/emacs/backup/per-save/*.el~* | head -20
+ls -lt ~/emacs/backup/per-save/*.el.\~* | head -20
 
 # See git history
 cd ~/emacs/emacs-settings

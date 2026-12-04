@@ -2,6 +2,12 @@
 #+DATE: 2025-09-24
 #+DESCRIPTION: Debugging post-mortems and prevention checklists.
 
+* How to test Skim links from Org
+
+On December 4, 2026, following a Skim link from batch Emacs 31 crashed the test process inside the native ~do-applescript~ bridge. The live editor continued running. The Skim commands in [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.org][Shared Functions]] now run ~osascript~ in a subprocess, pass the PDF path as an argument, and open it as a POSIX file. Apple's ~quoted form of~ on the file reference previously raised error -1728.
+
+Test from the insert command through ~org-open-at-point~ and ask Skim for the front document's path and page. A bare absolute PDF path with a ~::2~ suffix parses as an Org file link and bypasses the Skim handler. An explicit ~skim:~ link dispatches to the handler. Test both a page link and a document link with the provider package loaded.
+
 * How to trace a spelling or capitalization change while typing
 Date: 2026-12-01
 

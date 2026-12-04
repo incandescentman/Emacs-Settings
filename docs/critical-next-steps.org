@@ -104,17 +104,17 @@ Captain-mode auto-capitalization doesn't fire when typing a period after a trail
 
 * High Priority (Active)
 
-** [ACTIVE] Capture and diagnose intermittent =s-z= undo dead-ends
-Date: 2026-04-28
+** [CLOSED 2026-12-04] Capture and diagnose intermittent =s-z= undo dead-ends
+Opened 2026-04-28. Closed 2026-12-04: Jay has not noticed recent undo dead-ends and retired the temporary logger. The notes below describe the original investigation.
 
 Sometimes =s-z= stops with "No further undo information" / "no further undo available" even though the buffer still feels like it should have more same-session history.
 
-*Current instrumentation (done):*
-- Temporary stalled-undo logger is installed in [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.org][shared-functions.org]].
+*Instrumentation used during the investigation:*
+- Temporary stalled-undo logger was installed in [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.org][shared-functions.org]].
 - Log file: =/Users/jay/.emacs.d/.cache/jay-undo-debug.log=
 - Quick-open command: =M-x jay/open-undo-debug-log=
 
-*Next steps:*
+*Original diagnostic plan:*
 1. Restart Emacs and confirm startup is clean.
 2. Reproduce the =s-z= stall once in normal use.
 3. Open =/Users/jay/.emacs.d/.cache/jay-undo-debug.log= and inspect the newest block.

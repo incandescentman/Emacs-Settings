@@ -89,60 +89,93 @@
             (message "Refiled to Org-roam file %s" current-heading)))))))
 
 (defun org-roam-auto-link-buffer ()
+  "Link unambiguous exact single-word node titles in Org prose.
+Leave Org structure, existing links, and names shared by multiple nodes alone."
   (interactive)
-  (save-excursion
-    (goto-char (point-min))
-    (while (not (eobp))
-      (let* ((word (thing-at-point 'word 'no-properties))
-             (node (car (org-roam-db-query [:select [id] :from nodes :where (= title $s1)] word))))
-        (if node
-            (progn
-              (push-mark)
-              (forward-word)
-              (let ((region (list (mark) (point))))
-                (org-roam-link-set-region (car region) (cadr region) node))))))))
+  (require 'org)
+  (require 'org-roam)
+  (let ((titles (make-hash-table :test #'equal))
+        (matches nil)
+        (linked 0))
+    (dolist (node (org-roam-node-list))
+      (let ((title (org-roam-node-title node))
+            (id (org-roam-node-id node)))
+        (when (and id (stringp title)
+                   (string-match-p "\\`\\w+\\'" title))
+          (let ((prior (gethash title titles)))
+            (puthash title
+                     (cond ((null prior) id)
+                           ((equal prior id) id)
+                           (t :ambiguous))
+                     titles)))))
+    (save-excursion
+      (goto-char (point-min))
+      (let ((case-fold-search nil))
+        (while (re-search-forward "\\b\\w+\\b" nil t)
+          (let* ((beg (match-beginning 0))
+                 (end (match-end 0))
+                 (title (match-string-no-properties 0))
+                 (id (gethash title titles)))
+            (when (and (stringp id)
+                       (save-excursion
+                         (goto-char beg)
+                         (eq (org-element-type (org-element-context))
+                             'paragraph)))
+              (push (list beg end id) matches)))))
+      ;; Reverse buffer order keeps the remaining positions valid.
+      (atomic-change-group
+        (dolist (match matches)
+          (pcase-let ((`(,beg ,end ,id) match))
+            (let ((description (buffer-substring-no-properties beg end)))
+              (delete-region beg end)
+              (goto-char beg)
+              (insert (org-link-make-string (concat "id:" id) description))
+              (setq linked (1+ linked)))))))
+    (when (called-interactively-p 'interactive)
+      (message "Linked %d prose match%s" linked (if (= linked 1) "" "es")))
+    linked))
+
+(defun jay/org-roam--backlink-sources (node)
+  "Return unique nodes that link to NODE."
+  (mapcar #'org-roam-backlink-source-node
+          (org-roam-backlinks-get node :unique t)))
 
 (defun kb/find-node-backlink (arg &optional node choices)
-  "Navigate notes by link.
-With universal ARG try to use only to navigate the tags of the current note.
-Optionally takes a selected NODE and filepaths CHOICES."
+  "Browse nodes through backlinks, then visit the selected node.
+With prefix ARG, start from backlinks to the node at point.  Otherwise
+start from all nodes.  After each selection, choose that node again to
+visit it, or choose one of its backlinks to continue traversing.  NODE
+and CHOICES provide a starting point for callers."
   (interactive "P")
-  (let* ((depth (if (numberp arg) arg 1))
-         (choices
+  (require 'org-roam)
+  (let* ((current (or node (and arg (org-roam-node-at-point t))))
+         (candidates
           (or choices
-              (when arg
-                (-map #'org-roam-backlink-target-node
-                      (org-roam-backlinks-get
-                       (org-roam-node-from-id
-                        (or (ignore-errors (org-roam-node-id node))
-                            (org-id-get-create))))))))
-         (all-notes (org-roam-node--completions))
-         (completions
-          (or (--filter (-contains-p choices (cdr it)) all-notes) all-notes))
-         (next-node
-          (let* ((nodes completions)
-                 (node (completing-read
-                        "Node: "
-                        (lambda (string pred action)
-                          (if (eq action 'metadata)
-                              '(metadata
-                                (annotation-function
-                                 . (lambda (title)
-                                     (funcall org-roam-node-annotation-function
-                                              (get-text-property 0 'node title))))
-                                (category . org-roam-node))
-                            (complete-with-action action nodes string pred))))))
-            (or (cdr (assoc node nodes))
-                (org-roam-node-create :title node)))))
-    (ignore depth)
-    (if (equal node next-node)
-        (org-roam-node-visit node)
-      (kb/find-node-backlink
-       nil
-       next-node
-       (cons next-node
-             (-map #'org-roam-backlink-source-node
-                   (org-roam-backlinks-get next-node)))))))
+              (if arg
+                  (jay/org-roam--backlink-sources current)
+                (org-roam-node-list)))))
+    (catch 'jay/org-roam-visited
+      (while t
+        (let* ((ids (delete-dups
+                     (delq nil (mapcar #'org-roam-node-id candidates))))
+               (selected
+                (progn
+                  (unless ids
+                    (user-error "No nodes available for this backlink step"))
+                  (org-roam-node-read
+                   nil (lambda (candidate)
+                         (member (org-roam-node-id candidate) ids))
+                   nil t "Node: "))))
+          (unless (and selected
+                       (member (org-roam-node-id selected) ids))
+            (user-error "Choose an existing node from the list"))
+          (if (and current
+                   (equal (org-roam-node-id current)
+                          (org-roam-node-id selected)))
+              (throw 'jay/org-roam-visited (org-roam-node-visit selected))
+            (setq current selected
+                  candidates (cons selected
+                                   (jay/org-roam--backlink-sources selected)))))))))
 
 ;; Ad-hoc parser diagnostics for Dropbox-synced Org trees.
 ;; These stay in the sidecar because they are interactive troubleshooting

@@ -1455,10 +1455,10 @@ dired-omit-extensions
 :config
 (add-hook 'org-mode-hook 'wc-mode)
 
-(defun word-count (arg)
-(interactive "r")
-(count-words arg)
- )
+(defun word-count (begin end)
+  "Count words in the selected region."
+  (interactive "r")
+  (message "%d words" (count-words begin end)))
 
 (setq wc-modeline-format "[Words: %tw")
 
@@ -2442,8 +2442,9 @@ object satisfying `yas--field-p' to restrict the expansion to."
       (when (eq field t)
         (let ((snippet (car (yas-active-snippets))))
           (setq field (yas--snippet-exit snippet))))
-      (gui-select-text (yas--field-start field)
-                       (yas--field-end field))
+      (gui-select-text (buffer-substring-no-properties
+                        (yas--field-start field)
+                        (yas--field-end field)))
       (clipboard-kill-ring-save (yas--field-start field)
                                 (yas--field-end field)))))
 
@@ -2543,9 +2544,11 @@ object satisfying `yas--field-p' to restrict the expansion to."
 (tiny-setup-default)
 )
 (defun new-week ()
+  "Insert committed-action headings for Monday through Sunday."
   (interactive)
-(tiny-expand "m0\n7|*** committed actions:  <%(date "mon" x)>\n**** TODO \n")
-  )
+  (require 'tiny)
+  (insert "m0\\n6|*** committed actions:  <%(date \"mon\" x)>\\n**** TODO \\n")
+  (tiny-expand))
 
 #+END_SRC
 
@@ -3181,10 +3184,10 @@ cmd)
      :ID:       4DCE53D0-0D37-464B-B398-BD5B4BE18492
      :END:
 #+BEGIN_SRC emacs-lisp
-(defun kill-paragraph-from-beginning (b e)
+(defun kill-paragraph-from-beginning ()
   (interactive)
   (mark-paragraph)
-  (kill-region)
+  (kill-region (region-beginning) (region-end))
   )
 #+END_SRC
 
@@ -3406,7 +3409,7 @@ into the main dumped emacs"
 :bind
 ( "M-`" . crux-swap-windows)
 ( "s-k rf" .  crux-rename-file-and-buffer)
-( "s-k df" . crux-delete-file-and-buffer)
+( "s-k df" . jay/trash-current-file-and-buffer)
 ( "C-c d" . crux-duplicate-current-line-or-region)
 ( "C-c i" . crux-find-user-init-file)
 )
@@ -3505,155 +3508,6 @@ into the main dumped emacs"
  (condition-case nil
    (undo-fu-only-redo)
   (user-error (message "❤️"))))
-
-(defvar jay/undo-debug-log-file
-  (expand-file-name ".cache/jay-undo-debug.log" user-emacs-directory)
-  "Path where stalled undo/redo state is appended for temporary debugging.")
-
-(defvar jay/undo-debug--active nil
-  "Non-nil while top-level undo debug instrumentation is already running.")
-
-(defun jay/open-undo-debug-log ()
-  "Open the undo debug log file."
-  (interactive)
-  (find-file jay/undo-debug-log-file))
-
-(defun jay/undo-debug--undo-list-summary (undo-list)
-  "Return a compact summary string for UNDO-LIST."
-  (cond
-   ((eq undo-list t)
-    "t")
-   ((null undo-list)
-    "nil")
-   ((not (consp undo-list))
-    (format "%S" undo-list))
-   (t
-    (let ((scan undo-list)
-          (count 0)
-          (groups 0)
-          (boundaries 0)
-          (in-group nil)
-          (head nil)
-          (head-limit 6)
-          (scan-limit 40))
-      (while (and (consp scan) (< count scan-limit))
-        (let ((elt (car scan)))
-          (when (< count head-limit)
-            (setq head (append head (list elt))))
-          (if (null elt)
-              (progn
-                (setq boundaries (1+ boundaries))
-                (setq in-group nil))
-            (unless in-group
-              (setq groups (1+ groups))
-              (setq in-group t))))
-        (setq count (1+ count))
-        (setq scan (cdr scan)))
-      (format "consp scanned=%d%s groups=%d boundaries=%d head=%S tail=%S"
-              count
-              (if (consp scan) "+" "")
-              groups
-              boundaries
-              head
-              (cond
-               ((consp scan) 'consp)
-               ((null scan) 'nil)
-               (t scan)))))))
-
-(defun jay/undo-debug--state ()
-  "Capture the current undo-related runtime state."
-  (list
-   (cons 'buffer-name (buffer-name))
-   (cons 'buffer-file-name buffer-file-name)
-   (cons 'major-mode major-mode)
-   (cons 'modified (buffer-modified-p))
-   (cons 'point (point))
-   (cons 'mark (mark t))
-   (cons 'mark-active mark-active)
-   (cons 'this-command this-command)
-   (cons 'last-command last-command)
-   (cons 'real-this-command real-this-command)
-   (cons 'keys (ignore-errors
-                 (key-description (this-command-keys-vector))))
-   (cons 'key-minor-mode (bound-and-true-p key-minor-mode))
-   (cons 's-z-binding (key-binding (kbd "s-z") t))
-   (cons 'pending-undo-list
-         (jay/undo-debug--undo-list-summary pending-undo-list))
-   (cons 'buffer-undo-list
-         (jay/undo-debug--undo-list-summary buffer-undo-list))
-   (cons 'undo-fu--respect
-         (when (boundp 'undo-fu--respect)
-           undo-fu--respect))
-   (cons 'undo-fu--was-redo
-         (when (boundp 'undo-fu--was-redo)
-           undo-fu--was-redo))
-   (cons 'undo-fu--in-region
-         (when (boundp 'undo-fu--in-region)
-           undo-fu--in-region))))
-
-(defun jay/undo-debug--append-entry (command reason before-tick after-tick before-state after-state
-                                             &optional error-text)
-  "Append a stalled undo/redo log entry for COMMAND with REASON.
-BEFORE-TICK and AFTER-TICK record `buffer-chars-modified-tick' values.
-BEFORE-STATE and AFTER-STATE are alists from `jay/undo-debug--state'.
-When ERROR-TEXT is non-nil, include it in the log entry."
-  (make-directory (file-name-directory jay/undo-debug-log-file) t)
-  (with-temp-buffer
-    (insert (format "===== %s %S =====\n"
-                    (format-time-string "%Y-%m-%d %H:%M:%S %z")
-                    command))
-    (insert (format "reason: %s\n" reason))
-    (when error-text
-      (insert (format "error: %s\n" error-text)))
-    (insert (format "before-tick: %s\n" before-tick))
-    (insert (format "after-tick: %s\n" after-tick))
-    (insert "before:\n")
-    (dolist (entry before-state)
-      (insert (format "  %s: %S\n" (car entry) (cdr entry))))
-    (insert "after:\n")
-    (dolist (entry after-state)
-      (insert (format "  %s: %S\n" (car entry) (cdr entry))))
-    (insert "\n")
-    (write-region (point-min) (point-max) jay/undo-debug-log-file 'append 'silent)))
-
-(defun jay/undo-debug--around (orig-fun &rest args)
-  "Run ORIG-FUN with stalled undo/redo logging."
-  (if jay/undo-debug--active
-      (apply orig-fun args)
-    (let* ((jay/undo-debug--active t)
-           (command (or this-command orig-fun))
-           (before-tick (buffer-chars-modified-tick))
-           (before-state (jay/undo-debug--state))
-           (error-data nil)
-           (result nil))
-      (condition-case err
-          (setq result (apply orig-fun args))
-        (error
-         (setq error-data err)))
-      (let* ((after-tick (buffer-chars-modified-tick))
-             (after-state (jay/undo-debug--state))
-             (error-text (when error-data
-                           (error-message-string error-data)))
-             (reason
-              (cond
-               (error-text error-text)
-               ((= before-tick after-tick)
-                (format "no-buffer-change pending=%S"
-                        pending-undo-list))
-               (t nil))))
-        (when reason
-          (jay/undo-debug--append-entry
-           command reason before-tick after-tick before-state after-state error-text)))
-      (if error-data
-          (signal (car error-data) (cdr error-data))
-        result))))
-
-(jay/advice-add-once 'undo :around #'jay/undo-debug--around)
-(jay/advice-add-once 'undo-only :around #'jay/undo-debug--around)
-
-(with-eval-after-load 'undo-fu
-  (jay/advice-add-once 'undo-fu-only-undo :around #'jay/undo-debug--around)
-  (jay/advice-add-once 'undo-fu-only-redo :around #'jay/undo-debug--around))
 
 (setq undo-tree-auto-save-history nil)
 
@@ -5212,6 +5066,16 @@ Input format is one link per line, each line:
     (kill-new (string-join links "\n"))
     (car kill-ring)))
 
+(defun jay/skim-run-osascript (script &rest args)
+  "Run SCRIPT through osascript with ARGS and return its output."
+  (with-temp-buffer
+    (let ((status (apply #'call-process "/usr/bin/osascript" nil t nil
+                         "-e" script "--" args)))
+      (unless (and (integerp status) (zerop status))
+        (error "Skim AppleScript failed (%s): %s"
+               status (string-trim (buffer-string))))
+      (string-trim (buffer-string)))))
+
 (defun org-mac-link-skim-open (uri _)
   "Open a Skim link URI.
 Accepted formats:
@@ -5220,21 +5084,17 @@ Accepted formats:
   (let* ((pos   (string-match "::\\([0-9]+\\)\\'" uri)) ; position of "::"
          (page  (if pos (match-string 1 uri) "1"))      ; default to page 1
          (doc   (if pos (substring uri 0 pos) uri)))
-    (do-applescript
-     (format
- "tell application \"Skim\"
+    (jay/skim-run-osascript
+ "on run argv
+  set docPath to item 1 of argv
+  set pageNumber to (item 2 of argv) as integer
+  tell application \"Skim\"
     activate
-    open (quoted form of POSIX file \"%s\")
-    go document 1 to page %s of document 1
-  end tell" doc page)
-     )))
+    open (POSIX file docPath)
+    go document 1 to page pageNumber of document 1
+  end tell
+end run" doc page)))
 
-;;;###autoload
-(defun org-mac-bing-insert-frontmost-url () …)
-;;;###autoload
-(defun org-mac-bing-get-frontmost-url () …)
-;;;###autoload
-(defun org-mac-link-skim-open (uri _) …)
  #+end_SRC
 
 ** don't number windows
@@ -6191,7 +6051,7 @@ https://chat.openai.com/share/84fdc7cc-f6d1-410b-85e8-efffb249ed36
 
 (defun org-mac-link-applescript-get-skim-page-link ()
  "AppleScript to get the link to the page in the Skim.app."
- (do-applescript
+ (jay/skim-run-osascript
  (concat
  "tell application \"Skim\"\n"
  "set theDoc to front document\n"
@@ -6240,7 +6100,7 @@ https://chat.openai.com/share/84fdc7cc-f6d1-410b-85e8-efffb249ed36
 (setq description (replace-regexp-in-string "_" " " description))
 
  ;; Format the link
- (format "[[%s][%s]]" link description))) ;; Org-mode link format
+ (org-link-make-string (concat "skim:" link) description)))
 
 (defun org-mac-link-skim-get-document ()
  "Get the link to the document in the Skim.app, without page number."
@@ -6272,8 +6132,9 @@ https://chat.openai.com/share/84fdc7cc-f6d1-410b-85e8-efffb249ed36
   ;; Remove page number from the description
   (when (string-match ", p\\. \\([0-9]+\\)" description)
    (setq description (replace-match "" nil nil description)))
+  (setq link (replace-regexp-in-string "::[0-9]+\\'" "" link))
   ;; Format the link
-  (format "[[%s][%s]]" link description)))
+  (org-link-make-string (concat "skim:" link) description)))
 
 (defun org-mac-link-skim-insert-document ()
  "Insert the link to the document in the Skim.app, without page number."
@@ -6288,6 +6149,26 @@ With a universal argument, insert a link to the current page including page numb
  (if arg
    (org-mac-link-skim-insert-page)
   (org-mac-link-skim-insert-document)))
+
+;; Keep Jay's Skim commands active even when org-mac-link is loaded again.
+(defalias 'jay/org-mac-link-skim-open (symbol-function 'org-mac-link-skim-open))
+(defalias 'jay/org-mac-link-applescript-get-skim-page-link
+  (symbol-function 'org-mac-link-applescript-get-skim-page-link))
+(defalias 'jay/org-mac-link-skim-get-page (symbol-function 'org-mac-link-skim-get-page))
+(defalias 'jay/org-mac-link-skim-insert-page (symbol-function 'org-mac-link-skim-insert-page))
+
+(defun jay/restore-org-mac-link-skim-functions ()
+  "Restore Jay's Skim commands after org-mac-link loads."
+  (defalias 'org-mac-link-skim-open #'jay/org-mac-link-skim-open)
+  (defalias 'org-mac-link-applescript-get-skim-page-link
+    #'jay/org-mac-link-applescript-get-skim-page-link)
+  (defalias 'org-mac-link-skim-get-page #'jay/org-mac-link-skim-get-page)
+  (defalias 'org-mac-link-skim-insert-page #'jay/org-mac-link-skim-insert-page)
+  (org-link-set-parameters "skim" :follow #'org-mac-link-skim-open))
+
+(with-eval-after-load 'org-mac-link
+  (jay/restore-org-mac-link-skim-functions))
+(jay/restore-org-mac-link-skim-functions)
 
 #+END_SRC
 
@@ -6824,7 +6705,7 @@ buffer from disk and restore point."
 
 * Make Emacs use macOS Trash instead of permanent deletion
 #+begin_src emacs-lisp
-(defun crux-delete-file-and-buffer ()
+(defun jay/trash-current-file-and-buffer ()
   "Move the current buffer's file to macOS Trash, then kill the buffer."
   (interactive)
   (let ((filename (buffer-file-name)))

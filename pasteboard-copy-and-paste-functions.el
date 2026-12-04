@@ -461,23 +461,25 @@ With prefix argument (C-u), force verbatim copy."
 (defun pasteboard-copy ()
   "Copy region to OS X system pasteboard."
   (interactive)
-  (let* ((txt (buffer-substring (region-beginning) (region-end))))
-    (shell-command-to-string
-     (format "echo -n %s | pbcopy" (shell-quote-argument txt)))))
+  (unless (use-region-p)
+    (user-error "No region selected"))
+  (pasteboard--copy-text
+   (buffer-substring-no-properties (region-beginning) (region-end))))
+
+(defun pasteboard--copy-text (text)
+  "Copy TEXT to the macOS clipboard, reporting a failed pbcopy."
+  (let ((coding-system-for-write 'utf-8-unix)
+        (default-directory temporary-file-directory))
+    (unless (eq 0 (call-process-region text nil "/usr/bin/pbcopy" nil nil nil))
+      (user-error "Could not copy text to the clipboard")))
+  t)
 
 (defun pasteboard-copy-verbatim (beg end)
-  "Copy region between BEG and END to the macOS pasteboard verbatim.
-
-Unlike the old echo→pbcopy helper, this uses Emacs' built-in
-`gui-select-text`, so it follows the identical encoding path that
-`kill-region` uses when `select-enable-clipboard` is non-nil."
+  "Copy region between BEG and END to the macOS pasteboard verbatim."
   (interactive "r")
   (unless (use-region-p)
     (user-error "No region selected"))
-  ;; Grab the bytes exactly as they live in the buffer.
-  (let ((txt (buffer-substring-no-properties beg end)))
-    ;; Same function `kill-region` calls under the hood.
-    (gui-select-text txt))
+  (pasteboard--copy-text (buffer-substring-no-properties beg end))
   (message "Copied %d characters verbatim." (- end beg)))
 
 (declare-function jay/period-in-link-target-p "spacecraft-mode")
@@ -549,9 +551,7 @@ ARG zero or negative       → force replacement."
          (txt (if verbatim
                   (buffer-substring-no-properties beg end)
                 (pasteboard--copy-with-prose-em-dashes beg end))))
-    (with-temp-buffer
-      (insert txt)
-      (shell-command-on-region (point-min) (point-max) "pbcopy"))
+    (pasteboard--copy-text txt)
     (message (cond (verbatim "Copied text verbatim.")
                    ((not (fboundp 'jay/period-in-link-target-p))
                     "Copied text verbatim (link detector unavailable).")
@@ -658,8 +658,24 @@ Otherwise, demote from point to the end of the buffer."
              (if (use-region-p) "region" "buffer from point to end"))))
 
 (defun pasteboard--clipboard-string ()
-  "Return the current macOS clipboard as a normalised string."
-  (shell-command-to-string "pbpaste | perl -p -e 's/\\r$//' | tr '\\r' '\\n'"))
+  "Return nonempty text from the macOS clipboard, normalizing line endings."
+  (let ((default-directory temporary-file-directory))
+    (with-temp-buffer
+      (unless (eq 0 (call-process "/usr/bin/pbpaste" nil t nil))
+        (user-error "Could not read text from the clipboard"))
+      (let* ((raw (buffer-string))
+             (without-final-cr (string-remove-suffix "\r" raw))
+             (normalized (replace-regexp-in-string
+                          "\r" "\n"
+                          (replace-regexp-in-string "\r\n" "\n" without-final-cr t t)
+                          t t)))
+        (pasteboard--require-paste-text normalized)))))
+
+(defun pasteboard--require-paste-text (text)
+  "Return TEXT if it has characters, or reject an empty paste."
+  (unless (and (stringp text) (not (string-empty-p text)))
+    (user-error "Clipboard has no text to paste"))
+  text)
 
 (defun pasteboard--markdown-link-end (destination-beg limit)
   "Return the end of a balanced Markdown link destination, or nil.
@@ -1229,7 +1245,8 @@ is one obvious clean pipeline."
   (interactive)
   (let* ((start (if (use-region-p) (region-beginning) (point)))
          (end (if (use-region-p) (region-end) (point)))
-         (ins-text (or text (pasteboard--clipboard-string)))
+         (ins-text (pasteboard--require-paste-text
+                    (or text (pasteboard--clipboard-string))))
          (insert-beg (copy-marker start))
          insert-end)
     (combine-after-change-calls
@@ -1251,8 +1268,10 @@ is one obvious clean pipeline."
 When RAW is non-nil, bypass cleaning.  Otherwise run the clean-string pipeline,
 then insert in a single edit.  STYLE-OVERRIDE is passed to the clean pipeline."
   (interactive "P")
-  (let* ((source (or text (pasteboard--clipboard-string)))
-         (insert-text (if raw source
+  (let* ((source (pasteboard--require-paste-text
+                  (or text (pasteboard--clipboard-string))))
+         (insert-text (if (or raw (string-match-p "\\`[[:space:]]+\\'" source))
+                          source
                         (pasteboard--clean-string source style-override))))
     (pasteboard-paste insert-text)))
 
@@ -1261,7 +1280,8 @@ then insert in a single edit.  STYLE-OVERRIDE is passed to the clean pipeline."
   (interactive)
   (let* ((start (if (use-region-p) (region-beginning) (point)))
          (end (if (use-region-p) (region-end) (point)))
-         (ins-text (or text (pasteboard--clipboard-string)))
+         (ins-text (pasteboard--require-paste-text
+                    (or text (pasteboard--clipboard-string))))
          (insert-beg (copy-marker start))
          insert-end)
     (combine-after-change-calls
@@ -1277,7 +1297,7 @@ then insert in a single edit.  STYLE-OVERRIDE is passed to the clean pipeline."
 This function ensures that all Org-mode headings in the pasted text
 are adjusted so they become subheadings under the current Org heading."
   (interactive)
-  (let* ((text (shell-command-to-string "pbpaste"))
+  (let* ((text (pasteboard--clipboard-string))
          ;; Ensure we have the correct current heading level
          (current-level (save-excursion
                           (if (org-before-first-heading-p)
