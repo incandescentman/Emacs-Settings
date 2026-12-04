@@ -10,7 +10,7 @@ This is a sophisticated Emacs configuration that uses Spacemacs as its foundatio
 ** Core Structure
 - *Framework*: Spacemacs (with option for standalone GNU Emacs)
 - *Primary Config*: [[file:spacemacs.d/init.el][spacemacs.d/init.el]] (Spacemacs layers and configuration)
-- *Secondary Config*: [[file:gnu-emacs-startup.el][gnu-emacs-startup.el]] (standalone GNU Emacs option)
+- *Editor startup*: Spacemacs loads [[file:gnu-emacs-startup.el][gnu-emacs-startup.el]] during normal startup.
 - *Shared Functions*: [[file:shared-functions.org][shared-functions.org]] → [[file:shared-functions.el][shared-functions.el]] (large collection of utilities)
 - *Additional Config*: [[file:spacemacs-new-config.el][spacemacs-new-config.el]] (loaded by Spacemacs init)
 
@@ -18,18 +18,17 @@ This is a sophisticated Emacs configuration that uses Spacemacs as its foundatio
 
 *** Literate Programming Files (*.org → *.el)
 - [[file:shared-functions.org][shared-functions.org]] - Core utilities and functions
-- [[file:pasteboard-copy-and-paste-functions.org][pasteboard-copy-and-paste-functions.org]] - macOS clipboard integration
 - [[file:spellcheck.org][spellcheck.org]] - Flyspell, Jinx, Hunspell, and personal dictionary wiring
 - [[file:org-export.org][org-export.org]] - Org export, publishing, LaTeX, and clipboard/export helpers
 - [[file:spacecraft-mode.org][spacecraft-mode.org]] - Custom writing mode
 - [[file:org-authoring.org][org-authoring.org]] - Org-specific heading/list/structure authoring helpers
-- [[file:gnu-emacs-startup.org][gnu-emacs-startup.org]] - Alternative startup configuration
+- [[file:gnu-emacs-startup.org][gnu-emacs-startup.org]] - Editor startup settings
 - [[file:fonts-and-themes.org][fonts-and-themes.org]] - Appearance configuration
-- Auto-tangling enabled via =#+auto_tangle: t= header
+- Blocks that inherit ~:tangle no~ produce no Elisp on save. See [[file:docs/instructions.org::*How to regenerate a literate configuration module][how to regenerate a literate configuration module]].
 
 *** Platform Integration
 - [[file:jay-osx.el][jay-osx.el]] - macOS-specific settings and early =key-minor-mode-map= setup
-- [[file:pasteboard-copy-and-paste-functions.el][pasteboard-copy-and-paste-functions.el]] - Enhanced clipboard operations
+- [[file:pasteboard-copy-and-paste-functions.el][pasteboard-copy-and-paste-functions.el]] - Hand-edited source for macOS clipboard operations
 - [[file:reveal-in-finder.el][reveal-in-finder.el]] - Finder integration
 
 *** Org-Mode & Knowledge Management

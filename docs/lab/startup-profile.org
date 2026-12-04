@@ -3,7 +3,7 @@
 
 * How to interpret this file
 
-Use repeated module timings to detect stable regressions; do not optimize from one strange launch. The raw =Total init time= uses Emacs's =before-init-time= / =after-init-time= boundary, while wrapped module loads can finish later. A module row can therefore exceed the reported total. Treat the total as a rough launch indicator, not an additive accounting of the rows.
+The raw ~Total init time~ measures the interval from ~before-init-time~ to ~after-init-time~, including Spacemacs core initialization, user initialization, and layer setup. The wrapped module rows measure work in ~dotspacemacs/user-config~, which this installation runs later from ~emacs-startup-hook~. A module can therefore take longer than the reported total. Compare totals across launches and each module against its own baseline.
 
 The steady-state baseline as of 2026-08-07 is:
 
@@ -12,7 +12,7 @@ The steady-state baseline as of 2026-08-07 is:
 - =org-babel-load search-commands.org=: roughly =0.15s= to =0.2s=
 - =require jay-org-roam-core=: roughly =0.08s= to =0.1s=
 
-The =11.045s= launch on 2026-08-06 is an isolated outlier whose measured module rows account for well under one second; the cause is unknown. The =1.8437s= =search-commands.org= row on 2026-08-07 resembles the known re-tangle spikes, but that mechanism was not verified for this specific run. Neither sample currently justifies startup changes.
+The 11.045-second total on August 6 and the 1.8437-second search module load on August 7 occurred on separate launches. The cause of each outlier is unknown.
 
 * When to pursue startup optimization
 
@@ -8412,3 +8412,35 @@ Do not reopen startup optimization merely because this append-only file is modif
 | load xah-replace-pairs.el | 0.0008 |
 | load jay-osx.el | 0.0007 |
 | load chatgpt2org.el | 0.0007 |
+* 2026-12-04 16:45:24
+- Emacs: 31.1.50
+- Org: 9.8.7
+- Total init time: 2.275s
+- Measured module loads:
+| Step | Seconds |
+|------+---------|
+| org-babel-load shared-functions.org | 0.3126 |
+| org-babel-load search-commands.org | 0.1547 |
+| require jay-org-roam-core | 0.0706 |
+| org-babel-load goals-agenda.org | 0.0640 |
+| org-babel-load gnu-emacs-startup.org | 0.0319 |
+| load frame-cmds.el | 0.0188 |
+| org-babel-load org-export.org | 0.0169 |
+| load keys.el | 0.0065 |
+| org-babel-load spacecraft-mode.org | 0.0062 |
+| load poetry_JD.el | 0.0055 |
+| load skeletons.el | 0.0045 |
+| load prelude-core.el | 0.0033 |
+| load auto-capitalize.el | 0.0026 |
+| load pasteboard-copy-and-paste-functions.el | 0.0026 |
+| org-babel-load spellcheck.org | 0.0017 |
+| org-babel-load web-capture.org | 0.0016 |
+| load jay-goals-system.el | 0.0014 |
+| load buffer-stack.el | 0.0012 |
+| load jay-org-roam-extras.el | 0.0009 |
+| org-babel-load fonts-and-themes.org | 0.0008 |
+| org-babel-load org-authoring.org | 0.0008 |
+| load xah-replace-pairs.el | 0.0008 |
+| load chatgpt2org.el | 0.0008 |
+| load prelude-key-chord.el | 0.0006 |
+| load jay-osx.el | 0.0005 |
