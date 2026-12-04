@@ -1,6 +1,10 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-12-04: Continue numbered Org checklists with Return
+
+Return on a populated numbered checkbox inserts the next number with an unchecked box. Org also renumbers any following items. The regression test covers both ~1.~ and ~1)~ markers. Batch checks also covered ordinary numbered items, unordered checkboxes, and exiting an empty item.
+
 * 2026-12-04: Preserve calendar notes and literal clipboard text, and remove Markdown indentation
 
 Saving the diary adds the standard bullet to plain notes so they appear in the Calendar itinerary and Upcoming. Canceling a date counts those notes as content before asking whether to delete it. See the [[file+emacs:/Users/jay/emacs/emacs-settings/docs/emacs-calendar-instructions.org][calendar guide]].

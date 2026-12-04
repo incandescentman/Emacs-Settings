@@ -268,6 +268,18 @@
   (should (equal (jay/test-type-with-captain "It rained. We stayed inside.\n\n" "later ")
                  "It rained. We stayed inside.\n\nLater ")))
 
+(ert-deftest jay/return-continues-numbered-checkboxes ()
+  (dolist (separator '("." ")"))
+    (with-temp-buffer
+      (org-mode)
+      (insert "1" separator " [X] First\n2" separator " [ ] Second")
+      (goto-char (point-min))
+      (end-of-line)
+      (call-interactively (key-binding (kbd "RET")))
+      (should (equal (buffer-string)
+                     (concat "1" separator " [X] First\n2" separator
+                             " [ ] \n3" separator " [ ] Second"))))))
+
 (ert-deftest jay/captain-finishes-word-with-return ()
   (should (equal (jay/test-type-with-captain "They agreed. " "yes\r") "They agreed. Yes\n")))
 

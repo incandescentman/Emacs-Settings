@@ -90,7 +90,8 @@
 ;;        checklist item).
 ;;
 ;;    Action:
-;;      - Insert a new list item using `org-insert-item'.
+;;      - Insert a new list item using `org-insert-item'. On a numbered
+;;        checkbox, Org advances the number and adds an unchecked box.
 ;;
 ;; 7. DEFAULT ORG RETURN
 ;;    ----------------------
@@ -312,7 +313,7 @@ Org's cache only has to resynchronise once."
      (at-checklist
       (smart-return--insert-checklist-item))
      (at-item
-      (org-insert-item))
+      (org-insert-item (org-at-item-checkbox-p)))
      (in-org-mode
       (prog1 (org-return)
         (save-excursion
