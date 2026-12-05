@@ -807,6 +807,10 @@ configuration.
 It is mostly for variables that should be set before packages are loaded.
 If you are unsure, try setting them in `dotspacemacs/user-config' first."
 
+  ;; Let edge and corner drags follow the pointer between character boundaries.
+  (when (featurep 'mac)
+    (setq frame-resize-pixelwise t))
+
   ;; Consult made its source variables public and later removed the old
   ;; `consult--source-*' aliases.  Older Spacemacs compleseus layers still
   ;; use those private names, so provide cross-version aliases before package

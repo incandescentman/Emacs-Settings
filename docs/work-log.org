@@ -1,6 +1,10 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-12-05: Resize Mac frames in pixels
+
+Dragging an Emacs frame edge or corner can resize it between character boundaries. Character-grid resizing on the Mac port could stop the frame well short of the pointer.
+
 * 2026-12-05: Restore escaped Org heading markers on paste
 
 Command-V restores an Org heading when a title starts with two or more individually escaped stars at the left margin. The number of stars sets the heading level. Escaped stars in ordinary prose stay literal during Markdown emphasis conversion.

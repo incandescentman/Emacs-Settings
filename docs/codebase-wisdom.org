@@ -56,6 +56,10 @@ New frames run ~jay/toggle-fullscreen~ from ~after-make-frame-functions~ (see [[
 
 A test build of that pull request (Emacs 31.1.50, commit ~14ce5f2e73d2~, configured ~--with-mac --without-native-compilation --with-gnutls --with-modules~, no ~make install~) sits in [[file+emacs:/Users/jay/src/emacs-mac-pr157/][~/src/emacs-mac-pr157]]. Run as ~mac/Emacs.app/Contents/MacOS/Emacs -Q~, it resized from every edge, from the corner, from just outside the edges, and while in the background. Very fast flicks of about 80 ms undershot. Jay confirmed by hand on 2026-10-31 that dragging works in it. It is not installed: it is a development version two majors past the installed 29.4, and Spacemacs on 31 is untested. (Corrected 2026-10-31: an isolated trial later ran the full configuration on this build and it started cleanly; the switch, a self-contained build of the same commit, and rollback are in [[file+emacs:/Users/jay/emacs/emacs-settings/docs/emacs-31-installation-plan.org][the Emacs 31 installation plan]].) Never point this build at the live config directory, because Emacs 31 would recompile packages there for 31.
 
+** Partial drags on the patched Emacs 31 build (December 2026)
+
+On macOS 27.2.1, an edge or corner drag that starts resizing and then falls short can be fixed by enabling ~frame-resize-pixelwise~. The [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs.d/init.el][Spacemacs configuration]] enables it during initialization on the Mac port. When applying the setting to an existing frame, request a small size change in pixels so the native window picks up the new resize increments. To diagnose a recurrence, bring the frame forward before testing the drag. A programmatic size change alone does not exercise mouse tracking.
+
 * Bundling libraries into an emacs-mac app breaks its signature
 Date: 2026-10-31
 
