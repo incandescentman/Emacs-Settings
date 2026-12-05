@@ -1090,13 +1090,39 @@ A span never crosses a blank line."
             (push (cons beg end) ranges))))))
     ranges))
 
+(defun pasteboard--markdown-code-span-ranges ()
+  "Return (BEG . END) ranges of Markdown inline code spans.
+As in CommonMark, a run of backticks opens a span that closes at the
+next run of exactly the same length, so ``a\\.b`` and `a\\.b` are both
+code.  A run preceded by a backslash opens nothing, a run without a
+closing match is literal, and a span never crosses a blank line."
+  (let (ranges)
+    (goto-char (point-min))
+    (while (re-search-forward "`+" nil t)
+      (let ((beg (match-beginning 0))
+            (len (- (match-end 0) (match-beginning 0)))
+            (close nil))
+        (if (eq (char-before beg) ?\\)
+            (goto-char (1+ beg))
+          (while (and (not close) (re-search-forward "`+" nil t))
+            (when (= (- (match-end 0) (match-beginning 0)) len)
+              (setq close (match-end 0))))
+          (if (and close
+                   (not (string-match-p "\n[ \t]*\n"
+                                        (buffer-substring-no-properties beg close))))
+              (progn (push (cons beg close) ranges)
+                     (goto-char close))
+            (goto-char (+ beg len))))))
+    ranges))
+
 (defun pasteboard--unescape-markdown-punctuation ()
   "Remove Markdown backslash escapes before `pasteboard--markdown-plain-escapes'.
 Leave a backslash alone when another backslash precedes it, when it sits
-inside inline code, or when it belongs to a \\[...\\] or \\(...\\) span
-that looks like LaTeX math."
+inside an inline code span of any backtick length, or when it belongs to
+a \\[...\\] or \\(...\\) span that looks like LaTeX math."
   (save-excursion
-    (let ((math (pasteboard--latex-math-ranges))
+    (let ((protected (append (pasteboard--latex-math-ranges)
+                             (pasteboard--markdown-code-span-ranges)))
           (targets nil))
       (goto-char (point-min))
       (while (re-search-forward
@@ -1104,12 +1130,10 @@ that looks like LaTeX math."
         (let ((pos (match-beginning 0)))
           (unless (or (eq (char-before pos) ?\\)
                       (catch 'inside
-                        (dolist (range math)
+                        (dolist (range protected)
                           (when (and (>= pos (car range)) (< pos (cdr range)))
                             (throw 'inside t)))
-                        nil)
-                      (cl-oddp (cl-count ?` (buffer-substring-no-properties
-                                             (line-beginning-position) pos))))
+                        nil))
             (push pos targets))))
       ;; TARGETS runs from the end of the buffer back, so earlier
       ;; positions stay valid as each backslash is deleted.

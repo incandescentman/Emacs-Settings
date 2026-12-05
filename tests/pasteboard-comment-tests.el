@@ -136,9 +136,15 @@ I'd start with Joel or Jenny, whichever relationship is stronger.
                      "where \\( x \\) is the input"
                      "\\[\nE = mc^2\n\\]"
                      "Run `a\\:b` now"
+                     "Use ``a\\.b`` as the regex"
+                     "Span ``x`y\\.z`` with an inner backtick"
+                     "Mixed `a\\:b` and ``c\\:d`` spans"
                      "Keep \\*stars\\* and \\_under\\_"
                      "Two slashes\\\\[ok"))
     (should (string-match-p (regexp-quote literal)
                             (pasteboard--clean-string literal 'markdown))))
+  ;; Escapes after a closed code span are prose again.
+  (should (string-match-p (regexp-quote "``code\\.x`` then note:")
+                          (pasteboard--clean-string "``code\\.x`` then note\\:" 'markdown)))
   ;; Org pastes are left alone.
   (should (equal (pasteboard--clean-string "Note\\: x" 'org) "Note\\: x")))
