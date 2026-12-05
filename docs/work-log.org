@@ -1,6 +1,10 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-12-05: Remove ChatGPT's punctuation escapes on paste
+
+Command-V left ChatGPT's Markdown escapes in pasted prose: citations arrived as ~\[ … \]~ and list lead-ins ended in ~\:~. The backslashes were already in the copied text, not added by Emacs, and ChatGPT Exporter has no setting for them. Clean paste of Markdown text now removes the backslash before punctuation that is plain in Org, and keeps it before Org markup characters, inside inline code, and in spans that look like LaTeX math. The rules are under Markdown prose escapes in the [[file+emacs:/Users/jay/emacs/emacs-settings/docs/pasteboard-architecture.org::*Markdown prose escapes (2026-11-10)][paste architecture notes]]. A new test in [[file+emacs:/Users/jay/emacs/emacs-settings/tests/pasteboard-comment-tests.el][the paste tests]] covers the reported text, math, inline code and Org pastes; all nine paste tests and the eleven copy tests pass. The changed functions are loaded in the running Emacs.
+
 * 2026-12-04: Update the usage guide after the editing repairs
 
 Corrected the Trash command and regeneration instructions in the [[file+emacs:/Users/jay/emacs/emacs-settings/docs/instructions.org][usage guide]], and added instructions for inserting Skim links and preserving selected text when a clipboard operation fails. The [[file+emacs:/Users/jay/emacs/emacs-settings/README.org][repository overview]] now points to the hand-edited clipboard source. The [[file+emacs:/Users/jay/emacs/emacs-settings/docs/lab/startup-profile.org][startup profile]] explains the two timing intervals and records the December 4 launch.

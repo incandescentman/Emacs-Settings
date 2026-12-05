@@ -119,3 +119,26 @@ I'd start with Joel or Jenny, whichever relationship is stronger.
                    (replace-regexp-in-string (regexp-quote "\\.") "." text t t)))
     (should (equal (pasteboard--clean-string text 'org)
                    (replace-regexp-in-string (regexp-quote "\\.") "." text t t)))))
+
+(ert-deftest pasteboard-markdown-punctuation-escapes ()
+  ;; ChatGPT's copy button escapes brackets and colons in prose
+  ;; (2026-12-05, a paste about tortilla chips).
+  (let* ((text "Yes. Nutrition researchers include corn and tortilla chips in that category. \\[[[https://www.ncbi.nlm.nih.gov/books/NBK560326/?utm_source=chatgpt.com][Got Junk?]]; [[https://nutrition.org/junk-food/?utm_source=chatgpt.com][Junk food: Do we know it when we see it?]]\\]\n\nThey are typically\\:\n\n- Deep-fried in oil.\n- Often high in sodium.\n\nTwo minor technical qualifications\\:\n")
+         (output (pasteboard--clean-string text)))
+    (should (eq (plist-get (pasteboard--analyse-clipboard-text text) :style) 'markdown))
+    (should-not (string-match-p (regexp-quote "\\") output))
+    (should (string-match-p (regexp-quote "category. [[[https://www.ncbi") output))
+    (should (string-match-p (regexp-quote "we see it?]]]") output))
+    (should (string-match-p "They are typically:\n" output)))
+  ;; LaTeX math, inline code, Org markup characters and doubled
+  ;; backslashes keep their backslashes.
+  (dolist (literal '("The area is \\(\\pi r^2\\) here"
+                     "where \\( x \\) is the input"
+                     "\\[\nE = mc^2\n\\]"
+                     "Run `a\\:b` now"
+                     "Keep \\*stars\\* and \\_under\\_"
+                     "Two slashes\\\\[ok"))
+    (should (string-match-p (regexp-quote literal)
+                            (pasteboard--clean-string literal 'markdown))))
+  ;; Org pastes are left alone.
+  (should (equal (pasteboard--clean-string "Note\\: x" 'org) "Note\\: x")))

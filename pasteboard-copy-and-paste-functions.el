@@ -1055,11 +1055,74 @@ Transforms lines like \"| --- | --- |\" into \"|---|---|\" while leaving data ro
         (forward-line 1)
         (setq end (point-max))))))
 
+(defconst pasteboard--markdown-plain-escapes "][():;!?,.\"'{}@%&"
+  "Punctuation whose Markdown backslash escape is removed from Markdown pastes.
+ChatGPT's copy button writes \\[ for [ and \\: for :, and these characters
+mean nothing special mid-line in Org, so the backslash is only noise.
+Characters that carry Org markup (* _ / + = ~ $ # | -) keep their backslash
+so that literal text does not turn into markup.  The string starts with ]
+so it can sit directly inside a regexp character class.")
+
+(defun pasteboard--latex-math-p (content)
+  "Return non-nil when CONTENT, found between \\[ \\] or \\( \\), looks like LaTeX.
+Text containing an Org link or a URL is prose.  Otherwise a LaTeX
+command or a math symbol marks math, and so does text without any word
+of four or more letters, such as x or f(x)."
+  (and (not (string-match-p "\\[\\[\\|https?://" content))
+       (or (string-match-p "\\\\[A-Za-z]\\|[_^=+<>]" content)
+           (not (string-match-p "[[:alpha:]]\\{4,\\}" content)))))
+
+(defun pasteboard--latex-math-ranges ()
+  "Return (BEG . END) ranges of \\[...\\] and \\(...\\) spans that look like math.
+A span never crosses a blank line."
+  (let (ranges)
+    (dolist (pattern '("\\\\\\[\\(\\(?:.\\|\n\\)*?\\)\\\\]"
+                       "\\\\(\\(\\(?:.\\|\n\\)*?\\)\\\\)"))
+      (goto-char (point-min))
+      (while (re-search-forward pattern nil t)
+        (let ((beg (match-beginning 0))
+              (end (match-end 0))
+              (content (match-string 1)))
+          (cond
+           ((string-match-p "\n[ \t]*\n" content)
+            (goto-char (+ beg 2)))
+           ((pasteboard--latex-math-p content)
+            (push (cons beg end) ranges))))))
+    ranges))
+
+(defun pasteboard--unescape-markdown-punctuation ()
+  "Remove Markdown backslash escapes before `pasteboard--markdown-plain-escapes'.
+Leave a backslash alone when another backslash precedes it, when it sits
+inside inline code, or when it belongs to a \\[...\\] or \\(...\\) span
+that looks like LaTeX math."
+  (save-excursion
+    (let ((math (pasteboard--latex-math-ranges))
+          (targets nil))
+      (goto-char (point-min))
+      (while (re-search-forward
+              (concat "\\\\[" pasteboard--markdown-plain-escapes "]") nil t)
+        (let ((pos (match-beginning 0)))
+          (unless (or (eq (char-before pos) ?\\)
+                      (catch 'inside
+                        (dolist (range math)
+                          (when (and (>= pos (car range)) (< pos (cdr range)))
+                            (throw 'inside t)))
+                        nil)
+                      (cl-oddp (cl-count ?` (buffer-substring-no-properties
+                                             (line-beginning-position) pos))))
+            (push pos targets))))
+      ;; TARGETS runs from the end of the buffer back, so earlier
+      ;; positions stay valid as each backslash is deleted.
+      (dolist (pos targets)
+        (delete-region pos (1+ pos))))))
+
 (defun pasteboard--clean-markdown-prose-escapes (markdown-p)
-  "Remove escaped list dots and single-backslash line breaks in prose.
+  "Remove Markdown backslash escapes from prose.
 Call after code blocks and Org comments are protected.
-Clean numbered markers in every clean paste; only remove line-break
-backslashes when MARKDOWN-P is non-nil. Preserve other backslashes."
+Clean numbered markers in every clean paste.  When MARKDOWN-P is non-nil,
+also remove line-break backslashes and the escapes that
+`pasteboard--unescape-markdown-punctuation' handles.  Preserve other
+backslashes."
   (save-excursion
     (goto-char (point-min))
     (while (re-search-forward "^[ \t]*[0-9]+\\\\\\.[ \t]+" nil t)
@@ -1071,7 +1134,9 @@ backslashes when MARKDOWN-P is non-nil. Preserve other backslashes."
     (while (and markdown-p (search-forward "\\\n" nil t))
       (let ((slash (- (point) 2)))
         (unless (eq (char-before slash) ?\\)
-          (delete-region slash (1+ slash)))))))
+          (delete-region slash (1+ slash)))))
+    (when markdown-p
+      (pasteboard--unescape-markdown-punctuation))))
 
 (defun pasteboard--clean-string (text &optional style-override)
   "Return cleaned TEXT for Org/text pastes.
