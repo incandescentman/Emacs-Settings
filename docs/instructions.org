@@ -138,6 +138,8 @@ The clipboard system automatically cleans up text from the web:
 
 Command-X removes selected text only after macOS accepts the copy. If the clipboard has no text, Command-V leaves your selection in place. You can still paste spaces or newlines on their own. In plain Text mode, use ~C-u~ before Command-C when you need an exact copy of text containing Markdown backticks and double hyphens.
 
+When pasting into Org, use Command-V to turn numbered references such as ~Current \#2~ into ~Current #2~ and line-leading ~\- ~ into list bullets. This works with copied Markdown and with text that already has Org headings. Use Shift-Command-V to paste the clipboard text exactly as copied when the backslashes themselves matter.
+
 *** Common Use Cases
 
 *Copying the current file:*
