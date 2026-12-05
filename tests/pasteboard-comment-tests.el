@@ -148,3 +148,15 @@ I'd start with Joel or Jenny, whichever relationship is stronger.
                           (pasteboard--clean-string "``code\\.x`` then note\\:" 'markdown)))
   ;; Org pastes are left alone.
   (should (equal (pasteboard--clean-string "Note\\: x" 'org) "Note\\: x")))
+
+(ert-deftest pasteboard-prose-ranks-and-dash-bullets ()
+  (let ((text "*Current \\#2: Optimize for sustainability, not theoretical perfection.*\n\nMove this to \\#1.\n\n  \\- Roasted cauliflower tastes better than tortilla chips anyway.")
+        (expected "*Current #2: Optimize for sustainability, not theoretical perfection.*\n\nMove this to #1.\n\n  - Roasted cauliflower tastes better than tortilla chips anyway."))
+    (dolist (heading '("** What I would change" "## What I would change" ""))
+      (should (string-suffix-p expected
+                               (pasteboard--clean-string (concat heading "\n\n" text))))))
+  (dolist (literal '("\\# not a comment" "\\#+TITLE: not a directive"
+                     "Mid-line \\- dash" "Doubled \\\\#2"
+                     "Use `rank \\#2` or ~rank \\#2~ or =rank \\#2= here."
+                     "\\( x = \\#2 \\)" "C:\\#2"))
+    (should (equal literal (pasteboard--clean-string literal 'org)))))

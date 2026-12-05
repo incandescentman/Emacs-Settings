@@ -1059,8 +1059,8 @@ Transforms lines like \"| --- | --- |\" into \"|---|---|\" while leaving data ro
   "Punctuation whose Markdown backslash escape is removed from Markdown pastes.
 ChatGPT's copy button writes \\[ for [ and \\: for :, and these characters
 mean nothing special mid-line in Org, so the backslash is only noise.
-Characters that carry Org markup (* _ / + = ~ $ # | -) keep their backslash
-so that literal text does not turn into markup.  The string starts with ]
+Number references and dash bullets are handled separately.  Other Org
+markup characters retain their backslash.  The string starts with ]
 so it can sit directly inside a regexp character class.")
 
 (defun pasteboard--latex-math-p (content)
@@ -1115,35 +1115,44 @@ closing match is literal, and a span never crosses a blank line."
             (goto-char (+ beg len))))))
     ranges))
 
-(defun pasteboard--unescape-markdown-punctuation ()
-  "Remove Markdown backslash escapes before `pasteboard--markdown-plain-escapes'.
-Leave a backslash alone when another backslash precedes it, when it sits
-inside an inline code span of any backtick length, or when it belongs to
-a \\[...\\] or \\(...\\) span that looks like LaTeX math."
-  (save-excursion
-    (let ((protected (append (pasteboard--latex-math-ranges)
-                             (pasteboard--markdown-code-span-ranges)))
-          (targets nil))
+(defun pasteboard--unescape-markdown-punctuation (markdown-p)
+  "Unescape prose number references and line-leading list dashes.
+When MARKDOWN-P is non-nil, also clean ordinary Markdown punctuation.
+Preserve escapes in math, inline code and doubled backslashes."
+  (let* ((markers (rx (or (seq (or bol blank (any "(*[/")) (group "\\") "#" digit)
+                          (seq bol (* blank) (group "\\") "-" blank))))
+         (pattern (if markdown-p
+                      (concat markers "\\|" "\\\\[" pasteboard--markdown-plain-escapes "]")
+                    markers)))
+    (save-excursion
       (goto-char (point-min))
-      (while (re-search-forward
-              (concat "\\\\[" pasteboard--markdown-plain-escapes "]") nil t)
-        (let ((pos (match-beginning 0)))
-          (unless (or (eq (char-before pos) ?\\)
-                      (catch 'inside
-                        (dolist (range protected)
-                          (when (and (>= pos (car range)) (< pos (cdr range)))
-                            (throw 'inside t)))
-                        nil))
-            (push pos targets))))
-      ;; TARGETS runs from the end of the buffer back, so earlier
-      ;; positions stay valid as each backslash is deleted.
-      (dolist (pos targets)
-        (delete-region pos (1+ pos))))))
+      (when (re-search-forward pattern nil t)
+        (let ((protected (append (pasteboard--latex-math-ranges)
+                                 (pasteboard--markdown-code-span-ranges)))
+              targets)
+          (require 'org)
+          (goto-char (point-min))
+          (while (re-search-forward org-verbatim-re nil t)
+            (push (cons (match-beginning 2) (match-end 2)) protected)
+            (goto-char (match-end 2)))
+          (goto-char (point-min))
+          (while (re-search-forward pattern nil t)
+            (let ((pos (or (match-beginning 1) (match-beginning 2)
+                           (match-beginning 0))))
+              (unless (or (eq (char-before pos) ?\\)
+                          (cl-some (lambda (range)
+                                     (and (<= (car range) pos) (< pos (cdr range))))
+                                   protected))
+                (push pos targets))))
+          ;; Delete from right to left so the saved positions remain valid.
+          (dolist (pos targets)
+            (delete-region pos (1+ pos))))))))
 
 (defun pasteboard--clean-markdown-prose-escapes (markdown-p)
   "Remove Markdown backslash escapes from prose.
 Call after code blocks and Org comments are protected.
-Clean numbered markers in every clean paste.  When MARKDOWN-P is non-nil,
+Clean list markers and number references in every clean paste.
+When MARKDOWN-P is non-nil,
 also remove line-break backslashes and the escapes that
 `pasteboard--unescape-markdown-punctuation' handles.  Preserve other
 backslashes."
@@ -1159,8 +1168,7 @@ backslashes."
       (let ((slash (- (point) 2)))
         (unless (eq (char-before slash) ?\\)
           (delete-region slash (1+ slash)))))
-    (when markdown-p
-      (pasteboard--unescape-markdown-punctuation))))
+    (pasteboard--unescape-markdown-punctuation markdown-p)))
 
 (defun pasteboard--clean-string (text &optional style-override)
   "Return cleaned TEXT for Org/text pastes.
