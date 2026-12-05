@@ -315,6 +315,12 @@ Converts '** Heading **' to '** Heading', but preserves embedded emphasis."
     (while (re-search-forward "^\\(\\*+\\) \\(.*?\\)[ \t]+\\*+[ \t]*$" end t)
       (replace-match (concat (match-string 1) " " (match-string 2)) t t))))
 
+(defun pasteboard--backslash-escaped-p (pos)
+  "Return non-nil if POS follows an odd-length run of backslashes."
+  (save-excursion
+    (goto-char pos)
+    (cl-oddp (skip-chars-backward "\\\\"))))
+
 (defun pasteboard--convert-markdown-inline-emphasis (beg end)
   "Convert inline Markdown emphasis between BEG and END to Org markup.
 
@@ -327,7 +333,9 @@ Single-asterisk italics become `/italic/` and double-asterisk bold becomes `*bol
         (let* ((prefix (match-string 1))
                (content (match-string 2))
                (suffix (match-string 3)))
-          (unless (eq (aref content 0) ?*)
+          (unless (or (eq (aref content 0) ?*)
+                      (pasteboard--backslash-escaped-p (match-end 1))
+                      (pasteboard--backslash-escaped-p (match-end 2)))
             (replace-match (concat prefix "/" content "/" suffix) nil t))))
       ;; Convert Markdown bold markers.
       (goto-char beg)
@@ -335,7 +343,9 @@ Single-asterisk italics become `/italic/` and double-asterisk bold becomes `*bol
         (let* ((prefix (match-string 1))
                (content (match-string 2))
                (suffix (match-string 3)))
-          (unless (eq (aref content 0) ?*)
+          (unless (or (eq (aref content 0) ?*)
+                      (pasteboard--backslash-escaped-p (match-end 1))
+                      (pasteboard--backslash-escaped-p (match-end 2)))
             (replace-match (concat prefix "*" content "*" suffix) nil t)))))))
 
 (setq interprogram-cut-function nil)
@@ -1116,11 +1126,12 @@ closing match is literal, and a span never crosses a blank line."
     ranges))
 
 (defun pasteboard--unescape-markdown-punctuation (markdown-p)
-  "Unescape prose number references and line-leading list dashes.
+  "Unescape prose number references, list dashes and multi-star Org headings.
 When MARKDOWN-P is non-nil, also clean ordinary Markdown punctuation.
 Preserve escapes in math, inline code and doubled backslashes."
   (let* ((markers (rx (or (seq (or bol blank (any "(*[/")) (group "\\") "#" digit)
-                          (seq bol (* blank) (group "\\") "-" blank))))
+                          (seq bol (* blank) (group "\\") "-" blank)
+                          (seq bol (group (>= 2 "\\*"))))))
          (pattern (if markdown-p
                       (concat markers "\\|" "\\\\[" pasteboard--markdown-plain-escapes "]")
                     markers)))
@@ -1143,7 +1154,12 @@ Preserve escapes in math, inline code and doubled backslashes."
                           (cl-some (lambda (range)
                                      (and (<= (car range) pos) (< pos (cdr range))))
                                    protected))
-                (push pos targets))))
+                (if (match-beginning 3)
+                    ;; A run starts a heading only when followed by a title.
+                    (when (looking-at-p "[ \t]+[^ \t\n]")
+                      (cl-loop for slash from pos below (point) by 2
+                               do (push slash targets)))
+                  (push pos targets)))))
           ;; Delete from right to left so the saved positions remain valid.
           (dolist (pos targets)
             (delete-region pos (1+ pos))))))))

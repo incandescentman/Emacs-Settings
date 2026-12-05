@@ -160,3 +160,18 @@ I'd start with Joel or Jenny, whichever relationship is stronger.
                      "Use `rank \\#2` or ~rank \\#2~ or =rank \\#2= here."
                      "\\( x = \\#2 \\)" "C:\\#2"))
     (should (equal literal (pasteboard--clean-string literal 'org)))))
+
+(ert-deftest pasteboard-escaped-org-heading-and-markdown-emphasis ()
+  (let ((pasteboard-convert-markdown-inline-emphasis t)
+        (title "New interventions / skills to focus on this week"))
+    (dolist (style '(nil markdown org))
+      (let* ((input (concat "\\*\\*\\* " title "\n\n1. **Have a strategy going in.**"))
+             (result (pasteboard--clean-string input style)))
+        (should (string-prefix-p (concat "*** " title "\n") result))
+        (unless (eq style 'org)
+          (should (string-match-p (regexp-quote "1. *Have a strategy going in.*") result)))))
+    (dolist (literal '("Keep \\*literal\\* and \\*\\*\\* here."
+                       "\\*\\*\\*" "  \\*\\*\\* Indented"
+                       "Use `\\*\\*\\* heading` in code."
+                       "#+begin_src text\n\\*\\*\\* heading\n#+end_src"))
+      (should (equal (pasteboard--clean-string literal 'markdown) literal)))))

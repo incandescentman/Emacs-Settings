@@ -1,6 +1,10 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-12-05: Restore escaped Org heading markers on paste
+
+Command-V restores an Org heading when a title starts with two or more individually escaped stars at the left margin. The number of stars sets the heading level. Escaped stars in ordinary prose stay literal during Markdown emphasis conversion.
+
 * 2026-12-05: Restore number signs and bullet markers in clean paste
 
 Clean paste restores number signs in references such as ~#2~ and converts escaped dashes at the start of list items into bullets. Both rules apply to Markdown and Org text.
