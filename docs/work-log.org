@@ -1,6 +1,9 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-12-07: Remove the circular gnulisp link from the checkout
+The checkout held a ~gnulisp~ symlink to ~/Users/jay/gnulisp~, which itself points back to [[file+emacs:/Users/jay/emacs/emacs-settings/][the checkout]], so any tool that follows directory links could walk the same tree repeatedly. The inner link is removed. The home-directory shortcut stays, because the ~gl~ and ~gldebug~ shell shortcuts, the ~latex~ directory alias, and the ~smart-return.el~ load in [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs.d/init.el][the Spacemacs init file]] all go through it.
+
 * 2026-12-05: Resize Mac frames in pixels
 
 Dragging an Emacs frame edge or corner can resize it between character boundaries. Character-grid resizing on the Mac port could stop the frame well short of the pointer.
@@ -529,7 +532,7 @@ In [[file+emacs:/Users/jay/emacs/emacs-settings/latex-templates/beautiful-racket
 
 * 2026-09-28: Isolate Hunspell discovery from checkout symlinks
 
-- Replaced the checkout working directory used by [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs.d/init.el][the early Hunspell guard]] with a dedicated ~jay-hunspell-scan~ directory under Emacs's ~temporary-file-directory~. [[file+emacs:/Users/jay/emacs/emacs-settings/gnulisp][The checkout's existing ~gnulisp~ symlink]] showed that using the repo was only an interim fix: a future symlinked tree could make ~hunspell -D~ traverse widely again.
+- Replaced the checkout working directory used by [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs.d/init.el][the early Hunspell guard]] with a dedicated ~jay-hunspell-scan~ directory under Emacs's ~temporary-file-directory~. The checkout's then-existing ~gnulisp~ symlink (removed 2026-12-07) showed that using the repo was only an interim fix: a future symlinked tree could make ~hunspell -D~ traverse widely again.
 - Verified the live Emacs temporary directory matches ~getconf DARWIN_USER_TEMP_DIR~, and checked dictionary discovery from the dedicated directory while launched from the home directory. Updated the guard in the running Emacs session.
 
 * 2026-09-28: Restore graphical Emacs startup blocked by Hunspell discovery
