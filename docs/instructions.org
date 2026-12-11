@@ -433,7 +433,7 @@ Switch between completely separate note databases:
 | =Cmd-u 3=     | Switch to relationships (roam-social)   |
 | =Cmd-u 4=     | Switch to side-hustle notes             |
 | =Cmd-u 5=     | Switch to parents / family HQ database  |
-| =Cmd-u P=     | Choose profile interactively            |
+| =Cmd-u S=     | Choose profile interactively            |
 | =Cmd-u C-p=   | Show current profile                    |
 
 *** The Five Profiles
@@ -478,7 +478,7 @@ finder, sorted most-recently-visited first.
 
 It also opens a short list of *pinned files that are not in Org-roam at all*.
 Those candidates sit at the top of the list, tagged ~file~ so you can tell them
-apart from real nodes. Currently pinned:
+apart from real nodes. Examples include:
 
 - ~global CLAUDE~ → [[file+emacs:/Users/jay/.claude/CLAUDE.org][/Users/jay/.claude/CLAUDE.org]]
 - ~global UI preferences~ → [[file+emacs:/Users/jay/Dropbox/github/vibecoding/preferences/UI-PREFERENCES.org][/Users/jay/Dropbox/github/vibecoding/preferences/UI-PREFERENCES.org]]
@@ -494,12 +494,11 @@ Embark's ~v~ action also opens a pinned file. Node-only actions such as insert,
 refile, and add-alias report that they are unavailable when the selected
 candidate is a pinned file.
 
-To pin another file, add a ~(LABEL . PATH)~ pair to
-~jay/org-roam-extra-find-files~ in
-[[file+emacs:/Users/jay/emacs/emacs-settings/jay-org-roam-suite/jay-org-roam-core.el][jay-org-roam-suite/jay-org-roam-core.el]].
-LABEL is what you type; PATH is the absolute file that opens. Keep the list
-short — it is meant for a handful of files you reach for constantly, not as a
-second bookmark system.
+*** How to pin the current file to Roam aliases
+
+With a saved file open, press ⌘U, release it, then press Shift-P (~M-x jay/pin-current-file-to-roam-aliases~). Accept the suggested Org title or filename with Return, or type the alias you want. The file stays where it is.
+
+Type the alias in the finder (~Shift-Cmd-Right~) to open the file or in the link picker (~Shift-Cmd-Left~) to insert a link. Pinning the same file again shows its existing alias. To rename or remove an alias added this way, use ~M-x customize-option RET jay/org-roam-user-pins RET~ and save your changes.
 
 *** Capture Templates
 

@@ -71,7 +71,7 @@ This is a sophisticated Emacs configuration that uses Spacemacs as its foundatio
 - **Multi-Graph Support**: Distinct profiles for 'Work' (default), 'My Life', 'Social', and 'Parents'.
 - **Architecture**: Modularized into `jay-org-roam-suite/` (Core, Profiles, Templates, Extras sidecar).
 - **Features**: Independent databases, capture templates, and export paths per profile.
-- **Commands**: `s-u P` to switch, `s-u 1/2/3/4` shortcuts.
+- **Commands**: `s-u S` to switch profiles, `s-u 1` through `s-u 5` for direct selection.
 
 ### 2. Documentation Overhaul (Oct 2025)
 - **Complete Rewrite**: Transformed technical notes into user-friendly guides (`instructions.org`, `design-architecture.org`).

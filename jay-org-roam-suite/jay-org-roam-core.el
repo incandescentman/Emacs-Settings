@@ -554,6 +554,8 @@ Default is `jay/revenue-block-default-sprints' (3 sprints ~= 90 minutes)."
     ("Glasses plan and vision coverage" . "/Users/jay/Dropbox/reference/health-reference/vsp-vision-coverage-summary.org")
     ("Jay's Goals" . "/Users/jay/.claude/jays-goals.org")
     ("Goal: Speak at Schools" . "/Users/jay/Dropbox/the-dixit-system/goals/socratic/speak/speak-at-schools/20261117164302-goal_speak_at_schools.org")
+    ("Reconnecting: Strategy and Best Practices" . "/Users/jay/Dropbox/the-dixit-system/goals/socratic/reconnect/reconnecting-with-contacts-strategy-and-best-practices.org")
+    ("Reconnecting: Working Note" . "/Users/jay/Dropbox/the-dixit-system/goals/socratic/reconnect/reconnecting-working-note.org")
     ("Standing Commitments: what to do each weekday" . "/Users/jay/Dropbox/the-dixit-system/goals/standing-commitments-what-to-do-each-weekday.org")
     ("Social Principles Streamlined" . "/Users/jay/Dropbox/social/social-principles-streamlined.org"))
   "Non-Org-roam files offered by `jay/org-roam-node-find-recent'.
@@ -561,6 +563,46 @@ Each entry is a cons cell (LABEL . PATH).  LABEL is the text you type
 to match the file in the completion prompt; PATH is the absolute file
 name that gets opened.  Entries appear at the top of the candidate
 list, tagged `file', ahead of the Org-roam nodes.")
+
+(defcustom jay/org-roam-user-pins nil
+  "Additional (LABEL . PATH) pairs saved by `jay/org-roam-pin-current-file'."
+  :type '(alist :key-type string :value-type file)
+  :group 'files)
+
+(defun jay/org-roam-extra-find--entries ()
+  "Return the configured and interactively saved file aliases."
+  (append jay/org-roam-extra-find-files jay/org-roam-user-pins))
+
+(defun jay/org-roam-pin-current-file ()
+  "Add the visited file to the Roam finder and link-insertion prompt."
+  (interactive)
+  (let* ((path (buffer-file-name (or (buffer-base-buffer) (current-buffer))))
+         (entries (jay/org-roam-extra-find--entries)))
+    (unless (and path (file-regular-p path))
+      (user-error "Open a saved file to pin it"))
+    (let ((existing (seq-find (lambda (entry)
+                                (or (equal path (cdr entry))
+                                    (file-equal-p path (cdr entry))))
+                              entries)))
+      (if existing
+          (message "Already pinned as %s" (car existing))
+          (let* ((title (when (derived-mode-p 'org-mode)
+                          (car (cdr (assoc "TITLE" (org-collect-keywords '("TITLE")))))))
+                 (label (string-trim
+                         (read-string "Roam alias: "
+                                      (if (string-blank-p (or title ""))
+                                          (file-name-base path)
+                                          title)))))
+            (when (string-empty-p label)
+              (user-error "Enter a name for the alias"))
+            (when (assoc-string label entries t)
+              (user-error "That alias already names another file"))
+            (customize-save-variable 'jay/org-roam-user-pins
+                                     (cons (cons label path) jay/org-roam-user-pins))
+            (message "Pinned as %s" label))))))
+
+(defalias (quote jay/pin-current-file-to-roam-aliases)
+  (function jay/org-roam-pin-current-file))
 
 (defun jay/org-roam-extra-find--candidates ()
   "Return a completion alist built from `jay/org-roam-extra-find-files'.
@@ -570,7 +612,7 @@ The car is the display string, the cdr the expanded file name."
                           " "
                           (propertize "file" 'face 'org-tag))
                   (expand-file-name (cdr entry))))
-          jay/org-roam-extra-find-files))
+          (jay/org-roam-extra-find--entries)))
 
 (defun jay/org-roam-extra-find--target-path (target)
   "Return the pinned file path represented by completion TARGET, or nil."
@@ -647,7 +689,7 @@ typing a new title, behaves exactly like `org-roam-node-insert'."
           (let ((label (or region-text
                            (car (seq-find (lambda (entry)
                                             (string= (expand-file-name (cdr entry)) extra))
-                                          jay/org-roam-extra-find-files)))))
+                                          (jay/org-roam-extra-find--entries))))))
             (when (region-active-p)
               (delete-region (region-beginning) (region-end)))
             (insert (org-link-make-string (concat "file+emacs:" extra) label))
@@ -664,6 +706,7 @@ typing a new title, behaves exactly like `org-roam-node-insert'."
 (jay/bind-roam "i" org-roam-node-insert)
 (jay/bind-roam "c" org-roam-capture)
 (jay/bind-roam "a" org-roam-alias-add)
+(define-key jay/super-u-map (kbd "P") #'jay/pin-current-file-to-roam-aliases)
 (jay/bind-roam "s" org-roam-db-sync)
 (define-key jay/super-u-map (kbd "g") #'jay/goals-start-day)
 (define-key jay/super-u-map (kbd "A") #'jay/anti-stall-now)
@@ -671,7 +714,7 @@ typing a new title, behaves exactly like `org-roam-node-insert'."
 (define-key jay/super-u-map (kbd "C-r") #'jay/revenue-block-stop)
 
 ;; Profile switching
-(define-key jay/super-u-map (kbd "P") #'jay/org-roam-switch-profile)
+(define-key jay/super-u-map (kbd "S") #'jay/org-roam-switch-profile)
 (define-key jay/super-u-map (kbd "C-p") #'jay/org-roam-show-current-profile)
 (global-set-key (kbd "s-u 1") #'jay/org-roam-switch-to-default)
 (global-set-key (kbd "s-u 2") #'jay/org-roam-switch-to-mylife)
@@ -817,7 +860,7 @@ _URL is ignored so this can be used as an Embark action."
     "s-u 3"   "profile: Social"
     "s-u 4"   "profile: Side Hustle"
     "s-u 5"   "profile: Parents"
-    "s-u P"   "switch profile"
+    "s-u S"   "switch profile"
     "s-u C-p" "show profile"
     ;; Dailies
     "s-u d"   "today"
@@ -834,6 +877,7 @@ _URL is ignored so this can be used as an Embark action."
     "s-u c"   "capture"
     "s-u b"   "buffer toggle"
     "s-u a"   "add alias"
+    "s-u P"   "pin current file to Roam aliases"
     "s-u s"   "db sync"
     "s-u g"   "goals start day"
     "s-u A"   "anti-stall now"

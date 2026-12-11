@@ -48,7 +48,7 @@ M-x jay/org-roam-switch-profile RET
 
 Quick bindings:
 
-- =s-u P= switch profile interactively
+- =s-u S= switch profile interactively
 - =s-u C-p= show current profile info
 - =s-u 1= switch to default
 - =s-u 2= switch to my-life
@@ -158,13 +158,7 @@ The system closes the old database before opening the next one.
 
 ** Pinned files outside the vault
 
-=jay/org-roam-node-find-recent= also offers the ~(LABEL . PATH)~ pairs in
-~jay/org-roam-extra-find-files~, defined in
-[[file+emacs:/Users/jay/emacs/emacs-settings/jay-org-roam-suite/jay-org-roam-core.el][jay-org-roam-suite/jay-org-roam-core.el]].
-Those files are not nodes, are not in any database, and are unaffected by
-profile switching — the same pinned list appears under every profile. See
-/Finding Nodes (and Pinned Non-Roam Files)/ in
-[[file+emacs:/Users/jay/emacs/emacs-settings/docs/instructions.org][docs/instructions.org]].
+Press ~Cmd-u P~ to pin the open file. Your pins and the preconfigured pins appear together under every profile. See [[file+emacs:/Users/jay/emacs/emacs-settings/docs/instructions.org::*How to pin the current file to Roam aliases][How to pin the current file to Roam aliases]].
 
 ** Excluded archive folders
 
