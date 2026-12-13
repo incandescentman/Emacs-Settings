@@ -1706,7 +1706,7 @@ Sentence-opening markers had the same problem:
 =Like, forget the essay...= could lose the opening quote/example cue.
 
 ** Mechanism
-The sentence-edge filler regex in [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]] treated =right= and opening =like= as mechanically disposable, but in transcripts those words often carry discourse function: tag question, turn-taking cue, quotation setup, example setup, or emphasis. Preserving the punctuation after deleting the word is especially dangerous for =right?= because it can transform a declarative tag question into a direct question.
+The sentence-edge filler regex in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]] treated =right= and opening =like= as mechanically disposable, but in transcripts those words often carry discourse function: tag question, turn-taking cue, quotation setup, example setup, or emphasis. Preserving the punctuation after deleting the word is especially dangerous for =right?= because it can transform a declarative tag question into a direct question.
 
 ** Actionable insight
 - Do not broaden transcript filler regexes just because a word is often filler. Check whether it can function as a quote marker, tag question, discourse cue, or example marker.
@@ -1734,7 +1734,7 @@ The report unit splitter excluded org headings, but several public commands bypa
 
 ** Actionable insight
 - Put structural protections inside every mutating pass, not only around report generation.
-- Keep org structural protection separate from transcript held-back spans. In [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]], =whittle--org-protected-regions= protects source syntax, while =whittle--transcript-report-expand-protected-span= and friends protect hazardous edit replay.
+- Keep org structural protection separate from transcript held-back spans. In [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]], =whittle--org-protected-regions= protects source syntax, while =whittle--transcript-report-expand-protected-span= and friends protect hazardous edit replay.
 - Test both the report/apply workflow and raw bypass commands whenever adding a cleanup safety rule. If only =whittle-transcript= is tested, =whittle-apply= can quietly keep the same bug.
 - For transcript discourse markers, default to preserving openers such as =So=, =Well=, =OK=, and =you know=. If Jay wants those removed later, make it an explicit customization rather than the default cleanup behavior.
 - Do not recompute whole-region protection inside an inner regex match loop. Cache protected spans once per pass, and distinguish an empty cached list from no cache at all; long plain transcripts often have zero org structural lines, which is exactly where a nil-cache fallback can silently become quadratic.

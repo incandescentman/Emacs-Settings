@@ -8,8 +8,8 @@ end-to-end run surfaced one real bug: the Issue-2 duplicate-word fix was only
 half-complete. This documents what I changed and why so you have full context.
 
 Files touched:
-- [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][/Users/jay/emacs/emacs-settings/whittle.el]]
-- [[file+emacs:/Users/jay/emacs/emacs-settings/tests/whittle-tests.el][/Users/jay/emacs/emacs-settings/tests/whittle-tests.el]]
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el]]
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/tests/whittle-tests.el][/Users/jay/emacs/emacs-settings/archive/whittle/tests/whittle-tests.el]]
 
 ** The bug
 
@@ -55,7 +55,7 @@ Implementation detail worth noting: the skip branch must /not/ run
 match, so the loop advances normally. Re-anchoring on skip would infinite-loop.
 
 *** 2. Add end-to-end regression tests
-In [[file+emacs:/Users/jay/emacs/emacs-settings/tests/whittle-tests.el][tests/whittle-tests.el]]:
+In [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/tests/whittle-tests.el][tests/whittle-tests.el]]:
 - =whittle-transcript-preserves-comma-function-repeats-end-to-end= — drives the
   /full/ =whittle-transcript= pipeline (not the isolated helper) and asserts
   =you, you=, =is, is=, =it, it=, =they, they= all survive. This is the test

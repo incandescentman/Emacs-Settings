@@ -1,6 +1,62 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-12-13 — Retired Emacs Whittle
+
+Moved the [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/][Whittle package, tests and development notes]] out of startup. Both cleanup modes removed meaningful words. [[file+emacs:/Users/jay/Dropbox/github/transcription/docs/codex-transcript-cleanup-protocol.org][Whittle 2.0]] uses direct Codex cleanup.
+
+** Superseded Emacs instructions
+
+*** Transcript Cleanup
+
+Use =M-x whittle= for safe everyday cleanup and =M-x whittle-transcript= when you're cleaning raw spoken transcripts. Both commands change the buffer and copy a compact Codex review report to the macOS clipboard via =pbcopy=, while saving the full report to =/tmp=.
+
+| Command                   | Best For                                        | What It Does                                                                                                                                                                                       |
+|---------------------------+-------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| =whittle=                   | Light cleanup of prose or lightly messy text    | Removes safer fillers, collapses duplicated words, fixes punctuation spacing, and copies a compact Codex report                                                                                    |
+| =whittle-transcript=        | Raw transcripts, dictated text, pasted captions | Joins mid-sentence line breaks, removes filler chains, strips safer sentence-edge fillers, collapses false starts, normalizes punctuation, fixes capitalization, and copies a compact Codex report |
+| =whittle-transcript-report= | Report-only transcript review                   | Copies the compact Codex report without changing the buffer                                                                                                                                        |
+
+All three commands work on the active region if one is selected, otherwise on the whole buffer.
+
+=M-x whittle-apply= and =M-x whittle-transcript-apply= make exactly the same changes as =whittle= and =whittle-transcript= without writing or copying a report, so applying after a =whittle-transcript-report= dry run changes what that report previewed. Deleting a short comma-bearing fragment before an em-dash is off by default because it removes real clauses; set =whittle/collapse-em-dash-false-starts= to =t= to turn it on.
+
+*Conservative =whittle=*
+- Safe defaults for ordinary prose
+- Keeps legitimate phrases like =I like cats=
+- Cleans repeated words like =hello hello=
+- Fixes spacing such as =Hello , world= to =Hello, world=
+- Changes the buffer and copies a compact report Jay can paste into Codex for verification
+
+*Aggressive =whittle-transcript=*
+- Designed for transcript junk rather than polished prose
+- Removes filler chains like =um, uh, you know,=
+- Removes safer sentence-edge fillers like =So,=, =Well,=, and =you know=
+- Preserves or safety-gates discourse markers such as trailing =right?=, =So...=, =So…=, sentence-opening =I mean,=, and sentence-opening =Like=
+- Collapses false starts like =I was I was thinking= or =we were we were ready=
+- Joins awkward single newlines when the sentence clearly continues
+- Capitalizes sentence starts and lone =i=
+- Preserves some intentional repeats such as =go go= and =bye bye=
+- Changes the buffer and copies a compact report Jay can paste into Codex for verification and repair
+
+The clipboard report starts with a =Suspicious Output Scar Scan= section for applied-output artifacts such as orphan ellipses, fused clauses, or suspicious case normalization. Scar hits are advisory review flags, not automatic edits. The report then shows applied high- and medium-risk changes, followed by =Hazard-Tagged / Not Applied= candidate edits that were held back. High- and medium-risk excerpts use a small local window around the changed span so one risky filler word does not dump a whole paragraph. Low-risk changes are summarized, mechanical hazard tags and output scar tags are counted, hazardous candidate edits protect their surrounding spans while safe cleanup in the same paragraph still applies, and the full detailed report is saved under =/tmp=.
+
+Whittle changes the current Emacs buffer before it copies the Codex report, but the buffer may or may not already be saved. Codex first checks whether the source file on disk contains the reported applied changes. If it does, Codex proceeds without asking Jay to save again. If it does not, or Codex cannot confirm it, Codex tells Jay to save the buffer and waits for confirmation before reviewing or repairing the source. Codex must never tell Jay to discard, revert, or avoid saving the Whittle changes.
+
+*Example*
+
+Input:
+#+begin_example
+Um, the dog ran. well, i think
+this is fine
+#+end_example
+
+After =whittle-transcript=:
+#+begin_example
+The dog ran. I think this is fine
+#+end_example
+
+
 * 2026-12-11: Pin the open file to Roam aliases
 
 ~Cmd-u P~ pins a saved file for opening and link insertion across profiles. The profile chooser moved to ~Cmd-u S~. The reconnecting strategy and working note are available as preconfigured pins.
@@ -413,7 +469,7 @@ In [[file+emacs:/Users/jay/emacs/emacs-settings/latex-templates/beautiful-racket
 
 * 2026-10-11: Distinguish Whittle proposals from applied edits
 
-- At Jay's direction, corrected the clipboard and full report wording in [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][Whittle]]. Dry runs label changes, counts, scar excerpts, and partial outcomes as proposed; reports after cleanup retain applied wording. Replaced safe partial with accepted partial and the obsolete preview/apply divergence warning with the shared-engine behavior. Cleanup rules are unchanged.
+- At Jay's direction, corrected the clipboard and full report wording in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][Whittle]]. Dry runs label changes, counts, scar excerpts, and partial outcomes as proposed; reports after cleanup retain applied wording. Replaced safe partial with accepted partial and the obsolete preview/apply divergence warning with the shared-engine behavior. Cleanup rules are unchanged.
 - All 45 existing tests pass after updating two label expectations. Checked both report formats, both profiles, and both modes against the full pre-Whittle emoji transcript; dry runs describe proposals without claiming edits, and report generation leaves the source unchanged. Loaded and checked the new wording in running Emacs.
 
 * 2026-10-11: Select the three-letter hyphenation minimum for both templates
@@ -429,9 +485,9 @@ In [[file+emacs:/Users/jay/emacs/emacs-settings/latex-templates/beautiful-racket
 
 * 2026-10-11: Preserve clause punctuation during Whittle filler cleanup
 
-- Updated [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][Whittle]] so filler removal retains an existing comma before a subject pronoun, common clause opener, or quotation, while still removing incidental filler commas within a phrase. ~You can, um, it's very good.~ now becomes ~You can, it's very good.~ Narrowed filler matching to horizontal whitespace and optional commas so it does not consume em dashes, quotation marks, sentence punctuation, or line breaks.
+- Updated [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][Whittle]] so filler removal retains an existing comma before a subject pronoun, common clause opener, or quotation, while still removing incidental filler commas within a phrase. ~You can, um, it's very good.~ now becomes ~You can, it's very good.~ Narrowed filler matching to horizontal whitespace and optional commas so it does not consume em dashes, quotation marks, sentence punctuation, or line breaks.
 - Jay's scope correction: uncommon repetition mistakes, including Bling Bling Dumpling, can be caught and repaired during before/after review. Duplicate-word and repeated-prefix false-start cleanup remain unchanged. The earlier recommendation to redesign those passes is withdrawn; there is no Bling-specific exception or preservation test. Existing proportionality guidance already covers this decision; no new global rule was added.
-- The two new punctuation tests failed before the fix; all 45 tests in [[file+emacs:/Users/jay/emacs/emacs-settings/tests/whittle-tests.el][whittle-tests.el]] now pass. Reviewed the output differences on the full emoji transcript from transcription commit ~1cf5eea~ in temporary buffers: clause separators survive, preview and apply agree for both profiles, and ordered speaker headings are unchanged. Loaded the fix and updated default filler rules into running Emacs, preserving the checked existing settings. No transcript edits were made.
+- The two new punctuation tests failed before the fix; all 45 tests in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/tests/whittle-tests.el][whittle-tests.el]] now pass. Reviewed the output differences on the full emoji transcript from transcription commit ~1cf5eea~ in temporary buffers: clause separators survive, preview and apply agree for both profiles, and ordered speaker headings are unchanged. Loaded the fix and updated default filler rules into running Emacs, preserving the checked existing settings. No transcript edits were made.
 
 * 2026-10-11: Apply the selected Elegant Garamond heading refinements
 
@@ -462,18 +518,18 @@ In [[file+emacs:/Users/jay/emacs/emacs-settings/latex-templates/beautiful-racket
 * 2026-10-11: Fix two gaps found while reviewing the Whittle patch
 
 - Reviewed Claude's guarded-apply and default-off em-dash changes against the full emoji transcript from transcription commit ~1cf5eea~. Both changes work: preview and apply agree, the ordered speaker headings survive, and the company list, October reference, language qualification, and three rhetorical transitions remain. The revised protection-scan test bound reflects the existing two-pass engine; a single full-transcript apply check took about 0.23 seconds.
-- At Jay's direction, fixed two additional issues in [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]]: opening-case restoration now preserves mixed-case words such as ~iPhone~, ~eBay~, and ~iOS~; optional em-dash deletion requires a continuation on the same line, preserving interrupted turns with trailing spaces or tabs, including at end of buffer and before LF/CRLF endings.
-- Added two regression tests to [[file+emacs:/Users/jay/emacs/emacs-settings/tests/whittle-tests.el][whittle-tests.el]]. Both failed before these repairs; all 43 tests now pass. Verified code whitespace, preview/apply agreement and source structure on the full committed transcript, then loaded the repaired definitions into the running Emacs and checked both failures there in temporary buffers. No transcript edits were made by Codex during this review.
-- The previously reported duplicate-word and clause-fusion bugs remain separate deferred work. Detailed assessment is in [[file+emacs:/Users/jay/emacs/emacs-settings/docs/whittle-improvement-review-2026-10-11.org][the Whittle improvement review]].
+- At Jay's direction, fixed two additional issues in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]]: opening-case restoration now preserves mixed-case words such as ~iPhone~, ~eBay~, and ~iOS~; optional em-dash deletion requires a continuation on the same line, preserving interrupted turns with trailing spaces or tabs, including at end of buffer and before LF/CRLF endings.
+- Added two regression tests to [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/tests/whittle-tests.el][whittle-tests.el]]. Both failed before these repairs; all 43 tests now pass. Verified code whitespace, preview/apply agreement and source structure on the full committed transcript, then loaded the repaired definitions into the running Emacs and checked both failures there in temporary buffers. No transcript edits were made by Codex during this review.
+- The previously reported duplicate-word and clause-fusion bugs remain separate deferred work. Detailed assessment is in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/docs/whittle-improvement-review-2026-10-11.org][the Whittle improvement review]].
 
 * 2026-10-11: Make Whittle's apply commands match the report, and turn off em-dash deletion
 
 - Cause of the damage to [[file+emacs:/Users/jay/Dropbox/github/transcription/transcriptions/Jay-and-Jenny-Emoji-presentation_2026-10-08.org][the emoji presentation transcript]], established by Claude from the M-x history in the running session and by reproducing it on transcription commit ~1cf5eea~: ~whittle-transcript-report~ was followed by ~whittle-transcript-apply~. The report previews the gated, paragraph-by-paragraph engine; the apply command ran every pass ungated over the whole buffer, so it applied edits the report listed as held back and fused three speaker headings into the paragraphs above them. The em-dash false-start pass caused the fused headings (it matched through the newline after a paragraph-final dash) and deleted the company list, In October, and the not-technically-a-language qualification.
-- Fix 1, in [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]]: ~whittle-apply~ and ~whittle-transcript-apply~ now run the same engine as ~whittle~, ~whittle-transcript~, and ~whittle-transcript-report~ through ~whittle--apply-guarded-cleanup~. They change exactly what the report previews and skip only the report. The standalone ~whittle/remove-filler-words~ and ~whittle/remove-duplicated-words~ are unchanged and still run whole-buffer.
+- Fix 1, in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]]: ~whittle-apply~ and ~whittle-transcript-apply~ now run the same engine as ~whittle~, ~whittle-transcript~, and ~whittle-transcript-report~ through ~whittle--apply-guarded-cleanup~. They change exactly what the report previews and skip only the report. The standalone ~whittle/remove-filler-words~ and ~whittle/remove-duplicated-words~ are unchanged and still run whole-buffer.
 - Fix 2: the em-dash false-start pass is off by default behind the new ~whittle/collapse-em-dash-false-starts~, and when enabled it no longer matches a dash that ends its line. The cost is that genuine dash-marked false starts now stay in for manual review.
 - Needed so fix 1 did not regress the apply commands: the engine now keeps a paragraph's opening capital when cleanup removes its first word (~Um, the dog ran.~ becomes ~The dog ran.~, as [[file+emacs:/Users/jay/emacs/emacs-settings/docs/instructions.org][instructions.org]] already documented). This also changes ~whittle~ and ~whittle-transcript~ output; a paragraph that began lowercase is left alone.
-- Tests in [[file+emacs:/Users/jay/emacs/emacs-settings/tests/whittle-tests.el][tests/whittle-tests.el]]: four regressions built from the real passages (apply equals dry run, headings stay on their own lines, em-dash deletion is opt-in, paragraph starts stay capitalized). Three existing expectations changed: two outputs now begin with a capital, and the protection-scan bound is now twice the pass count because the engine runs each pass gated and ungated. 41 of 41 pass with ~emacs --batch -Q -L . -l tests/whittle-tests.el -f ert-run-tests-batch-and-exit~; the four new tests fail against the previous ~whittle.el~. ~check-parens~ passes on both files. Loaded into the running Emacs and confirmed the new definitions are active.
-- Not fixed, and still reproduced by the fixed code on that transcript: duplicate-word collapse turns Bling Bling Dumpling into Bling Dumpling and collapses ~whoa, whoa~ and ~ba ba ba ba~; filler removal still fuses clauses (~You can, um, it's very good~ becomes ~You can it's very good~). These are items 3 and 4 in [[file+emacs:/Users/jay/emacs/emacs-settings/docs/whittle-improvement-review-2026-10-11.org][Codex's Whittle improvement review]], which Jay has not ruled on. Not committed.
+- Tests in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/tests/whittle-tests.el][tests/whittle-tests.el]]: four regressions built from the real passages (apply equals dry run, headings stay on their own lines, em-dash deletion is opt-in, paragraph starts stay capitalized). Three existing expectations changed: two outputs now begin with a capital, and the protection-scan bound is now twice the pass count because the engine runs each pass gated and ungated. 41 of 41 pass with ~emacs --batch -Q -L . -l tests/whittle-tests.el -f ert-run-tests-batch-and-exit~; the four new tests fail against the previous ~whittle.el~. ~check-parens~ passes on both files. Loaded into the running Emacs and confirmed the new definitions are active.
+- Not fixed, and still reproduced by the fixed code on that transcript: duplicate-word collapse turns Bling Bling Dumpling into Bling Dumpling and collapses ~whoa, whoa~ and ~ba ba ba ba~; filler removal still fuses clauses (~You can, um, it's very good~ becomes ~You can it's very good~). These are items 3 and 4 in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/docs/whittle-improvement-review-2026-10-11.org][Codex's Whittle improvement review]], which Jay has not ruled on. Not committed.
 
 * 2026-10-11: Borrow Arno reading refinements for transcripts
 
@@ -781,7 +837,7 @@ In [[file+emacs:/Users/jay/emacs/emacs-settings/latex-templates/beautiful-racket
 
 - Added [[file+emacs:/Users/jay/emacs/emacs-settings/s1-clean.el][s1-clean.el]], which provides ~s1-clean-file~, ~s1-clean-stats~, and ~s1-clean-diff~ for the Org transcript in the current buffer. It shells out to the repo-owned wrapper [[file+emacs:/Users/jay/Dropbox/github/transcription/bin/s1-clean][/Users/jay/Dropbox/github/transcription/bin/s1-clean]], which sends each speaker turn to the local Superwhisper S1-mini model through ~llama-server~; the model is local, so nothing is uploaded and nothing is billed.
 - ~s1-clean-file~ saves the buffer, then runs the wrapper asynchronously with ~start-process~ into ~*s1-clean*~, because a long transcript takes minutes. On success the ~_s1mini_cleaned.org~ derivative opens in the other window and the wrapper's summary appears in the echo area; on failure, including its refusal to overwrite an existing derivative, the process buffer is shown. A prefix argument passes ~--force~. ~s1-clean-stats~ is synchronous and needs no model. The wrapper never modifies the transcript it reads.
-- Loaded the same way as [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]], through a ~load-file~ block in [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.org][shared-functions.org]]; that literate source must be tangled for the change to reach [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.el][shared-functions.el]].
+- Loaded the same way as [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]], through a ~load-file~ block in [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.org][shared-functions.org]]; that literate source must be tangled for the change to reach [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.el][shared-functions.el]].
 - Added [[file+emacs:/Users/jay/emacs/emacs-settings/tests/s1-clean-tests.el][tests/s1-clean-tests.el]] covering the output-path derivation and the non-file buffer guard. Seven ERT tests pass under ~emacs --batch -Q -l tests/s1-clean-tests.el -f ert-run-tests-batch-and-exit~, and the new file byte-compiles without warnings.
 
 * 2026-08-28: Exclude archive folders from Org-roam
@@ -1165,7 +1221,7 @@ After any edit here, retangle with an explicit output path and re-run the corpus
 
 * 2026-05-19: Teach =whittle-transcript= to clean comma-laden false starts and em-dash interruptions
 - Source transcript that motivated the change had three patterns =whittle-transcript= was missing: comma-separated duplications (=your, your=, =I, I=, =it's a, it's a=), em-dash false starts (=Yeah, I, it's— I, I think it's like the—=), and contractions as false-start phrases (=it's a, it's a huge one=).
-- Changes in [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]]:
+- Changes in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]]:
   1. =whittle--remove-duplicated-words=: added =,= to the separator class in =dup-regexp= so comma-stammered repeats collapse.
   2. =whittle--remove-false-starts=: added =,= to the inter-repeat separator so phrase-level repeats with comma punctuation collapse (=it's a, it's a= → =it's a=).
   3. New =whittle--collapse-em-dash-false-starts=: scans for =— = and removes the fragment back to the previous sentence boundary, but only when the fragment contains at least one comma (strong false-start signal) and is 10 words or fewer. Conservative-by-design — legitimate parentheticals like =The cat — a tabby — sat= lack a leading comma and are left alone.
@@ -1996,7 +2052,7 @@ After any edit here, retangle with an explicit output path and re-run the corpus
 - Hardened selection by skipping remote, non-regular, and missing files and by avoiding stale/invalid `recentf` entries.
 
 * 2026-04-01: Fix whittle-transcript trailing filler rule eating paragraph breaks
-- Fixed =whittle/transcript-edge-filler-rules= in [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]] so the sentence-final filler cleanup no longer uses =[[:space:]]*$=.
+- Fixed =whittle/transcript-edge-filler-rules= in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]] so the sentence-final filler cleanup no longer uses =[[:space:]]*$=.
 - Root cause: =[[:space:]]= includes newlines, so removing trailing =okay/right/you know= at end of a line could also consume the blank line before the next paragraph or =*** Speaker:= heading.
 - Changed the rule to =[[:blank:]]*= so it only trims spaces/tabs and preserves real line structure in Org transcripts.
 - Tightened the rule further so sentence-final =okay= is no longer removed at all; phrases like =Is everything okay?= are meaningful content, not filler.
@@ -2018,7 +2074,7 @@ After any edit here, retangle with an explicit output path and re-run the corpus
 - Fixed =, like,= filler rule eating both commas — =bias, like, oh= became =bias oh= instead of =bias, oh=; replacement changed from =" "= to =", "=
 
 * 2026-03-17: Split whittle into conservative cleanup and transcript mode
-- Reworked [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]] so =whittle= stays conservative and a new =whittle-transcript= command handles aggressive transcript cleanup.
+- Reworked [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]] so =whittle= stays conservative and a new =whittle-transcript= command handles aggressive transcript cleanup.
 - Fixed the original command-path bug where =M-x whittle= errored with no active region; both commands now work on region or whole buffer.
 - Improved cleanup behavior:
   - filler-chain removal for transcript junk like =um, uh, you know,=
@@ -3038,63 +3094,63 @@ After any edit here, retangle with an explicit output path and re-run the corpus
 - Retangled [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.el][shared-functions.el]] from the literate source, re-ran =check-parens= on the generated file, verified the blank-title formatter path parses as an Org link, and passed the startup smoke test.
 
 * 2026-07-05: Add report-first transcript cleanup workflow to =whittle=
-- Added =whittle-transcript-report= in [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]] as a dry-run transcript cleanup reporter. It segments the source into blank-line-delimited paragraph units, excludes Org headings from cleanup, runs the existing transcript passes per unit, coalesces all pass hits into one before/after entry per changed unit, writes the report to =/tmp=, and copies the report to the clipboard for Codex review.
+- Added =whittle-transcript-report= in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]] as a dry-run transcript cleanup reporter. It segments the source into blank-line-delimited paragraph units, excludes Org headings from cleanup, runs the existing transcript passes per unit, coalesces all pass hits into one before/after entry per changed unit, writes the report to =/tmp=, and copies the report to the clipboard for Codex review.
 - The report header now includes the source file path and explicitly says Codex should edit that source file directly; the report is only a review lens, not a replacement transcript.
 - Tightened duplicate-word cleanup so comma-separated function-word repeats such as =is, is= and =you, you= survive, while ordinary accidental repeats still collapse.
-- Added focused ERT coverage in [[file+emacs:/Users/jay/emacs/emacs-settings/tests/whittle-tests.el][tests/whittle-tests.el]] for the comma-repeat fix, dry-run no-mutation behavior, pass attribution, multi-pass coalescing, paragraph/heading boundaries, source-path handoff, temp-file writing, and clipboard handoff.
-- Added the reviewed implementation plan at [[file+emacs:/Users/jay/emacs/emacs-settings/docs/whittle-transcript-review-workflow-plan.org][docs/whittle-transcript-review-workflow-plan.org]].
+- Added focused ERT coverage in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/tests/whittle-tests.el][tests/whittle-tests.el]] for the comma-repeat fix, dry-run no-mutation behavior, pass attribution, multi-pass coalescing, paragraph/heading boundaries, source-path handoff, temp-file writing, and clipboard handoff.
+- Added the reviewed implementation plan at [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/docs/whittle-transcript-review-workflow-plan.org][docs/whittle-transcript-review-workflow-plan.org]].
 - Verified with =emacs --batch -Q -l tests/capture-cleanup-tests.el -l tests/org-web-tools-pandoc-tests.el -l tests/whittle-tests.el -f ert-run-tests-batch-and-exit=; 16/16 tests passed. Also smoke-tested report generation against [[file+emacs:/Users/jay/Dropbox/github/transcription/transcriptions/narratively-webinar-2026-04-22_transcript.org][the Narratively webinar transcript]], yielding 137 changed units without editing the source.
 
 * 2026-07-05: Load maintained =whittle.el= from startup-tangled shared functions
-- Updated [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.org][shared-functions.org]] so the startup-tangled file loads [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]]. The old filler-cleanup code in that section is only an example block, so the maintained commands were not guaranteed to be loaded in normal Emacs startup.
-- Retangled [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.el][shared-functions.el]] locally; it is gitignored generated output. Verified that direct loading of [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]] makes =whittle=, =whittle-transcript=, and =whittle-transcript-report= all interactive commands.
-- Loaded [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]] into the available Emacs server via =emacsclient=; it returned =(t t t)= for those three command checks.
+- Updated [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.org][shared-functions.org]] so the startup-tangled file loads [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]]. The old filler-cleanup code in that section is only an example block, so the maintained commands were not guaranteed to be loaded in normal Emacs startup.
+- Retangled [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.el][shared-functions.el]] locally; it is gitignored generated output. Verified that direct loading of [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]] makes =whittle=, =whittle-transcript=, and =whittle-transcript-report= all interactive commands.
+- Loaded [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]] into the available Emacs server via =emacsclient=; it returned =(t t t)= for those three command checks.
 
 * 2026-07-05: Make Whittle commands apply cleanup and copy Codex reports
-- Corrected the Whittle workflow in [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]] so =M-x whittle= and =M-x whittle-transcript= both apply cleanup to the buffer and copy an org before/after report to the clipboard for Codex verification and repair.
+- Corrected the Whittle workflow in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]] so =M-x whittle= and =M-x whittle-transcript= both apply cleanup to the buffer and copy an org before/after report to the clipboard for Codex verification and repair.
 - Kept =M-x whittle-transcript-report= as the explicit dry-run/report-only command for cases where Jay wants a report without changing the buffer.
 - The copied report includes the source path, command name, applied-mode preamble, Codex instructions, pass attribution, and before/after chunks. The report tells Codex to edit the named source file directly and repair only broken cleanup.
-- Added ERT coverage in [[file+emacs:/Users/jay/emacs/emacs-settings/tests/whittle-tests.el][tests/whittle-tests.el]] proving both =whittle= and =whittle-transcript= mutate the buffer and copy a report.
-- Updated [[file+emacs:/Users/jay/emacs/emacs-settings/docs/instructions.org][docs/instructions.org]] and [[file+emacs:/Users/jay/emacs/emacs-settings/docs/whittle-transcript-review-workflow-plan.org][docs/whittle-transcript-review-workflow-plan.org]] to describe apply-plus-report as the primary workflow.
+- Added ERT coverage in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/tests/whittle-tests.el][tests/whittle-tests.el]] proving both =whittle= and =whittle-transcript= mutate the buffer and copy a report.
+- Updated [[file+emacs:/Users/jay/emacs/emacs-settings/docs/instructions.org][docs/instructions.org]] and [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/docs/whittle-transcript-review-workflow-plan.org][docs/whittle-transcript-review-workflow-plan.org]] to describe apply-plus-report as the primary workflow.
 
 * 2026-07-05: Compact Whittle clipboard reports
-- Reduced the default Whittle clipboard payload in [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]]. The clipboard report now includes concise boilerplate, summary counts, high- and medium-risk before/after excerpts around the changed span, and a low-risk one-line summary.
+- Reduced the default Whittle clipboard payload in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]]. The clipboard report now includes concise boilerplate, summary counts, high- and medium-risk before/after excerpts around the changed span, and a low-risk one-line summary.
 - Tuned the excerpt context window to 32 characters on each side of the changed span so high-risk filler inside a paragraph stays reviewable without copying the whole paragraph into the clipboard report.
 - The full exhaustive before/after report is still written to =/tmp= and linked from the clipboard report.
-- Added regression coverage in [[file+emacs:/Users/jay/emacs/emacs-settings/tests/whittle-tests.el][tests/whittle-tests.el]] so low-risk changes do not dump quoted before/after blocks into the clipboard.
+- Added regression coverage in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/tests/whittle-tests.el][tests/whittle-tests.el]] so low-risk changes do not dump quoted before/after blocks into the clipboard.
 - Added regression coverage proving high-risk entries are clipped to a local excerpt with ellipses instead of dumping the full surrounding paragraph.
 
 * 2026-07-05: Protect Whittle transcript discourse markers
-- Removed =right= and sentence-opening =like= from the aggressive sentence-edge filler rules in [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]]. Tag-question =right?= and opening =Like= often carry discourse, quote, or example-marker meaning, so they are no longer auto-deleted.
+- Removed =right= and sentence-opening =like= from the aggressive sentence-edge filler rules in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]]. Tag-question =right?= and opening =Like= often carry discourse, quote, or example-marker meaning, so they are no longer auto-deleted.
 - Added mechanical hazard tags for orphan leading punctuation, punctuation clusters, semantic question flips, and quote-marker deletion. At this checkpoint, hazard-tagged candidate edits were shown in the Codex report and skipped by the auto-apply path; later work refined this to partial per-pass holdback.
 - Expanded report summaries to include hazard counts and applied-unit counts, and added safety-gate lines on hazardous report entries.
-- Added ERT coverage in [[file+emacs:/Users/jay/emacs/emacs-settings/tests/whittle-tests.el][tests/whittle-tests.el]] for the transcript failures: =That's how I use AI, right?=, =Right? I tell people...=, =That's the power. Right? Is...=, =Like I said...=, and =Like, forget the essay...=.
+- Added ERT coverage in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/tests/whittle-tests.el][tests/whittle-tests.el]] for the transcript failures: =That's how I use AI, right?=, =Right? I tell people...=, =That's the power. Right? Is...=, =Like I said...=, and =Like, forget the essay...=.
 
 * 2026-07-05: Expand Whittle transcript hazard gates from second Narratively pass
-- Added hazard gates in [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]] for =So…= / =So...= orphan ellipses, sentence-initial =I mean,= deletion, comma-bounded =like= clause fusion, =right? So…= filler chains, opener deletion that leaves lowercase starts, comma-before-pronoun fusion, imperative fusion, and comma-uppercase clause fusion.
+- Added hazard gates in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]] for =So…= / =So...= orphan ellipses, sentence-initial =I mean,= deletion, comma-bounded =like= clause fusion, =right? So…= filler chains, opener deletion that leaves lowercase starts, comma-before-pronoun fusion, imperative fusion, and comma-uppercase clause fusion.
 - Split compact and full reports so hazard-tagged candidates appear under =Hazard-Tagged / Not Applied= before applied high/medium-risk entries.
 - Kept the highest-friction gates profile-aware where the risk is specific to aggressive transcript cleanup, while still allowing shared mechanical hazards to protect conservative =whittle= from obvious clause-fusion candidates.
-- Added ERT coverage in [[file+emacs:/Users/jay/emacs/emacs-settings/tests/whittle-tests.el][tests/whittle-tests.el]] for the second Narratively failure shapes including =So… that's how I think about it=, =I mean, he looks...=, =magazines, like, I was=, =Emily, like, you=, =hey, like, outline=, and =published, right? So… My premise=.
+- Added ERT coverage in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/tests/whittle-tests.el][tests/whittle-tests.el]] for the second Narratively failure shapes including =So… that's how I think about it=, =I mean, he looks...=, =magazines, like, I was=, =Emily, like, you=, =hey, like, outline=, and =published, right? So… My premise=.
 
 * 2026-07-05: Apply partial Whittle cleanup inside hazard-tagged units
-- Reworked [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]] so the transcript report pipeline reverts only the pass that introduces a mechanical hazard, records that candidate edit as held back, and continues applying later safe passes in the same paragraph unit.
+- Reworked [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]] so the transcript report pipeline reverts only the pass that introduces a mechanical hazard, records that candidate edit as held back, and continues applying later safe passes in the same paragraph unit.
 - Split conservative filler removal into per-rule report passes so safe filler deletions such as =um= can still land even when a separate comma-bounded =like= deletion in the same unit is held back.
 - Updated compact and full reports to count held-back hazardous edits separately from changed/applied units. The =Hazard-Tagged / Not Applied= section now quotes the specific held-back candidate span rather than treating the whole paragraph as skipped.
 - Added ERT regressions proving =I mean, this is is a draft.= becomes =I mean, this is a draft.= while reporting the held-back =sentence-initial-i-mean= deletion, and proving safe =um= cleanup still lands beside a held-back =like-clause-fusion= candidate.
 
 * 2026-07-05: Protect held-back Whittle spans from later transcript passes
-- Strengthened [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]] so a hazardous candidate creates a protected source span for the rest of the paragraph-unit replay. Later passes that would touch that span or adjacent punctuation/case are held back instead of silently repairing across it.
+- Strengthened [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]] so a hazardous candidate creates a protected source span for the rest of the paragraph-unit replay. Later passes that would touch that span or adjacent punctuation/case are held back instead of silently repairing across it.
 - Added hazard detection for comma-bounded =I mean= clause fusion and for case normalization that would turn clause fragments into false sentence starts such as =part. Is really= or =documents. That I've created=.
 - Updated Codex report records with explicit outcomes: =held back and untouched=, =safe partial cleanup applied; hazardous span protected=, or =candidate skipped because protected-span replay could not be made offset-safe=.
 - Added ERT coverage for the latest Narratively scar shapes: =thinking I love=, =part. Is really=, leading orphan ellipses, =documents. That I've created=, =first of all don't=, =magazines I was=, and =right? … My premise=.
 
 * 2026-07-05: Add advisory Whittle output scar scan
-- Added a final-output scar scan to [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]] so report entries can flag suspicious applied-output artifacts such as orphan ellipses, suspicious case normalization, deleted comma/pronoun fusion, =like= clause fusion, and damaged =right? So…= transitions.
+- Added a final-output scar scan to [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]] so report entries can flag suspicious applied-output artifacts such as orphan ellipses, suspicious case normalization, deleted comma/pronoun fusion, =like= clause fusion, and damaged =right? So…= transitions.
 - Kept the scar scan advisory and report-only. It promotes affected applied entries to high-risk review and adds a =Suspicious Output Scar Scan= section, but it does not rewrite the transcript or override the protected-span hazard gates.
 - Updated compact and full Codex instructions so review order is now scar scan first, applied high/medium-risk changes second, and held-back candidates third. The report now explicitly says scars are suspicious rather than proof and that held-back candidate after text is not in the source.
 - Clarified summary labels with =Reported units=, =Applied units=, =Held-only units=, =Safe-partial units=, =Applied pass counts=, =Held-back hazard counts=, and =Scar counts=.
 - Added ERT coverage for direct scar detection, scar sections in compact/full reports, scar-driven high-risk promotion, and clean protected Narratively examples that should not produce scar entries.
-- Verified with =emacs --batch -Q -l tests/whittle-tests.el -f ert-run-tests-batch-and-exit=, =check-parens= on [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]] and [[file+emacs:/Users/jay/emacs/emacs-settings/tests/whittle-tests.el][tests/whittle-tests.el]], clean byte compilation of [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]], and =git diff --check=. A temp-buffer smoke test on [[file+emacs:/Users/jay/Dropbox/github/transcription/transcriptions/narratively-webinar-2026-04-22_transcript.org][the Narratively webinar transcript]] reported 78 review units, 34 applied units, 67 held-back hazardous edits, and 0 scar entries without editing the source file.
+- Verified with =emacs --batch -Q -l tests/whittle-tests.el -f ert-run-tests-batch-and-exit=, =check-parens= on [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]] and [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/tests/whittle-tests.el][tests/whittle-tests.el]], clean byte compilation of [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]], and =git diff --check=. A temp-buffer smoke test on [[file+emacs:/Users/jay/Dropbox/github/transcription/transcriptions/narratively-webinar-2026-04-22_transcript.org][the Narratively webinar transcript]] reported 78 review units, 34 applied units, 67 held-back hazardous edits, and 0 scar entries without editing the source file.
 
 * 2026-07-06: Make org-web-tools clean capture tolerate CloudFront 403s
 - Updated [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.org][shared-functions.org]] so Jay's clean org-web-tools wrappers use =jay/org-web-tools--url-as-readable-org= instead of the bare vendored fetch path. The new helper sends browser-style request headers, which fixes the TIFF CloudFront =403= that blocked curl's default =User-Agent=.
@@ -3105,20 +3161,20 @@ After any edit here, retangle with an explicit output path and re-run the corpus
 - Verified with =emacs --batch -Q -l tests/capture-cleanup-tests.el -f ert-run-tests-batch-and-exit=, the configured startup smoke test through =~/.emacs.d/init.el=, and a minimal real capture harness against [[https://tiff.net/press/accreditation][TIFF press accreditation]] that returned an 8,415-character Org entry with =failed=no=.
 
 * 2026-07-07: Harden =whittle= org protection and transcript defaults
-- Updated [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]] so org structural protection lives in the mutating passes, not only in the report/unit splitter. The new =whittle--org-protected-regions= layer protects property drawers, =#+= keyword/block delimiter lines, headings, and description-list metadata such as =- Links ::= from filler removal, duplicate collapse, false-start cleanup, line joining, punctuation cleanup, and case normalization.
+- Updated [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]] so org structural protection lives in the mutating passes, not only in the report/unit splitter. The new =whittle--org-protected-regions= layer protects property drawers, =#+= keyword/block delimiter lines, headings, and description-list metadata such as =- Links ::= from filler removal, duplicate collapse, false-start cleanup, line joining, punctuation cleanup, and case normalization.
 - Updated the report unit splitter to treat org structural lines as boundaries, so =whittle= / =whittle-transcript= reports and the raw =whittle-apply= / =whittle-transcript-apply= commands now share the same org-syntax safety rule.
 - Made transcript sentence-edge discourse deletion opt-in by defaulting =whittle/transcript-edge-filler-rules= to =nil=, and removed =so=, =well=, =ok/okay=, and =right= from the filler-chain alphabet. This preserves openings such as =So I think...= and transitions such as =right? So...= unless Jay explicitly customizes the rule list.
 - Tightened case normalization so abbreviations and ellipses do not trigger false capitalization after =vs.=, =e.g.=, =i.e.=, =P.S.=, =P.P.S.=, =...=, or related initials/titles, while preserving the intentional post-heading capitalization behavior.
 - Tightened duplicate-word cleanup with a positional guard: doubled words at sentence end, such as =makes you you.=, are preserved while ordinary stammers such as =you you have to go= still collapse.
 - Added generalized residue hazards/scars for cleanup that creates adjacent subject pronouns or a narrow stranded comma after a copula, without adding new exact transcript-string detectors.
-- Added ERT coverage in [[file+emacs:/Users/jay/emacs/emacs-settings/tests/whittle-tests.el][tests/whittle-tests.el]] for org protection across =whittle=, =whittle-apply=, =whittle-transcript-apply=, =whittle/remove-filler-words=, and =whittle/remove-duplicated-words=; source-block delimiter preservation; discourse-marker preservation; abbreviation/ellipsis case guards; post-heading capitalization; final-word emphasis repeats; and generalized residue holdback.
-- Verified with =emacs --batch -Q -L /Users/jay/emacs/emacs-settings -l /Users/jay/emacs/emacs-settings/tests/whittle-tests.el -f ert-run-tests-batch-and-exit=, =check-parens= on [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]] and [[file+emacs:/Users/jay/emacs/emacs-settings/tests/whittle-tests.el][tests/whittle-tests.el]], and clean byte compilation of [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]].
+- Added ERT coverage in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/tests/whittle-tests.el][tests/whittle-tests.el]] for org protection across =whittle=, =whittle-apply=, =whittle-transcript-apply=, =whittle/remove-filler-words=, and =whittle/remove-duplicated-words=; source-block delimiter preservation; discourse-marker preservation; abbreviation/ellipsis case guards; post-heading capitalization; final-word emphasis repeats; and generalized residue holdback.
+- Verified with =emacs --batch -Q -L /Users/jay/emacs/emacs-settings -l /Users/jay/emacs/emacs-settings/archive/whittle/tests/whittle-tests.el -f ert-run-tests-batch-and-exit=, =check-parens= on [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]] and [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/tests/whittle-tests.el][tests/whittle-tests.el]], and clean byte compilation of [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]].
 
 * 2026-07-07: Cache =whittle= org protection in raw apply paths
-- Fixed the performance regression from the first org-protection pass in [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]]. =whittle--org-protected-match-p= was recomputing =whittle--org-protected-regions= on every regex match, making raw whole-buffer commands quadratic on long transcripts.
+- Fixed the performance regression from the first org-protection pass in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]]. =whittle--org-protected-match-p= was recomputing =whittle--org-protected-regions= on every regex match, making raw whole-buffer commands quadratic on long transcripts.
 - Added marker-backed per-pass caching via =whittle--with-org-protected-regions= so protected spans still move correctly when earlier edits shift later org structural lines.
 - Added an explicit cache-active flag so a file with no org structural lines still uses the cached empty protection list instead of falling back to per-match rescans.
-- Added ERT coverage in [[file+emacs:/Users/jay/emacs/emacs-settings/tests/whittle-tests.el][tests/whittle-tests.el]] that counts structural-protection scans during a raw =whittle-transcript-apply= run and fails if it regresses to per-match scanning.
+- Added ERT coverage in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/tests/whittle-tests.el][tests/whittle-tests.el]] that counts structural-protection scans during a raw =whittle-transcript-apply= run and fails if it regresses to per-match scanning.
 - Verified the raw-path timing smoke after the fix: 100 lines =0.0183s=, 200 lines =0.0256s=, 400 lines =0.0550s=, 3000 lines =0.4043s= for =whittle-transcript-apply= in a clean batch Emacs process.
 
 * 2026-07-08: Document org-roam excluded archive behavior
@@ -3160,9 +3216,9 @@ After any edit here, retangle with an explicit output path and re-run the corpus
 - Retangled [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.el][shared-functions.el]] from the literate source and ran =check-parens= on the generated file.
 
 * 2026-07-30: Make Whittle Codex review conditional on saved-buffer state
-- Corrected the compact clipboard and full-report instructions in [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]]. Whittle edits the current Emacs buffer, which may or may not already be saved; the prior wording incorrectly presented the source file as already changed.
+- Corrected the compact clipboard and full-report instructions in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]]. Whittle edits the current Emacs buffer, which may or may not already be saved; the prior wording incorrectly presented the source file as already changed.
 - Codex now checks whether the reported applied changes are present in the on-disk source. It proceeds directly when they are present, and asks Jay to save and waits for confirmation only when they are absent or cannot be confirmed. The report explicitly forbids telling Jay to discard, revert, or avoid saving the Whittle changes.
-- Updated [[file+emacs:/Users/jay/emacs/emacs-settings/tests/whittle-tests.el][tests/whittle-tests.el]], [[file+emacs:/Users/jay/emacs/emacs-settings/docs/instructions.org][docs/instructions.org]], and [[file+emacs:/Users/jay/emacs/emacs-settings/docs/whittle-transcript-review-workflow-plan.org][the Whittle review workflow plan]] to preserve the conditional save-first protocol.
+- Updated [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/tests/whittle-tests.el][tests/whittle-tests.el]], [[file+emacs:/Users/jay/emacs/emacs-settings/docs/instructions.org][docs/instructions.org]], and [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/docs/whittle-transcript-review-workflow-plan.org][the Whittle review workflow plan]] to preserve the conditional save-first protocol.
 
 * 2026-08-08: Add the daily morning-pages command
 - Added =M-x morning-pages= to [[file+emacs:/Users/jay/emacs/emacs-settings/jay-org-roam-suite/jay-org-roam-extras.el][jay-org-roam-suite/jay-org-roam-extras.el]]. It opens or creates =morning-pages-YYYY-MM-DD.org= under [[file+emacs:/Users/jay/Dropbox/roam/morning-pages/][roam/morning-pages/]] with a timestamp Org-roam ID, creation metadata, the =morning-pages= filetag, a date heading, and a =Morning Pages= subheading.
@@ -3244,7 +3300,7 @@ Validation: loaded the new pinned-file entry into the running Emacs session and 
 * 2026-10-15 Whittle Prose Playground review fixes
 Removed default kind-of-like deletion and protected kind/sort-of comparisons from filler-chain cleanup. Duplicate cleanup now preserves dash boundaries and grammatical or emphatic repetitions of of, ever, and blah. Filler removal preserves commas before capitalized list items/restarts and after speech-introducing verbs. These changes address observed damage in the Prose Playground transcript; contextual Codex review remains necessary.
 
-Added regression coverage from the transcript and updated earlier tests that expected comparison deletion. All 47 Whittle ERT tests passed. Reloaded [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][whittle.el]] in the running Emacs session, removed the obsolete kind-of-like defaults from its already-bound rule list, and verified comparison/repetition/dash preservation in a temporary buffer. Existing unrelated working-tree edits were preserved.
+Added regression coverage from the transcript and updated earlier tests that expected comparison deletion. All 47 Whittle ERT tests passed. Reloaded [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][whittle.el]] in the running Emacs session, removed the obsolete kind-of-like defaults from its already-bound rule list, and verified comparison/repetition/dash preservation in a temporary buffer. Existing unrelated working-tree edits were preserved.
 
 * 2026-10-26 — Backblaze troubleshooting finder alias
 Added Backblaze troubleshooting to ~jay/org-roam-extra-find-files~ in [[file+emacs:/Users/jay/emacs/emacs-settings/jay-org-roam-suite/jay-org-roam-core.el][Org-roam core]], pointing to the [[file+emacs:/Users/jay/Dropbox/github/manifest/docs/backblaze-support-response-handoff-2026-10-26.org][Backblaze support and recovery handoff]]. Activated the entry in the running Emacs session; preserved existing aliases and unrelated edits.

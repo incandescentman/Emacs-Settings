@@ -310,52 +310,7 @@ Run =M-x ai-chat-cleanup= while visiting an exported AI-chat Org file. The comma
 
 *** Transcript Cleanup
 
-Use =M-x whittle= for safe everyday cleanup and =M-x whittle-transcript= when you're cleaning raw spoken transcripts. Both commands change the buffer and copy a compact Codex review report to the macOS clipboard via =pbcopy=, while saving the full report to =/tmp=.
-
-| Command                | Best For                                  | What It Does |
-|------------------------+-------------------------------------------+--------------|
-| =whittle=              | Light cleanup of prose or lightly messy text | Removes safer fillers, collapses duplicated words, fixes punctuation spacing, and copies a compact Codex report |
-| =whittle-transcript=   | Raw transcripts, dictated text, pasted captions | Joins mid-sentence line breaks, removes filler chains, strips safer sentence-edge fillers, collapses false starts, normalizes punctuation, fixes capitalization, and copies a compact Codex report |
-| =whittle-transcript-report= | Report-only transcript review | Copies the compact Codex report without changing the buffer |
-
-All three commands work on the active region if one is selected, otherwise on the whole buffer.
-
-=M-x whittle-apply= and =M-x whittle-transcript-apply= make exactly the same changes as =whittle= and =whittle-transcript= without writing or copying a report, so applying after a =whittle-transcript-report= dry run changes what that report previewed. Deleting a short comma-bearing fragment before an em-dash is off by default because it removes real clauses; set =whittle/collapse-em-dash-false-starts= to =t= to turn it on.
-
-*Conservative =whittle=*
-- Safe defaults for ordinary prose
-- Keeps legitimate phrases like =I like cats=
-- Cleans repeated words like =hello hello=
-- Fixes spacing such as =Hello , world= to =Hello, world=
-- Changes the buffer and copies a compact report Jay can paste into Codex for verification
-
-*Aggressive =whittle-transcript=*
-- Designed for transcript junk rather than polished prose
-- Removes filler chains like =um, uh, you know,=
-- Removes safer sentence-edge fillers like =So,=, =Well,=, and =you know=
-- Preserves or safety-gates discourse markers such as trailing =right?=, =So...=, =So…=, sentence-opening =I mean,=, and sentence-opening =Like=
-- Collapses false starts like =I was I was thinking= or =we were we were ready=
-- Joins awkward single newlines when the sentence clearly continues
-- Capitalizes sentence starts and lone =i=
-- Preserves some intentional repeats such as =go go= and =bye bye=
-- Changes the buffer and copies a compact report Jay can paste into Codex for verification and repair
-
-The clipboard report starts with a =Suspicious Output Scar Scan= section for applied-output artifacts such as orphan ellipses, fused clauses, or suspicious case normalization. Scar hits are advisory review flags, not automatic edits. The report then shows applied high- and medium-risk changes, followed by =Hazard-Tagged / Not Applied= candidate edits that were held back. High- and medium-risk excerpts use a small local window around the changed span so one risky filler word does not dump a whole paragraph. Low-risk changes are summarized, mechanical hazard tags and output scar tags are counted, hazardous candidate edits protect their surrounding spans while safe cleanup in the same paragraph still applies, and the full detailed report is saved under =/tmp=.
-
-Whittle changes the current Emacs buffer before it copies the Codex report, but the buffer may or may not already be saved. Codex first checks whether the source file on disk contains the reported applied changes. If it does, Codex proceeds without asking Jay to save again. If it does not, or Codex cannot confirm it, Codex tells Jay to save the buffer and waits for confirmation before reviewing or repairing the source. Codex must never tell Jay to discard, revert, or avoid saving the Whittle changes.
-
-*Example*
-
-Input:
-#+begin_example
-Um, the dog ran. well, i think
-this is fine
-#+end_example
-
-After =whittle-transcript=:
-#+begin_example
-The dog ran. I think this is fine
-#+end_example
+Ask Codex to “Whittle this transcript” using [[file+emacs:/Users/jay/Dropbox/github/transcription/docs/codex-transcript-cleanup-protocol.org][Whittle 2.0]]. The Emacs commands are retired.
 
 *** Prose Editing and Wrapping
 

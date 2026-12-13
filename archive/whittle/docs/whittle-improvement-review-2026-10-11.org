@@ -26,7 +26,7 @@ The remainder records the initial review, before Claude's implementation, the fo
 
 Start with two changes: disable the broad em-dash false-start deletion by default, and make ~whittle-transcript-apply~ use the same paragraph-based, guarded cleanup engine as ~whittle-transcript-report~ and ~whittle-transcript~. Keep the existing apply-plus-report workflow. Then tighten filler and duplicate removal, which also lose meaning in the guarded path.
 
-This is a review of [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][/Users/jay/emacs/emacs-settings/whittle.el]], not an implementation. No code changes were made.
+This is a review of [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el]], not an implementation. No code changes were made.
 
 * Evidence
 
@@ -54,7 +54,7 @@ Also preserve the newline before every structural Org line. The current protecte
 
 The rules beginning at line 29 remove surrounding commas or consume arbitrary whitespace and punctuation. In this transcript they produce ~You can it's very good~ and ~We're actually usually I always use~. Remove the filler only when its surrounding syntax remains intact; preserve clause punctuation and prohibit matches crossing paragraph or heading boundaries.
 
-Bare ~kind of like~ should not be an unconditional deletion: it can express comparison or approximation. The existing [[file+emacs:/Users/jay/emacs/emacs-settings/docs/whittle-transcript-review-workflow-plan.org][workflow plan]] already records this problem with an analogy about getting advice from a friend. Sentence-edge discourse markers are already disabled by default; apply the same contextual judgment here.
+Bare ~kind of like~ should not be an unconditional deletion: it can express comparison or approximation. The existing [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/docs/whittle-transcript-review-workflow-plan.org][workflow plan]] already records this problem with an analogy about getting advice from a friend. Sentence-edge discourse markers are already disabled by default; apply the same contextual judgment here.
 
 Use explicit horizontal spacing and deliberately selected punctuation for these rules. Emacs character classes can depend on the buffer's syntax table, another reason to test both actual Org buffers and the temporary buffers used by the report engine. See the [[https://www.gnu.org/software/emacs/manual/html_node/elisp/Char-Classes.html][GNU Emacs character-class documentation]].
 
@@ -74,7 +74,7 @@ As a follow-up, track individual replacements and their locations. The current h
 
 ** 6. Add regressions from this transcript
 
-Use the real failing passages in [[file+emacs:/Users/jay/emacs/emacs-settings/tests/whittle-tests.el][/Users/jay/emacs/emacs-settings/tests/whittle-tests.el]]. Assert preservation of names, the company list, dates, qualifications, rhetorical transitions, and the ordered speaker-heading sequence. Exercise preview followed by apply, every public mutating entry point, and both Org and temporary-buffer execution. Assert that ordinary filler and stutter cleanup still succeeds; making the command do nothing would not satisfy the purpose.
+Use the real failing passages in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/tests/whittle-tests.el][/Users/jay/emacs/emacs-settings/archive/whittle/tests/whittle-tests.el]]. Assert preservation of names, the company list, dates, qualifications, rhetorical transitions, and the ordered speaker-heading sequence. Exercise preview followed by apply, every public mutating entry point, and both Org and temporary-buffer execution. Assert that ordinary filler and stutter cleanup still succeeds; making the command do nothing would not satisfy the purpose.
 
 * Claude's three editorial suggestions
 

@@ -1,0 +1,125 @@
+* remove filler words
+Dev:
+https://chat.openai.com/share/a0491b12-f038-4ba7-aa2a-e8a94073d4a8
+
+Philosophy:
+[[https://help.descript.com/hc/en-us/articles/10164806394509-Removing-filler-words#h_01H8Y6XQ6N0WYCXKSKZRRDT0QD][Removing filler words – Descript Help]]
+
+"mmm"	"mmm"	"mmm"
+"um"	"um"	"um"
+"uh"	"uh"	"uh"
+"hm"	"hm"	"hm"
+ 	 	"but you know"
+ 	 	"I guess"
+ 	 	"I mean"
+ 	 	"I suppose"
+ 	 	"kind of"
+ 	 	"like"
+ 	 	"or something"
+ 	 	"so"
+ 	 	"sort of"
+ 	 	"well"
+ 	 	"you know"
+ 	 	"you know what I mean"
+ 	 	"you see"
+
+.............................................
+
+#+BEGIN_EXAMPLE emacs-lisp
+;; Configurable variable for filler word replacements.
+(defvar my-filler-word-replacements
+  ;; Each one is a full regex that accounts for punctuation/spaces:
+  '(("\\bkind of like\\b[[:punct:]]*\\s-*" . "")
+    ("\\byou know\\b[[:punct:]]*\\s-*"     . "")
+    ("\\bI mean\\b[[:punct:]]*\\s-*"       . "")
+    ;; ...
+    ("\\bok\\b" . "OK")
+    ("\\bOK\\b" . "OK")
+    ("\\b\\(um\\|umm\\|uh\\)\\b" . "")
+    (", right[.?!]\\b" . "."))
+  "A list of filler regex -> replacement pairs.")
+
+(defun remove-filler-words ()
+  "Remove filler words from the text and report what was removed."
+  (interactive)
+  (let ((counts (make-hash-table :test 'equal))
+        (report-string ""))
+    (save-excursion
+      (let ((case-fold-search t))  ; case-insensitive
+        (dolist (filler my-filler-word-replacements)
+          (goto-char (point-min))
+          (let ((count 0))
+            (while (re-search-forward (car filler) nil t)
+              (setq count (1+ count))
+              (replace-match (cdr filler)))
+            (when (> count 0)
+              (puthash (car filler) count counts))))))
+
+    (while (cleanup-doubled-punctuation))
+
+    ;; Construct the report string
+    (maphash
+     (lambda (key value)
+       (setq report-string
+             (concat report-string
+                     (format "Removed %d instances of %s.\n"
+                             value key))))
+     counts)
+    (if (string= report-string "")
+        (message "No filler words found.")
+      (message report-string))))
+
+(defun cleanup-doubled-punctuation ()
+  "Clean up doubled punctuation. Returns t if a replacement was made."
+  (let ((replaced nil))
+    (dolist (pair '((",," . ",")
+                    (".," . ".")
+                    (" , " . ", ")
+                    ("  " . " ")))
+      (goto-char (point-min))
+      (while (search-forward (car pair) nil t)
+        (replace-match (cdr pair))
+        (setq replaced t)))
+    replaced))
+
+(defconst duplicate-word-exclusions
+  '("that" "go" "no" "yes" "very" "really" "so" "chop" "please" "now" "stop" "sorry" "never" "ever" "more" "ha" "wait" "he" "oh" "help" "hi" "hello" "wow" "yum" "yo" "run" "bravo" "aha" "long" "always" "tap" "knock" "hurry" "bye" "love" "hate" "like" "way" "big" "best" "pretty" "well" "totally" "yeah" "blah")
+  "A list of words to exclude from duplicate removal.")
+
+(defun remove-duplicated-words ()
+  "Remove duplicated words, excluding certain grammatical duplicates.
+Performs case-insensitive matching to catch all variations."
+  (interactive)
+  (let ((removed-words (make-hash-table :test 'equal))
+        (report-string ""))
+    (save-excursion
+      (let ((case-fold-search t))  ; Enable case-insensitive matching
+        (goto-char (point-min))
+        (while (re-search-forward "\\b\\(\\w+\\)\\b\\s-+\\1\\b" nil t)
+          (let ((matched-word (match-string 1)))
+            (unless (member matched-word duplicate-word-exclusions)
+              (puthash matched-word (1+ (gethash matched-word removed-words 0)) removed-words)
+              (replace-match matched-word))))))
+    ;; Construct and display the report
+    (maphash (lambda (key value)
+               (setq report-string (concat report-string (format "\"%s\" %d times, " key value))))
+             removed-words)
+    (if (string= report-string "")
+        (message "No duplicated words removed.")
+      (message (concat "Removed duplicated words: " (substring report-string 0 -2) ".")))))
+
+(defalias 'remove-doubled-words 'remove-duplicated-words)
+
+(defun whittle ()
+  "Perform text cleanup by removing filler words and duplicated words.
+Note: The duplicate word removal is invoked only once to avoid redundancy."
+  (interactive)
+  (remove-filler-words)
+  (remove-duplicated-words))
+#+END_EXAMPLE
+
+The maintained implementation now lives in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el]].
+#+begin_src emacs-lisp
+(load-file "/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el")
+#+end_src
+

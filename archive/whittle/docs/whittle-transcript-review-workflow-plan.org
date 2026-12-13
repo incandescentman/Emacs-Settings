@@ -3,7 +3,7 @@
 * Whittle Transcript Review Workflow Plan
 
 ** Problem
-=whittle-transcript= in [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][/Users/jay/emacs/emacs-settings/whittle.el]] is useful, but risky when run as a blind cleanup pass on spoken transcripts.
+=whittle-transcript= in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el]] is useful, but risky when run as a blind cleanup pass on spoken transcripts.
 
 The core problem is that spoken filler can be syntactically or rhetorically necessary. Regex cleanup cannot reliably distinguish disposable filler from words that hold a sentence together.
 
@@ -286,12 +286,12 @@ Test cases:
 - Safe duplicate cleanup still works for cases the rule is meant to catch.
 - Report mode does not produce spurious unit-initial =case normalization= entries merely because a paragraph starts lowercase in a temp buffer.
 - =git -C /Users/jay/emacs/emacs-settings diff --check= passes.
-- Emacs batch load or =check-parens= passes for [[file+emacs:/Users/jay/emacs/emacs-settings/whittle.el][/Users/jay/emacs/emacs-settings/whittle.el]].
+- Emacs batch load or =check-parens= passes for [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el][/Users/jay/emacs/emacs-settings/archive/whittle/whittle.el]].
 
 ** Documentation
 Write this plan to:
 
-[[file+emacs:/Users/jay/emacs/emacs-settings/docs/whittle-transcript-review-workflow-plan.org][/Users/jay/emacs/emacs-settings/docs/whittle-transcript-review-workflow-plan.org]]
+[[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/docs/whittle-transcript-review-workflow-plan.org][/Users/jay/emacs/emacs-settings/archive/whittle/docs/whittle-transcript-review-workflow-plan.org]]
 
 When implemented, also update:
 - [[file+emacs:/Users/jay/emacs/emacs-settings/docs/work-log.org][/Users/jay/emacs/emacs-settings/docs/work-log.org]]
