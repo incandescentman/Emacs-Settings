@@ -1,6 +1,14 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-12-13 — Restore the capitalization shortcut
+
+~CC~   ~jay/enable-captain~
+     - Turn on Captain in the current buffer.
+
+~LL~   ~jay/disable-captain~
+     - Turn off Captain in the current buffer. Repeating the chord leaves it off.
+
 * 2026-12-13 — Optional book typography in Org
 
 Use ~M-x jay/org-book-mode~ in an Org buffer to turn the ETBembo style on or off. The [[file+emacs:/Users/jay/emacs/emacs-settings/org-visual-style.el][reading mode]] uses local face remapping and table overlays to avoid the original global preset settings. See [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.org::*Ricing][font and package sources]]. The [[file+emacs:/Users/jay/emacs/emacs-settings/archive/index.org][archive]] batch immediately before this change is commit ~7f3fe913~.

@@ -339,6 +339,14 @@ Notes:
 
 Org starts ~captain-mode~ as its sole capitalization mode and leaves ~auto-capitalize-mode~ off. Captain capitalizes the first word of a sentence when you finish the word with Space, punctuation, or Return. For example, type ~It seems. maybe~ and press Space to get ~It seems. Maybe~. Use ~M-x captain-mode~ to toggle capitalization in the current buffer.
 
+Type the uppercase letter twice quickly. Each chord affects only the current buffer. Repeating it keeps the same setting.
+
+~CC~   ~jay/enable-captain~
+    - Turn on automatic capitalization.
+
+~LL~   ~jay/disable-captain~
+    - Turn off automatic capitalization.
+
 Type mixed-case names such as ~iPhone~, ~eBay~, ~iOS~, and ~macOS~ with their usual capitals anywhere in the sentence. Typing ~iphone~ in lowercase still uses your saved correction to ~iPhone~.
 
 To split a sentence, type a period, question mark, or exclamation point over the comma. For example, ~He left, then Mark said~ becomes ~He left. Then Mark said~. Only the initial of a lowercase word changes. A word with a capital anywhere, such as ~CIA~, ~NVIDIA~, ~YouTube~, or ~iPhone~, keeps its spelling.

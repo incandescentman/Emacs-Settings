@@ -54,8 +54,20 @@
 (key-chord-define-global "YY" 'repeat-last-command)
 ;; (key-chord-define-global "yy" 'browse-kill-ring)
 (key-chord-define-global "WW" 'consult-git-grep)
-;; (key-chord-define-global "CC" 'turn-on-auto-capitalize-mode)
-;; (key-chord-define-global "LL" 'turn-off-auto-capitalize-mode)
+
+(defun jay/disable-captain ()
+  "Turn off automatic capitalization in the current buffer."
+  (interactive)
+  (when (bound-and-true-p captain-mode)
+    (captain-mode -1)))
+
+(defun jay/enable-captain ()
+  "Turn on automatic capitalization in the current buffer."
+  (interactive)
+  (captain-mode 1))
+
+(key-chord-define-global "LL" #'jay/disable-captain)
+(key-chord-define-global "CC" #'jay/enable-captain)
 
 ;; (key-chord-define-global "TT" 'titlecase-dwim)
 (key-chord-define-global "DD" 'bjm/ivy-dired-recent-dirs)
