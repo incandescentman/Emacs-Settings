@@ -133,7 +133,6 @@ This function should only modify configuration layer settings."
                                       ;; ido-hacks
                                       jinx
                                       js2-mode
-                                      key-seq
                                       ;; lister ;; (for delve)
                                       ;; magit
                                       markdown-mode
@@ -993,13 +992,14 @@ Put your configuration code here, except for variables that should be set
 before packages are loaded."
 
 ;;; --- Load local packages ---------------------------------------------------
-  ;; Load pomidor (pomodoro timer)
-  (add-to-list 'load-path (expand-file-name "pomidor" user-emacs-directory))
-  (require 'pomidor nil t)
-
   ;; Load org-web-tools (web content to org-mode)
-  (add-to-list 'load-path "/Users/jay/emacs/emacs-settings/org-web-tools-master/")
-  (require 'org-web-tools nil t)
+  ;; Package activation may have loaded the older ELPA build already.
+  (let* ((dir (expand-file-name "~/emacs/emacs-settings/org-web-tools-master/"))
+         (source (expand-file-name "org-web-tools.el" dir)))
+    (setq load-path (cons dir (delete dir load-path)))
+    (unless (and (fboundp 'org-web-tools--pandoc-option-probe)
+                 (equal (symbol-file 'org-web-tools--html-to-org-with-pandoc) source))
+      (load-file source)))
 
 ;;; --- macOS 15.5 deadlock workaround ----------------------------------------
   (when (eq system-type 'darwin)

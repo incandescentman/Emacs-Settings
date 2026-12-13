@@ -1,6 +1,12 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-12-13 — Archived inactive modules and themes
+
+The [[file+emacs:/Users/jay/emacs/emacs-settings/archive/index.org][archive index]] records the moves and restoration steps. Removed the stale Pomidor lookup and Key Seq package listing. Startup now prioritizes the local [[file+emacs:/Users/jay/emacs/emacs-settings/org-web-tools-master/org-web-tools.el][web capture library]] and loads it explicitly if the package manager supplied a different copy. This restores the Pandoc option probe. Superseded module listing in the project instructions on 2026-12-13 follows.
+
+- =org-yt.el= - YouTube link support
+
 * 2026-12-13 — Retired Emacs Whittle
 
 Moved the [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle/][Whittle package, tests and development notes]] out of startup. Both cleanup modes removed meaningful words. [[file+emacs:/Users/jay/Dropbox/github/transcription/docs/codex-transcript-cleanup-protocol.org][Whittle 2.0]] uses direct Codex cleanup.
@@ -1367,7 +1373,7 @@ After any edit here, retangle with an explicit output path and re-run the corpus
 - Scope discipline: this is still deliberately narrow. It does not touch buffer text, does not change paragraph indentation rules, and does not add a global scroll hook for unrelated buffers. It only keeps wrapped continuation indentation in sync for the visible part of prose buffers that opted into =adaptive-wrap=.
 
 * 2026-05-04: Add a reversible =adaptive-wrap= trial for prose buffers
-- Added =adaptive-wrap= to the live package manifests in [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs.d/init.el][spacemacs.d/init.el]] and [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs.d/jay/packages.el][spacemacs.d/jay/packages.el]], and removed it from the excluded-package lists so Spacemacs can install it normally.
+- Added =adaptive-wrap= to the live package manifests in [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs.d/init.el][spacemacs.d/init.el]] and [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/spacemacs.d/jay/packages.el][spacemacs.d/jay/packages.el]], and removed it from the excluded-package lists so Spacemacs can install it normally.
 - Wired a narrow sync helper, =jay/sync-adaptive-wrap-prefix-mode=, into [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.org][shared-functions.org]]. The helper follows =visual-line-mode= but only in =text-mode=-derived buffers, so Org / Markdown / Message-style prose gets wrapped continuation-line indentation while Olivetti-enabled programming and utility buffers stay unchanged.
 - Why this shape: the experiment is deliberately low-risk. It layers onto the existing =visual-line-mode= behavior instead of replacing it, and it avoids a global =visual-line-mode-hook= rule that would have spilled into every Olivetti buffer in this config.
 - Rollback path: remove =adaptive-wrap= from the package manifests again and delete the helper + =use-package adaptive-wrap= block from [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.org][shared-functions.org]].
@@ -1424,7 +1430,7 @@ After any edit here, retangle with an explicit output path and re-run the corpus
 - Replaced the live =darkroom= wiring in [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.org][shared-functions.org]] with the earlier =olivetti= setup: the old auto-enable hooks, =olivetti-body-width= at =80=, and =org-tags-column= at =40= are back.
 - Restored the older Olivetti-specific helpers in [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.org][shared-functions.org]] too: =poet-mode= again turns on =olivetti-mode=, =wide-screen= again sets =olivetti-body-width= to =72=, =org-panes-check-olivetti= again temporarily drops Olivetti while =org-panes= resizes windows, the split-window auto-toggle hook is back, and =olivetti-global-mode= is again the global bootstrap while still skipping =dired-mode=.
 - Put the old Olivetti keybindings back in [[file+emacs:/Users/jay/emacs/emacs-settings/keys.el][keys.el]]: =s-k o l= / =] ol= now call =olivetti-mode= again, while =s-k o e= and =s-_= again call =olivetti-expand= and =olivetti-shrink=.
-- Swapped the package manifests in [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs.d/init.el][spacemacs.d/init.el]] and [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs.d/jay/packages.el][spacemacs.d/jay/packages.el]] back from =darkroom= to =olivetti= and restored the Dired guardrail so =jay-dired-center-mode= turns Olivetti off before applying Dired-specific margins.
+- Swapped the package manifests in [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs.d/init.el][spacemacs.d/init.el]] and [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/spacemacs.d/jay/packages.el][spacemacs.d/jay/packages.el]] back from =darkroom= to =olivetti= and restored the Dired guardrail so =jay-dired-center-mode= turns Olivetti off before applying Dired-specific margins.
 - Removed the Darkroom guide from [[file+emacs:/Users/jay/emacs/emacs-settings/CLAUDE.org][CLAUDE.org]] and [[file+emacs:/Users/jay/emacs/emacs-settings/docs/instructions.org][docs/instructions.org]], and deleted [[file+emacs:/Users/jay/emacs/emacs-settings/docs/darkroom-mode-guide.org][docs/darkroom-mode-guide.org]] so the repo no longer documents Darkroom as the active writing setup.
 
 * 2026-05-03: Make =s-k u p= Org-aware so drawers keep their line breaks
@@ -1958,7 +1964,7 @@ After any edit here, retangle with an explicit output path and re-run the corpus
 - Kept the generic minibuffer abbrev disable/restore behavior in place.
 
 * 2026-04-17: Stop loading ivy-smex at startup
-- Removed the [[file+emacs:/Users/jay/emacs/emacs-settings/ivy-smex.el][ivy-smex.el]] load from [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs-new-config.el][spacemacs-new-config.el]] after Jay confirmed he does not care about distinct Smex behavior.
+- Removed the [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/ivy-smex.el][ivy-smex.el]] load from [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs-new-config.el][spacemacs-new-config.el]] after Jay confirmed he does not care about distinct Smex behavior.
 - Left =amx= in place as the live command-palette path.
 - Recorded the new state in [[file+emacs:/Users/jay/emacs/emacs-settings/docs/completion-modernization-plan.org][docs/completion-modernization-plan.org]] and left follow-up cleanup of residual =smex= variables for later.
 
@@ -1979,7 +1985,7 @@ After any edit here, retangle with an explicit output path and re-run the corpus
 
 * 2026-04-17: Add amx vs ivy-smex audit to modernization plan
 - Added a dedicated =amx= vs =ivy-smex= audit to [[file+emacs:/Users/jay/emacs/emacs-settings/docs/completion-modernization-plan.org][docs/completion-modernization-plan.org]].
-- Main finding: =amx= is now the clearly live command-palette surface (direct bindings in [[file+emacs:/Users/jay/emacs/emacs-settings/keys.el][keys.el]] and [[file+emacs:/Users/jay/emacs/emacs-settings/prelude-key-chord.el][prelude-key-chord.el]]), while [[file+emacs:/Users/jay/emacs/emacs-settings/ivy-smex.el][ivy-smex.el]] still loads but looks more like a future cleanup candidate than a first-class preferred path.
+- Main finding: =amx= is now the clearly live command-palette surface (direct bindings in [[file+emacs:/Users/jay/emacs/emacs-settings/keys.el][keys.el]] and [[file+emacs:/Users/jay/emacs/emacs-settings/prelude-key-chord.el][prelude-key-chord.el]]), while [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/ivy-smex.el][ivy-smex.el]] still loads but looks more like a future cleanup candidate than a first-class preferred path.
 - Recorded the safe conclusion: do not remove =ivy-smex.el= yet, but treat it as a likely later cleanup once Jay confirms no distinct Smex behavior is still wanted.
 
 * 2026-04-17: Replace remaining Helm key-chords with modern commands
@@ -1994,7 +2000,7 @@ After any edit here, retangle with an explicit output path and re-run the corpus
 
 * 2026-04-17: Add helm conflict audit to modernization plan
 - Added a dedicated =helm= conflict audit to [[file+emacs:/Users/jay/emacs/emacs-settings/docs/completion-modernization-plan.org][docs/completion-modernization-plan.org]].
-- Main finding: [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs.d/init.el][spacemacs.d/init.el]] excludes =helm=, but [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs.d/jay/packages.el][spacemacs.d/jay/packages.el]] and [[file+emacs:/Users/jay/emacs/emacs-settings/prelude-key-chord.el][prelude-key-chord.el]] still rely on Helm commands and bindings.
+- Main finding: [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs.d/init.el][spacemacs.d/init.el]] excludes =helm=, but [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/spacemacs.d/jay/packages.el][spacemacs.d/jay/packages.el]] and [[file+emacs:/Users/jay/emacs/emacs-settings/prelude-key-chord.el][prelude-key-chord.el]] still rely on Helm commands and bindings.
 - Conclusion recorded for future work: do not remove Helm yet; first decide whether =helm-imenu= and =helm-M-x= are still preferred or should be replaced with modern equivalents.
 
 * 2026-04-17: Record completion overlap audit in modernization plan
@@ -2499,7 +2505,7 @@ After any edit here, retangle with an explicit output path and re-run the corpus
 - Added Org-version-safe inline image preview helper in [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.org][shared-functions.org]]:
   - New =jay/org-preview-inline-images= uses =org-link-preview= on Org 9.8+, falls back to =org-display-inline-images= / =org-toggle-inline-images= on older Org.
   - Updated =org-show-inline-images= and clipboard image insertion to use the helper.
-- Updated [[file+emacs:/Users/jay/emacs/emacs-settings/org-yt.el][org-yt.el]] for dual compatibility:
+- Updated [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/org-yt.el][org-yt.el]] for dual compatibility:
   - Keeps new =:preview= path for Org 9.8+
   - Adds fallback advice for =org-display-inline-images= when =org-link-preview= is unavailable (current runtime Org 9.6.x).
   - Unified link registration through =org-yt-url-protocol=.
@@ -3016,10 +3022,10 @@ After any edit here, retangle with an explicit output path and re-run the corpus
 - Retangled [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.el][shared-functions.el]] from the literate source and re-ran =check-parens= on the generated file afterward.
 
 * 2026-04-27: Add =dired-narrow= as a minimal second Dired checkpoint
-- Updated [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs.d/jay/packages.el][spacemacs.d/jay/packages.el]] to include =dired-narrow= in the Jay layer package list and initialize it with a Dired-local keybinding on =/=.
+- Updated [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/spacemacs.d/jay/packages.el][spacemacs.d/jay/packages.el]] to include =dired-narrow= in the Jay layer package list and initialize it with a Dired-local keybinding on =/=.
 - Kept the change intentionally small: no removals, no related Dired package cleanup, and no further Dired behavior changes beyond the live-filter command itself.
-- Ran a structural =check-parens= pass on [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs.d/jay/packages.el][spacemacs.d/jay/packages.el]] after editing.
-- Added a first-line =lexical-binding= header to [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs.d/jay/packages.el][spacemacs.d/jay/packages.el]] after the repo's pre-commit hook rejected the file without one.
+- Ran a structural =check-parens= pass on [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/spacemacs.d/jay/packages.el][spacemacs.d/jay/packages.el]] after editing.
+- Added a first-line =lexical-binding= header to [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/spacemacs.d/jay/packages.el][spacemacs.d/jay/packages.el]] after the repo's pre-commit hook rejected the file without one.
 
 * 2026-04-27: Keep Dired buffers out of =buffer-stack-up= / =buffer-stack-down=
 - Updated the custom =buffer-stack-filter-regexp= in [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.org][shared-functions.org]] so buffers derived from =dired-mode= are skipped by buffer-stack navigation based on major mode, not on name heuristics.
@@ -3064,7 +3070,7 @@ After any edit here, retangle with an explicit output path and re-run the corpus
 - Added a Jay-specific fixed-width darkroom margin helper (=jay/darkroom-body-width= defaults to 80 columns) and set =darkroom-text-scale-increase= to 0 so the swap preserves the existing text size instead of silently enlarging it.
 - Switched the writing-mode hooks to =darkroom-tentative-mode= for =org-mode=, =markdown-mode=, =text-mode=, =message-mode=, =fountain-mode=, and =poetry-mode= so single-window writing enters darkroom automatically and split windows exit it automatically.
 - Updated [[file+emacs:/Users/jay/emacs/emacs-settings/keys.el][keys.el]] so the old Olivetti shortcuts now drive darkroom: =s-k o l= / =] ol= toggle the view, =s-k o e= widens margins, and =s-_= narrows them.
-- Removed the stale Olivetti-specific split/global helper blocks, updated =poet-mode= and =wide-screen= to use darkroom state instead, and swapped the package manifest entries in [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs.d/init.el][spacemacs.d/init.el]] and [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs.d/jay/packages.el][spacemacs.d/jay/packages.el]] from =olivetti= to =darkroom=.
+- Removed the stale Olivetti-specific split/global helper blocks, updated =poet-mode= and =wide-screen= to use darkroom state instead, and swapped the package manifest entries in [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs.d/init.el][spacemacs.d/init.el]] and [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/spacemacs.d/jay/packages.el][spacemacs.d/jay/packages.el]] from =olivetti= to =darkroom=.
 - Verified the live startup path with a disposable named daemon: the resulting session had =darkroom-tentative-mode= on both =org-mode-hook= and =text-mode-hook=, and a fresh Org buffer entered tentative darkroom mode with =visual-line-mode= enabled.
 - Added [[file+emacs:/Users/jay/emacs/emacs-settings/docs/darkroom-mode-guide.org][docs/darkroom-mode-guide.org]] as a practical evaluation guide covering what Darkroom actually changes, how this repo currently wires it, which settings are worth experimenting with, and what signals point toward keeping it or reverting to Olivetti.
 - Added the new Darkroom guide to the repo's documentation indexes in [[file+emacs:/Users/jay/emacs/emacs-settings/CLAUDE.org][CLAUDE.org]] and [[file+emacs:/Users/jay/emacs/emacs-settings/docs/instructions.org][docs/instructions.org]] so future sessions can find it quickly.

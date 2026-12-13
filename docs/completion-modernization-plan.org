@@ -22,7 +22,7 @@ That means the preferred direction remains:
 * Completed Now
 
 - Switched [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs.d/init.el][📄 /Users/jay/emacs/emacs-settings/spacemacs.d/init.el]] from =all-the-icons= to =nerd-icons= via =dotspacemacs-default-icons-font=.
-- Stopped loading [[file+emacs:/Users/jay/emacs/emacs-settings/ivy-smex.el][📄 /Users/jay/emacs/emacs-settings/ivy-smex.el]] from [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs-new-config.el][📄 /Users/jay/emacs/emacs-settings/spacemacs-new-config.el]] after Jay confirmed he does not care about distinct Smex behavior.
+- Stopped loading [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/ivy-smex.el][📄 /Users/jay/emacs/emacs-settings/archive/2026-12-13/ivy-smex.el]] from [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs-new-config.el][📄 /Users/jay/emacs/emacs-settings/spacemacs-new-config.el]] after Jay confirmed he does not care about distinct Smex behavior.
 - Removed the clearly stale residual =smex= config from [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.org][📄 /Users/jay/emacs/emacs-settings/shared-functions.org]] and [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs.d/init.el][📄 /Users/jay/emacs/emacs-settings/spacemacs.d/init.el]].
 - Modernized the most visible key-chords:
   - =KK= → =consult-imenu=
@@ -68,7 +68,7 @@ The current =helm= situation is not cleanly unified.
 ** What is contradictory
 
 - [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs.d/init.el][📄 /Users/jay/emacs/emacs-settings/spacemacs.d/init.el]] excludes =helm= in =dotspacemacs-excluded-packages=.
-- But [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs.d/jay/packages.el][📄 /Users/jay/emacs/emacs-settings/spacemacs.d/jay/packages.el]] still lists =helm= and =helm-cmd-t= in the custom Jay layer.
+- But [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/spacemacs.d/jay/packages.el][📄 /Users/jay/emacs/emacs-settings/archive/2026-12-13/spacemacs.d/jay/packages.el]] still lists =helm= and =helm-cmd-t= in the custom Jay layer.
 - [[file+emacs:/Users/jay/emacs/emacs-settings/prelude-key-chord.el][📄 /Users/jay/emacs/emacs-settings/prelude-key-chord.el]] still binds live key-chords to =helm-imenu= and =helm-M-x=.
 
 So the present state is neither "Helm removed" nor "Helm intentionally first-class".
@@ -77,7 +77,7 @@ So the present state is neither "Helm removed" nor "Helm intentionally first-cla
 
 - =KK= is now bound to =consult-imenu= in [[file+emacs:/Users/jay/emacs/emacs-settings/prelude-key-chord.el][📄 /Users/jay/emacs/emacs-settings/prelude-key-chord.el]].
 - =XX= is now bound to =amx= in [[file+emacs:/Users/jay/emacs/emacs-settings/prelude-key-chord.el][📄 /Users/jay/emacs/emacs-settings/prelude-key-chord.el]].
-- The Jay layer still initializes =helm-cmd-t= in [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs.d/jay/packages.el][📄 /Users/jay/emacs/emacs-settings/spacemacs.d/jay/packages.el]].
+- The Jay layer still initializes =helm-cmd-t= in [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/spacemacs.d/jay/packages.el][📄 /Users/jay/emacs/emacs-settings/archive/2026-12-13/spacemacs.d/jay/packages.el]].
 - Helm packages are still physically installed in =/Users/jay/.emacs.d/elpa/=, so stale references may continue to appear to work depending on load order.
 
 ** Why this matters
@@ -114,7 +114,7 @@ The current command-selection setup has two overlapping ranking/history systems.
 - [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.org][📄 /Users/jay/emacs/emacs-settings/shared-functions.org]] enables =amx= and turns on =amx-mode=.
 - [[file+emacs:/Users/jay/emacs/emacs-settings/keys.el][📄 /Users/jay/emacs/emacs-settings/keys.el]] binds ~=~ to =amx=.
 - [[file+emacs:/Users/jay/emacs/emacs-settings/prelude-key-chord.el][📄 /Users/jay/emacs/emacs-settings/prelude-key-chord.el]] now binds =XX= to =amx=.
-- Before this cleanup, [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs-new-config.el][📄 /Users/jay/emacs/emacs-settings/spacemacs-new-config.el]] loaded [[file+emacs:/Users/jay/emacs/emacs-settings/ivy-smex.el][📄 /Users/jay/emacs/emacs-settings/ivy-smex.el]].
+- Before this cleanup, [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs-new-config.el][📄 /Users/jay/emacs/emacs-settings/spacemacs-new-config.el]] loaded [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/ivy-smex.el][📄 /Users/jay/emacs/emacs-settings/archive/2026-12-13/ivy-smex.el]].
 - [[file+emacs:/Users/jay/emacs/emacs-settings/spacemacs.d/init.el][📄 /Users/jay/emacs/emacs-settings/spacemacs.d/init.el]] still carries a =smex-save-file= custom setting.
 
 ** What this means

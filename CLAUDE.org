@@ -61,7 +61,7 @@ The following documentation files provide detailed information about various asp
 - =jay-org-roam-suite/= - *Core Architecture*: Modular Org Roam system (Core, Profiles, Templates, plus =jay-org-roam-extras.el= sidecar)
 - =goals-agenda.org= / =goals-agenda.el= - Dynamic org-agenda config (journal + projects + leads)
 - =jay-goals-system.el= - Goals workflow (rep counter, anti-stall, revenue block)
-- =org-yt.el= - YouTube link support
+- =shared-functions.org= - YouTube link support. See [[file+emacs:/Users/jay/emacs/emacs-settings/archive/index.org][the archive and restoration guide]] for retired modules.
 - =org-visual-style.el= - Visual enhancements for org-mode
 
 - [[file+emacs:/Users/jay/emacs/emacs-settings/timeline/][Timeline]] - Calendar over the shared Timeless Markdown diary, with read-only Org itinerary and Upcoming views; ~s-k c c~ captures globally.

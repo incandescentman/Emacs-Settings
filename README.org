@@ -34,7 +34,7 @@ This is a sophisticated Emacs configuration that uses Spacemacs as its foundatio
 *** Org-Mode & Knowledge Management
 - [[file:jay-org-roam-suite/][jay-org-roam-suite/]] - **Core Architecture**: Modular Org Roam system (Core, Profiles, Templates, plus extras sidecar)
 - [[file:jay-org-roam-suite/jay-org-roam-extras.el][jay-org-roam-extras.el]] - User-facing Org-roam helpers (UI, backlink navigation, refile chooser, parser diagnostics)
-- [[file:org-yt.el][org-yt.el]] - YouTube link support
+- [[file:shared-functions.org][Shared Functions]] - YouTube link support. See the [[file:archive/index.org][archive and restoration guide]] for retired modules.
 - [[file:org-visual-style.el][org-visual-style.el]] - Visual enhancements for org-mode
 
 *** Publishing & Export

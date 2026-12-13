@@ -1,0 +1,47 @@
+#+title: Emacs archive and restoration guide
+
+* How to restore an item
+
+The entries below cover retirements beginning December 13, 2026. The archive mirrors the original relative paths under [[file+emacs:/Users/jay/emacs/emacs-settings/][the configuration root]]. Move just the selected file or directory back to its original location after checking that nothing newer occupies it. Repoint its links. Git ignores new archive paths by default, so explicitly track any moved source. Check startup with ~scripts/emacs_smoke_test.sh --full-init~ and verify the restored command in Emacs.
+
+* Whittle — December 13, 2026
+
+Both cleanup profiles removed meaningful words. [[file+emacs:/Users/jay/emacs/emacs-settings/archive/whittle][archive/whittle]] contains the source, tests and review notes. The local compiled copy is obsolete. Recompile from source if needed.
+
+For the complete rollback, review ~git show 8a6670c6~ and use ~git revert --no-commit 8a6670c6~ in a clean checkout. That reverses the moves and restores both startup references. Inspect the changes before committing. The last active version is ~ce35a20d~. Regenerate the shared functions module and check startup. The separate transcription project still uses [[file+emacs:/Users/jay/Dropbox/github/transcription/docs/codex-transcript-cleanup-protocol.org][Whittle 2.0]].
+
+* Other modules — December 13, 2026
+
+The paths below are relative to the configuration root. The last pre-move commit is ~8a6670c6~. Moving a file back restores its former availability. Several had no active command before retirement.
+
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/ivy-smex.el][archive/2026-12-13/ivy-smex.el]] → ~ivy-smex.el~. Amx handles M-x. Load the old Smex implementation explicitly to try it.
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/pomidor][archive/2026-12-13/pomidor]] → ~pomidor~. The separate timer package was unreachable. The writing shortcut calls pomodoro-start. To use this package again, add its restored directory to load-path and require pomidor.
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/org-yt.el][archive/2026-12-13/org-yt.el]] → ~org-yt.el~. The active yt link handler opens and exports videos independently. Require org-yt only if restoring thumbnail previews.
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/dired+.el][archive/2026-12-13/dired+.el]] → ~dired+.el~. The disabled Jay layer was its only configured consumer. Restore with the layer if needed.
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/spacemacs.d/jay][archive/2026-12-13/spacemacs.d/jay]] → ~spacemacs.d/jay~. Spacemacs did not enable this layer. Review its package list before adding jay to the enabled layers.
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/key-seq.el][archive/2026-12-13/key-seq.el]] → ~key-seq.el~. No configured binding used this library. Restore the key-seq package entry in dotspacemacs-additional-packages if needed.
+
+* Themes — December 13, 2026
+
+These files had no active loader. The Cyberpunk Emacs Live variant also failed to enable. Restore any required support files with the selected theme. For a named theme, load its source and enable the symbol declared by ~deftheme~.
+
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/jay-custom-color-themes/brin-theme.el][archive/2026-12-13/jay-custom-color-themes/brin-theme.el]] → ~jay-custom-color-themes/brin-theme.el~
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/jay-custom-color-themes/cyberpunk-emacs-live-version.el][archive/2026-12-13/jay-custom-color-themes/cyberpunk-emacs-live-version.el]] → ~jay-custom-color-themes/cyberpunk-emacs-live-version.el~
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/jay-custom-color-themes/dorsey-theme.el][archive/2026-12-13/jay-custom-color-themes/dorsey-theme.el]] → ~jay-custom-color-themes/dorsey-theme.el~
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/jay-custom-color-themes/fall-colors-wilson-theme.el][archive/2026-12-13/jay-custom-color-themes/fall-colors-wilson-theme.el]] → ~jay-custom-color-themes/fall-colors-wilson-theme.el~
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/jay-custom-color-themes/graham-theme.el][archive/2026-12-13/jay-custom-color-themes/graham-theme.el]] → ~jay-custom-color-themes/graham-theme.el~
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/jay-custom-color-themes/granger-theme.el][archive/2026-12-13/jay-custom-color-themes/granger-theme.el]] → ~jay-custom-color-themes/granger-theme.el~
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/jay-custom-color-themes/hickey-theme.el][archive/2026-12-13/jay-custom-color-themes/hickey-theme.el]] → ~jay-custom-color-themes/hickey-theme.el~
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/jay-custom-color-themes/leuven-jay.el][archive/2026-12-13/jay-custom-color-themes/leuven-jay.el]] → ~jay-custom-color-themes/leuven-jay.el~
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/jay-custom-color-themes/matrix.el][archive/2026-12-13/jay-custom-color-themes/matrix.el]] → ~jay-custom-color-themes/matrix.el~
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/jay-custom-color-themes/mccarthy-theme.el][archive/2026-12-13/jay-custom-color-themes/mccarthy-theme.el]] → ~jay-custom-color-themes/mccarthy-theme.el~
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/jay-custom-color-themes/odersky-theme.el][archive/2026-12-13/jay-custom-color-themes/odersky-theme.el]] → ~jay-custom-color-themes/odersky-theme.el~
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/jay-custom-color-themes/ritchie-theme.el][archive/2026-12-13/jay-custom-color-themes/ritchie-theme.el]] → ~jay-custom-color-themes/ritchie-theme.el~
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/jay-custom-color-themes/solarized-jay.el][archive/2026-12-13/jay-custom-color-themes/solarized-jay.el]] → ~jay-custom-color-themes/solarized-jay.el~
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/jay-custom-color-themes/spolsky-jay.el][archive/2026-12-13/jay-custom-color-themes/spolsky-jay.el]] → ~jay-custom-color-themes/spolsky-jay.el~
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/jay-custom-color-themes/sublime-text-spolsky-theme.el][archive/2026-12-13/jay-custom-color-themes/sublime-text-spolsky-theme.el]] → ~jay-custom-color-themes/sublime-text-spolsky-theme.el~
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/jay-custom-color-themes/sublime-themes-autoloads.el][archive/2026-12-13/jay-custom-color-themes/sublime-themes-autoloads.el]] → ~jay-custom-color-themes/sublime-themes-autoloads.el~
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/jay-custom-color-themes/sublime-themes-pkg.el][archive/2026-12-13/jay-custom-color-themes/sublime-themes-pkg.el]] → ~jay-custom-color-themes/sublime-themes-pkg.el~
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/jay-custom-color-themes/sublime-themes.el][archive/2026-12-13/jay-custom-color-themes/sublime-themes.el]] → ~jay-custom-color-themes/sublime-themes.el~
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/jay-custom-color-themes/whiteboard-theme.el][archive/2026-12-13/jay-custom-color-themes/whiteboard-theme.el]] → ~jay-custom-color-themes/whiteboard-theme.el~
+- [[file+emacs:/Users/jay/emacs/emacs-settings/archive/2026-12-13/jay-custom-color-themes/zenburn-jay.el][archive/2026-12-13/jay-custom-color-themes/zenburn-jay.el]] → ~jay-custom-color-themes/zenburn-jay.el~
