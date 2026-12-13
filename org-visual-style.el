@@ -192,6 +192,107 @@ Each entry is a cons cell (NAME . (FN1 FN2 ...)), where each FN is an enable fun
   (setq jay/org-visual-enabled-features '())
   (message "All Org visual enhancements have been reverted."))
 
+
+;; The original presets above change shared faces and hooks. This reading
+;; mode keeps all changes local and leaves source characters untouched.
+(require 'face-remap)
+
+(defvar-local jay/org-book--faces nil)
+(defvar-local jay/org-book--restore-hl nil)
+(declare-function org-pretty-table-propertize-region "org-pretty-table")
+
+(defun jay/org-book--tables (beg end)
+  "Render table rules in BEG to END without advising org-table-align."
+  (save-match-data
+    (save-excursion
+      (goto-char beg)
+      (beginning-of-line)
+      (let ((start (point)))
+        (goto-char end)
+        (setq end (line-end-position))
+        (remove-overlays start end 'jay-org-book t)
+        (goto-char start)
+        (while (re-search-forward "^[ \t]*|" end t)
+          (let ((left (line-beginning-position))
+                (right (line-end-position)))
+            (when (org-at-table-p)
+              ;; Use a disposable string for glyphs. Removing the package's
+              ;; display properties directly would also erase link displays.
+              (let* ((from (save-excursion (forward-line -1) (point)))
+                     (to (save-excursion (forward-line 2) (point)))
+                     (text (buffer-substring-no-properties from to))
+                     (glyphs
+                      (with-temp-buffer
+                        (insert text)
+                        (org-pretty-table-propertize-region
+                         (1+ (- left from)) (1+ (- right from)))
+                        (buffer-string))))
+                (let ((i (- left from)) (limit (- right from)))
+                  (while (< i limit)
+                    (let ((next (next-single-property-change i 'display glyphs limit))
+                          (glyph (get-text-property i 'display glyphs)))
+                      (when glyph
+                        (let ((ov (make-overlay (+ from i) (+ from next))))
+                          (overlay-put ov 'jay-org-book t)
+                          (overlay-put ov 'evaporate t)
+                          (overlay-put ov 'display glyph)
+                          ;; In a source-aligned table, hidden markup narrows
+                          ;; the cell. Put its width back before the divider.
+                          (when (and (equal glyph "│") (> (+ from i) left))
+                            (save-excursion
+                              (goto-char (+ from i))
+                              (let ((bar (point)) (col (current-column)))
+                                (when (and (re-search-backward "|" left t)
+                                           (save-excursion
+                                             (goto-char (org-table-begin))
+                                             (move-to-column col)
+                                             (looking-at-p "[|+]")))
+                                  (let ((hidden 0))
+                                    (while (< (point) bar)
+                                      (when (invisible-p (point))
+                                        (setq hidden (1+ hidden)))
+                                      (forward-char))
+                                    (when (> hidden 0)
+                                      (overlay-put ov 'before-string
+                                                   (propertize (make-string hidden 32)
+                                                               'face 'org-table))))))))))
+                      (setq i next))))))))))))
+
+(defun jay/org-book--reset ()
+  (jit-lock-unregister #'jay/org-book--tables)
+  (save-restriction
+    (widen)
+    (remove-overlays (point-min) (point-max) 'jay-org-book t))
+  (mapc #'face-remap-remove-relative jay/org-book--faces)
+  (setq jay/org-book--faces nil)
+  (when jay/org-book--restore-hl (hl-line-mode 1))
+  (setq jay/org-book--restore-hl nil)
+  (remove-hook 'change-major-mode-hook #'jay/org-book--reset t))
+
+;;;###autoload
+(define-minor-mode jay/org-book-mode
+  "Toggle the 18-point ETBembo reading style in this Org buffer."
+  :lighter " Book"
+  (cond
+   ((not jay/org-book-mode) (jay/org-book--reset))
+   ((not (derived-mode-p 'org-mode))
+    (setq jay/org-book-mode nil)
+    (user-error "Open an Org buffer first"))
+   ((not (find-font (font-spec :name "ETBembo-18")))
+    (setq jay/org-book-mode nil)
+    (user-error "Install ET Book Roman Old Style Figures first"))
+   ((not jay/org-book--faces)
+    (require 'org-pretty-table)
+    (setq jay/org-book--restore-hl (bound-and-true-p hl-line-mode))
+    (when jay/org-book--restore-hl (hl-line-mode -1))
+    (push (face-remap-add-relative 'default :family "ETBembo" :height 180) jay/org-book--faces)
+    (dolist (face '(org-table org-code org-verbatim org-block))
+      (push (face-remap-add-relative face :family "Monaco" :height 180)
+            jay/org-book--faces))
+    (add-hook 'change-major-mode-hook #'jay/org-book--reset nil t)
+    (jit-lock-register #'jay/org-book--tables)))
+  (font-lock-flush))
+
 (provide 'org-visual-style)
 
 ;;; org-visual-style.el ends here

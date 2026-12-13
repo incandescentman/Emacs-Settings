@@ -6889,9 +6889,11 @@ removed an empty bullet line.")
 * Ricing
 [[https://lucidmanager.org/productivity/ricing-org-mode/][Ricing Org Mode: A Beautiful Writing Environment]]
 
-#+BEGIN_EXAMPLE emacs-lisp
-(load "/Users/jaydixit/emacs/emacs-settings/org-visual-style.el")
-#+END_EXAMPLE
+Use ~M-x jay/org-book-mode~ to toggle the [[file+emacs:/Users/jay/emacs/emacs-settings/org-visual-style.el][book style]] in the current Org buffer. Install [[https://github.com/edwardtufte/et-book/tree/gh-pages/et-book/et-book-roman-old-style-figures][ET Book Roman Old Style Figures]] for ETBembo. The [[file+emacs:/Users/jay/emacs/emacs-settings/org-pretty-table.el][table renderer]] comes from [[https://github.com/Fuco1/org-pretty-table][org-pretty-table]]. The older preset commands change shared settings.
+
+#+begin_src emacs-lisp
+(autoload 'jay/org-book-mode "org-visual-style" "Toggle ETBembo reading style here." t)
+#+end_src
 
 
 * A hacky way to not clobber final bullet of buffer in bulleted lists on save

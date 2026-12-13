@@ -1,6 +1,10 @@
 #+TITLE: Emacs Configuration Work Log
 #+STARTUP: showall
 
+* 2026-12-13 — Optional book typography in Org
+
+Use ~M-x jay/org-book-mode~ in an Org buffer to turn the ETBembo style on or off. The [[file+emacs:/Users/jay/emacs/emacs-settings/org-visual-style.el][reading mode]] uses local face remapping and table overlays to avoid the original global preset settings. See [[file+emacs:/Users/jay/emacs/emacs-settings/shared-functions.org::*Ricing][font and package sources]]. The [[file+emacs:/Users/jay/emacs/emacs-settings/archive/index.org][archive]] batch immediately before this change is commit ~7f3fe913~.
+
 * 2026-12-13 — Archived inactive modules and themes
 
 The [[file+emacs:/Users/jay/emacs/emacs-settings/archive/index.org][archive index]] records the moves and restoration steps. Removed the stale Pomidor lookup and Key Seq package listing. Startup now prioritizes the local [[file+emacs:/Users/jay/emacs/emacs-settings/org-web-tools-master/org-web-tools.el][web capture library]] and loads it explicitly if the package manager supplied a different copy. This restores the Pandoc option probe. Superseded module listing in the project instructions on 2026-12-13 follows.
